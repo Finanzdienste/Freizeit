@@ -214,6 +214,8 @@ export async function landkarteZeichnen(p, st, heute, raum, ideen = []) {
     L.control.zoom({ position: 'bottomleft' }).addTo(karteL);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
+      // Mit CORS, damit der Service Worker angesehene Kacheln für unterwegs ohne Netz speichern darf (sw.js)
+      crossOrigin: true,
       attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende',
     }).addTo(karteL);
     // Nahe Marker werden zu einem Haufen mit der Summe; ein Tipp zoomt hinein.

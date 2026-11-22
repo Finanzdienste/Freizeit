@@ -15,14 +15,28 @@
  *                   zu; eine alte Fassung darf nur ohne Netz kommen.
  *   Alles andere    sofort aus dem Zwischenspeicher, parallel erneuern.
  *
+ * Dazu die Kartenkacheln von tile.openstreetmap.org in einem eigenen Vorrat
+ * (KACHELN), der Updates übersteht: Was man auf der Karte schon angesehen
+ * hat, ist auch ohne Netz da. Nur Angesehenes, nichts im Voraus – das
+ * verbietet die Nutzungsregel von OSM. Bis zu sieben Tage gilt die
+ * gespeicherte Kachel (so viel erlaubt die Regel), danach wird sie mit Netz
+ * erneuert, ohne Netz weiter gezeigt. Gespeichert werden nur Antworten mit
+ * CORS (die Karte lädt die Kacheln mit crossOrigin) – undurchsichtige
+ * Antworten rechnet Chrome mit mehreren MB je Stück auf den Speicher an,
+ * und den teilen sich alle Apps unter finanzdienste.github.io.
+ *
  * VERSION bei jeder Änderung an einer der unten gelisteten Dateien
  * hochzählen. Die Daten stehen bewusst nicht in SHELL: Sie ändern sich jede
  * Woche, und ein geplanter Lauf soll sie schreiben können, ohne an diese
  * Datei zu müssen.
  */
 
-const VERSION = 'v45';
+const VERSION = 'v46';
 const CACHE = `freizeit-${VERSION}`;
+// Absichtlich nicht „freizeit-…“: activate räumt alles mit diesem Anfang weg
+const KACHELN = 'kacheln-freizeit-v1';
+const KACHEL_FRISCH_MS = 7 * 24 * 60 * 60 * 1000;
+const KACHELN_HOECHSTENS = 2500; // rund 50 MB; die ältesten fliegen zuerst raus
 
 const SHELL = [
   './',
@@ -97,11 +111,43 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+let kachelnSeitAufraeumen = 0;
+async function kachelnAufraeumen(vorrat) {
+  const keys = await vorrat.keys(); // in der Reihenfolge des Speicherns, erneuerte rücken nach hinten
+  for (const k of keys.slice(0, Math.max(0, keys.length - KACHELN_HOECHSTENS))) await vorrat.delete(k);
+}
+
+async function kachel(request) {
+  const vorrat = await caches.open(KACHELN);
+  const hit = await vorrat.match(request.url);
+  const alter = hit ? Date.now() - Number(hit.headers.get('x-gespeichert') || 0) : Infinity;
+  if (hit && alter < KACHEL_FRISCH_MS) return hit;
+  try {
+    const res = await fetch(request);
+    if (res.ok && res.type === 'cors') {
+      const bild = await res.clone().blob();
+      await vorrat.put(request.url, new Response(bild, {
+        headers: { 'content-type': res.headers.get('content-type') || 'image/png', 'x-gespeichert': String(Date.now()) },
+      }));
+      kachelnSeitAufraeumen += 1;
+      if (kachelnSeitAufraeumen >= 50) { kachelnSeitAufraeumen = 0; await kachelnAufraeumen(vorrat); }
+    }
+    return res;
+  } catch (e) {
+    if (hit) return hit;
+    throw e;
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+  if (url.hostname === 'tile.openstreetmap.org' && request.mode === 'cors') {
+    event.respondWith(kachel(request));
+    return;
+  }
   if (url.origin !== self.location.origin) return;
 
   const imVorrat = (req) => caches.open(CACHE).then((c) => c.match(req, { ignoreSearch: true }));

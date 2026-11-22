@@ -67,6 +67,20 @@ check(manifest.icons.some((i) => i.purpose === 'maskable') && manifest.icons.som
 const browser = await starteBrowser();
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'de-DE' });
 await ctx.addInitScript(uhrStellen);
+// Kartenkacheln: ein Pixel mit CORS wie bei OSM; „ohne Netz“ bricht jeden Abruf ab.
+const PIXEL = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
+let kachelnOhneNetz = false;
+let kachelAbrufe = 0;
+await ctx.route('https://tile.openstreetmap.org/**', (route) => {
+  kachelAbrufe += 1;
+  return kachelnOhneNetz
+    ? route.abort('internetdisconnected')
+    : route.fulfill({ status: 200, contentType: 'image/png', headers: { 'access-control-allow-origin': '*' }, body: PIXEL });
+});
+const kachelnZaehlen = () => page.evaluate(() => {
+  const t = [...document.querySelectorAll('.leaflet-tile-container img.leaflet-tile')];
+  return { alle: t.length, geladen: t.filter((i) => i.complete && i.naturalWidth > 0).length };
+});
 const page = await ctx.newPage();
 const fehler = [];
 page.on('pageerror', (e) => fehler.push(e.message));
@@ -104,6 +118,26 @@ const vorrat = await page.evaluate(async (v) => {
 check(vorrat.filter((k) => !k.startsWith('/daten/')).length >= shell.length - 1, `im Vorrat liegt die App (${vorrat.length} Dateien, SHELL hat ${shell.length})`);
 check(vorrat.includes('/daten/programm.json'), 'die zuletzt geladenen Daten liegen ebenfalls im Vorrat');
 
+// Die Karte einmal mit Netz ansehen – die Kacheln landen im eigenen Vorrat
+await page.click('.reiterleiste [data-reiter="karte"]');
+await page.waitForSelector('.leaflet-tile-loaded', { timeout: 10000 }).catch(() => {});
+await page.waitForTimeout(500);
+const kachelnMitNetz = await kachelnZaehlen();
+const kachelnImVorrat = await page.evaluate(async () => {
+  for (let i = 0; i < 50; i++) {
+    const n = (await (await caches.open('kacheln-freizeit-v1')).keys()).length;
+    if (n) return n;
+    await new Promise((f) => { setTimeout(f, 100); });
+  }
+  return 0;
+});
+check(kachelnMitNetz.geladen > 0 && kachelnImVorrat >= kachelnMitNetz.geladen,
+  `mit Netz: ${kachelnMitNetz.geladen} Kacheln auf der Karte, ${kachelnImVorrat} im eigenen Vorrat (${kachelAbrufe} Abrufe)`);
+const kachelVorrat = (sw.match(/const KACHELN = '([^']+)'/) || [])[1] || '';
+check(kachelVorrat === 'kacheln-freizeit-v1' && !kachelVorrat.startsWith('freizeit-'),
+  `der Kachelvorrat heißt nicht „freizeit-…“ – ein Update räumt ihn also nicht weg (${kachelVorrat})`);
+await page.click('.reiterleiste [data-reiter="programm"]');
+
 // Server aus – jetzt kommt alles aus dem Vorrat oder gar nicht.
 await aus();
 await page.reload({ waitUntil: 'load' });
@@ -116,9 +150,16 @@ check(await page.locator('#ansicht .karte').count() === 1, 'ohne Server: die Boc
 await page.click('.reiterleiste [data-reiter="programm"]');
 await page.click('[data-kal-ansicht="monat"]');
 check(await page.locator('.kalender .feld').count() === 42, 'ohne Server: der Monat zeichnet');
+kachelnOhneNetz = true;
+const abrufeVorher = kachelAbrufe;
 await page.click('.reiterleiste [data-reiter="karte"]');
 await page.waitForSelector('.leaflet-container', { timeout: 5000 }).catch(() => {});
 check(await page.locator('.leaflet-container').count() === 1, 'ohne Server: die Karte geht auf (Leaflet aus dem Vorrat)');
+await page.waitForSelector('.leaflet-tile-loaded', { timeout: 5000 }).catch(() => {});
+await page.waitForTimeout(500);
+const kachelnOhne = await kachelnZaehlen();
+check(kachelnOhne.geladen > 0 && kachelnOhne.geladen === kachelnOhne.alle,
+  `ohne Netz: die angesehenen Kacheln sind da (${kachelnOhne.geladen} von ${kachelnOhne.alle}, ${kachelAbrufe - abrufeVorher} Abrufe ins Leere)`);
 
 check(fehler.length === 0, `keine Fehler in der Seite${fehler.length ? `: ${fehler.slice(0, 2).join(' | ')}` : ''}`);
 await browser.close();

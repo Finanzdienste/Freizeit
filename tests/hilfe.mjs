@@ -455,7 +455,7 @@ export async function oeffne({
     : route.fulfill({ status: 200, contentType: 'image/png', body: LEERES_PNG })));
   await ctx.route(SUPABASE, (route) => server.route(route));
   await ctx.route(FUNKTION, (route) => server.route(route));
-  await ctx.route('https://tile.openstreetmap.org/**', (route) => route.fulfill({ status: 200, contentType: 'image/png', body: LEERES_PNG }));
+  await ctx.route('https://tile.openstreetmap.org/**', (route) => route.fulfill({ status: 200, contentType: 'image/png', headers: { 'access-control-allow-origin': '*' }, body: LEERES_PNG }));
   const page = await ctx.newPage();
   const fehler = [];
   page.on('pageerror', (e) => fehler.push(`PAGEERROR: ${e.message}`));

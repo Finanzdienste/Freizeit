@@ -797,8 +797,14 @@ Kopf, Tagesleiste, Abschnitte und Kästen bleiben ruhig.
 Wie die Workout-App: kein Bauschritt, ES-Module, eigener Service Worker
 (`sw.js`, Vorrat `freizeit-v…`), eigener Speicher (`freizeit.stand.v1` im
 localStorage). Leaflet 1.9.4 und Leaflet.markercluster 1.5.3 liegen unter
-`vendor/leaflet/` (BSD-2 bzw. MIT, Lizenzen daneben) und im Offline-Vorrat;
-nur die Kacheln von tile.openstreetmap.org brauchen Netz.
+`vendor/leaflet/` (BSD-2 bzw. MIT, Lizenzen daneben) und im Offline-Vorrat.
+Die Kacheln von tile.openstreetmap.org lädt die Karte mit CORS
+(`crossOrigin`); der Worker legt jede angesehene in einen eigenen Vorrat
+`kacheln-freizeit-v1`, der Updates übersteht (höchstens 2 500, die ältesten
+fliegen raus). Bis sieben Tage gilt die gespeicherte, danach wird sie mit
+Netz erneuert und ohne Netz weiter gezeigt. Nur Angesehenes, nichts im
+Voraus – so will es die Nutzungsregel von OpenStreetMap. Ohne Netz fehlt
+also nur, was man noch nie angesehen hat.
 
 **Eigenes Repository, mit Absicht.** Bis zur ersten Fassung lag die App als
 Ordner in der Workout-App (`/Workout/freizeit/`). Android rechnet aber alles

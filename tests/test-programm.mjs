@@ -151,7 +151,7 @@ await region('HH');
 const zwei = await titelAm(SA);
 check(zwei.includes('Strandwanderung') && zwei.includes('Messe') && JSON.stringify(await page.$$eval('.filterchip', (cs) => cs.map((c) => c.dataset.chip))) === JSON.stringify(['r:HH', 'r:HB']),
   'dazu Hamburg: beide Regionen zugleich, je ein Chip');
-check(!(await titelAm(DI2)).includes('Champions League: Bayern – Paris'), '… Online & TV ist keine Region und bleibt draußen');
+check((await titelAm(DI2)).includes('Champions League: Bayern – Paris'), '… Online & TV hat keinen Ort und bleibt drin – wie beim Umkreis');
 await page.click('.filterchip[data-chip="r:HB"]');
 check(!(await titelAm(SA)).includes('Strandwanderung') && (await titelAm(SA)).includes('Messe') && JSON.stringify((await gespeichert()).filter.regionen) === '["HH"]',
   'ein ✕ nimmt nur die eine Region weg');

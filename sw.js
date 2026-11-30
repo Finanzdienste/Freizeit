@@ -31,7 +31,7 @@
  * Datei zu müssen.
  */
 
-const VERSION = 'v46';
+const VERSION = 'v47';
 const CACHE = `freizeit-${VERSION}`;
 // Absichtlich nicht „freizeit-…“: activate räumt alles mit diesem Anfang weg
 const KACHELN = 'kacheln-freizeit-v1';

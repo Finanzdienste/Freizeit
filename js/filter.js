@@ -122,15 +122,16 @@ const naeher = (a, b, f) => {
 
 /**
  * Art, Regionen (eine davon muss es sein), Kategorie, die Schalter und der Umkreis – ohne Zeitbezug. Im
- * Umkreis fällt weg, was keinen Ort hat; Online & TV bleibt, das schaut man,
- * wo man ist.
+ * Umkreis fällt weg, was keinen Ort hat; Online & TV bleibt – bei Umkreis und
+ * Regionen –, das schaut man, wo man ist.
  */
 export function passt(e, f) {
   const online = istOnline(e);
   if (f.art === 'online' && !online) return false;
   if (f.art === 'vorort' && online) return false;
   if (umkreisAn(f) && !online && abstand(e, f) > f.umkreis) return false;
-  if (f.regionen && f.regionen.length && !f.regionen.includes(e.region)) return false;
+  // Online & TV hat keinen Ort – wie beim Umkreis bleibt es auch bei gewählten Regionen (nur „Vor Ort“ nimmt es weg).
+  if (f.regionen && f.regionen.length && !online && !f.regionen.includes(e.region)) return false;
   if (f.kategorie && e.kategorie !== f.kategorie) return false;
   if (f.kostenlos && !kostenlos(e)) return false;
   if (f.drinnen && !f.draussen && e.draussen === 'draußen') return false;

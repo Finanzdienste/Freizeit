@@ -3,7 +3,7 @@
  * Ort. An der Karte steht „📺“ und der Sender statt Ort und Entfernung; für
  * die 21:30-Regel zählt der Beginn (Anstoß 21:00 geht, Partie um 22:00 vor
  * einem Arbeitstag nicht); der Filter „Art“ zeigt alles, nur vor Ort oder
- * nur online; der Umkreis lässt Online & TV stehen, nach Entfernung steht es
+ * nur online; Umkreis und Regionen lassen Online & TV stehen, nach Entfernung steht es
  * hinten; auf der Landkarte fehlt es, die Zeile darunter zählt es; WhatsApp
  * und Kalender nennen den Sender.
  *
@@ -70,6 +70,12 @@ check((await titelAm(DI2)).includes(CL) && (await titelAm(SA2)).includes('Lände
 await A.imFilter(() => page.click('#blatt [data-aktion="reihenfolge"][data-wert="entfernung"]'));
 check(JSON.stringify(await titelAm(DI2)) === JSON.stringify(['Lesung zweite Woche', 'Schach-Analyse live', CL]), 'nach Entfernung: vor Ort zuerst, Online & TV hinten (untereinander nach Uhrzeit)');
 await page.click('.filterchip[data-chip="umkreis"]');
+
+// --- Regionen: auch hier bleibt Online & TV
+await A.region('HH');
+check((await titelAm(DI2)).includes(CL) && (await titelAm(DI2)).includes('Lesung zweite Woche') && (await titelAm(SA2)).includes('Länderspiel: Deutschland – Frankreich'),
+  'Region Hamburg: Online & TV bleibt – auch hier schaut man, wo man ist');
+await A.region('HH');
 
 // --- Monat und Tag
 await A.ansicht('monat');

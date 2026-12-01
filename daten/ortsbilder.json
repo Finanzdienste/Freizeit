@@ -87,7 +87,6 @@
   "Hirschpark": "hirschpark-q1620492",
   "Hoghehus, Lübeck": "hoghehus-q1623386",
   "Holstein-Stadion, Kiel": "holstein-stadion-q872915",
-  "Horner Rennbahn, Rennbahnstraße 96, Horn": "galopprennbahn-hamburg-horn-q822397",
   "Immanuelkirche, Wedel": "immanuelkirche-q58398126",
   "Inselpark Arena, Wilhelmsburg": "inselpark-arena-q26821570",
   "Jenischpark": "jenischpark-q25089266",
@@ -1093,15 +1092,6 @@
    "lizenz": "CC BY-SA 4.0",
    "lizenzLink": "https://creativecommons.org/licenses/by-sa/4.0",
    "urheber": "Bernhard Diener"
-  },
-  "galopprennbahn-hamburg-horn-q822397": {
-   "datei": "File:Bundesarchiv Bild 183-2005-0812-517, Hamburg-Horn, Galopprennen.jpg",
-   "objekt": "Galopprennbahn Hamburg-Horn",
-   "wikidata": "Q822397",
-   "seite": "https://commons.wikimedia.org/wiki/File%3ABundesarchiv_Bild_183-2005-0812-517%2C_Hamburg-Horn%2C_Galopprennen.jpg",
-   "lizenz": "CC BY-SA 3.0 de",
-   "lizenzLink": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
-   "urheber": "Bundesarchiv, Bild 183-2005-0812-517 / CC-BY-SA 3.0"
   },
   "germaniahafen-q1514147": {
    "datei": "File:Germaniahafen Kiel.JPG",

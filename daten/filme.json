@@ -1,8 +1,8 @@
 {
  "version": 1,
- "stand": "2026-11-09",
+ "stand": "2026-12-01",
  "basis": "2025-09-29",
- "quelle": "IMDb Top 250: Reihenfolge des offiziellen Charts vom 2025-09-29, jede Woche mit IMDbs offiziellen Daten aufgefrischt (datasets.imdbws.com)",
+ "quelle": "IMDb Top 250: Reihenfolge des offiziellen Charts vom 2025-09-29, jeden Monat mit IMDbs offiziellen Daten aufgefrischt (datasets.imdbws.com)",
  "filme": [
   {
    "platz": 1,
@@ -16,7 +16,7 @@
    "regie": "Frank Darabont",
    "imdb": "tt0111161",
    "wertung": 9.3,
-   "stimmen": 3262486,
+   "stimmen": 3269565,
    "beschreibung": "Ein unschuldig verurteilter Banker übersteht Jahrzehnte im Gefängnis Shawshank – mit Geduld, Würde und einer ungewöhnlichen Freundschaft."
   },
   {
@@ -32,7 +32,7 @@
    "regie": "Francis Ford Coppola",
    "imdb": "tt0068646",
    "wertung": 9.2,
-   "stimmen": 2271065,
+   "stimmen": 2275280,
    "beschreibung": "Der alternde Mafiaboss Vito Corleone will sein Reich übergeben – ausgerechnet an den Sohn, der mit dem Familiengeschäft nichts zu tun haben wollte."
   },
   {
@@ -49,7 +49,7 @@
    "regie": "Christopher Nolan",
    "imdb": "tt0468569",
    "wertung": 9.1,
-   "stimmen": 3248332,
+   "stimmen": 3255141,
    "beschreibung": "Batman, Gordon und Harvey Dent gegen den Joker, der Gotham ins Chaos stürzen will – düster, spannend, mit einem legendären Bösewicht."
   },
   {
@@ -65,7 +65,7 @@
    "regie": "Francis Ford Coppola",
    "imdb": "tt0071562",
    "wertung": 9,
-   "stimmen": 1523072,
+   "stimmen": 1525869,
    "beschreibung": "Michael Corleone baut die Macht der Familie aus, während in Rückblenden der Aufstieg des jungen Vito in New York erzählt wird."
   },
   {
@@ -81,7 +81,7 @@
    "regie": "Sidney Lumet",
    "imdb": "tt0050083",
    "wertung": 9,
-   "stimmen": 1011136,
+   "stimmen": 1013859,
    "beschreibung": "Zwölf Männer in einem Raum entscheiden über ein Todesurteil – und einer zweifelt. Ein Kammerspiel, das ganz ohne Action fesselt."
   },
   {
@@ -98,7 +98,7 @@
    "regie": "Peter Jackson",
    "imdb": "tt0167260",
    "wertung": 9,
-   "stimmen": 2206532,
+   "stimmen": 2210867,
    "beschreibung": "Das große Finale: Frodo und Sam kämpfen sich zum Schicksalsberg, während Mittelerde zur letzten Schlacht antritt."
   },
   {
@@ -115,7 +115,7 @@
    "regie": "Steven Spielberg",
    "imdb": "tt0108052",
    "wertung": 9,
-   "stimmen": 1612671,
+   "stimmen": 1615404,
    "beschreibung": "Der Industrielle Oskar Schindler rettet im Zweiten Weltkrieg über tausend Juden vor dem Holocaust – in Schwarz-Weiß, schwer und bewegend."
   },
   {
@@ -132,7 +132,7 @@
    "regie": "Peter Jackson",
    "imdb": "tt0120737",
    "wertung": 8.9,
-   "stimmen": 2250787,
+   "stimmen": 2255853,
    "beschreibung": "Der Hobbit Frodo erbt einen gefährlichen Ring und bricht mit acht Gefährten auf, um ihn zu zerstören – der Beginn der Reise."
   },
   {
@@ -148,7 +148,7 @@
    "regie": "Quentin Tarantino",
    "imdb": "tt0110912",
    "wertung": 8.8,
-   "stimmen": 2482060,
+   "stimmen": 2486410,
    "beschreibung": "Gangster, ein Boxer und ein Koffer voller Geheimnisse: Tarantinos verschachtelte Episoden voller Dialoge, Gewalt und schwarzem Humor."
   },
   {
@@ -164,7 +164,7 @@
    "regie": "Sergio Leone",
    "imdb": "tt0060196",
    "wertung": 8.8,
-   "stimmen": 906355,
+   "stimmen": 907862,
    "beschreibung": "Drei Revolverhelden jagen im amerikanischen Bürgerkrieg einem vergrabenen Goldschatz hinterher – der Western-Klassiker mit Morricones Musik."
   },
   {
@@ -180,7 +180,7 @@
    "regie": "Robert Zemeckis",
    "imdb": "tt0109830",
    "wertung": 8.8,
-   "stimmen": 2551652,
+   "stimmen": 2556540,
    "beschreibung": "Ein gutherziger Mann mit schlichtem Gemüt stolpert durch drei Jahrzehnte US-Geschichte – und verliert seine Jugendliebe nie aus dem Kopf."
   },
   {
@@ -197,7 +197,7 @@
    "regie": "Peter Jackson",
    "imdb": "tt0167261",
    "wertung": 8.8,
-   "stimmen": 1995736,
+   "stimmen": 1999830,
    "beschreibung": "Die Gefährten sind getrennt: Frodo und Sam folgen Gollum Richtung Mordor, die anderen verteidigen Helms Klamm gegen Sarumans Heer."
   },
   {
@@ -212,7 +212,7 @@
    "regie": "David Fincher",
    "imdb": "tt0137523",
    "wertung": 8.8,
-   "stimmen": 2681382,
+   "stimmen": 2688142,
    "beschreibung": "Ein schlafloser Angestellter gründet mit dem charismatischen Tyler Durden einen Untergrund-Boxclub, der bald außer Kontrolle gerät."
   },
   {
@@ -229,7 +229,7 @@
    "regie": "Christopher Nolan",
    "imdb": "tt1375666",
    "wertung": 8.8,
-   "stimmen": 2887368,
+   "stimmen": 2894107,
    "beschreibung": "Ein Dieb, der Geheimnisse aus Träumen stiehlt, soll diesmal einen Gedanken einpflanzen – ein Coup über mehrere Traumebenen."
   },
   {
@@ -246,7 +246,7 @@
    "regie": "Irvin Kershner",
    "imdb": "tt0080684",
    "wertung": 8.7,
-   "stimmen": 1532420,
+   "stimmen": 1535111,
    "beschreibung": "Die Rebellen fliehen vor dem Imperium, Luke lernt bei Yoda – und Darth Vader hat eine Überraschung parat."
   },
   {
@@ -262,7 +262,7 @@
    "regie": "Lana Wachowski, Lilly Wachowski",
    "imdb": "tt0133093",
    "wertung": 8.7,
-   "stimmen": 2292580,
+   "stimmen": 2297147,
    "beschreibung": "Ein Hacker erfährt, dass die Welt eine Simulation ist, und schließt sich dem Widerstand gegen die Maschinen an."
   },
   {
@@ -279,7 +279,7 @@
    "regie": "Martin Scorsese",
    "imdb": "tt0099685",
    "wertung": 8.7,
-   "stimmen": 1422837,
+   "stimmen": 1425711,
    "beschreibung": "Aufstieg und Fall des Gangsters Henry Hill, erzählt mit Tempo, toller Musik und Scorseses Blick auf den Mafia-Alltag."
   },
   {
@@ -296,7 +296,7 @@
    "regie": "Christopher Nolan",
    "imdb": "tt0816692",
    "wertung": 8.7,
-   "stimmen": 2631238,
+   "stimmen": 2640356,
    "beschreibung": "Die Erde stirbt, also reist eine Crew durch ein Wurmloch zu fernen Planeten – ein Weltraumepos über Zeit, Liebe und Physik."
   },
   {
@@ -311,7 +311,7 @@
    "regie": "Milos Forman",
    "imdb": "tt0073486",
    "wertung": 8.6,
-   "stimmen": 1173295,
+   "stimmen": 1175214,
    "beschreibung": "Ein Kleinkrimineller lässt sich in eine Psychiatrie einweisen und legt sich dort mit der strengen Oberschwester an."
   },
   {
@@ -328,7 +328,7 @@
    "regie": "David Fincher",
    "imdb": "tt0114369",
    "wertung": 8.6,
-   "stimmen": 2075697,
+   "stimmen": 2081252,
    "beschreibung": "Zwei Polizisten jagen einen Serienmörder, der nach den sieben Todsünden tötet – finster, verregnet und mit einem berüchtigten Ende."
   },
   {
@@ -345,7 +345,7 @@
    "regie": "Frank Capra",
    "imdb": "tt0038650",
    "wertung": 8.6,
-   "stimmen": 563045,
+   "stimmen": 564308,
    "beschreibung": "An Heiligabend will ein verzweifelter Mann aufgeben – bis ihm ein Engel zeigt, wie seine Stadt ohne ihn aussähe. Der Weihnachtsklassiker."
   },
   {
@@ -362,7 +362,7 @@
    "regie": "Jonathan Demme",
    "imdb": "tt0102926",
    "wertung": 8.6,
-   "stimmen": 1765271,
+   "stimmen": 1769239,
    "beschreibung": "Eine junge FBI-Agentin sucht Rat beim inhaftierten Psychiater und Kannibalen Hannibal Lecter, um einen Serienmörder zu fassen."
   },
   {
@@ -378,7 +378,7 @@
    "regie": "Akira Kurosawa",
    "imdb": "tt0047478",
    "wertung": 8.6,
-   "stimmen": 407700,
+   "stimmen": 408403,
    "beschreibung": "Ein Bauerndorf heuert sieben herrenlose Samurai gegen Banditen an – Kurosawas Meisterwerk und Vorbild für unzählige Actionfilme."
   },
   {
@@ -394,7 +394,7 @@
    "regie": "Steven Spielberg",
    "imdb": "tt0120815",
    "wertung": 8.6,
-   "stimmen": 1671987,
+   "stimmen": 1675043,
    "beschreibung": "Nach der Landung in der Normandie soll ein Trupp einen einzelnen Soldaten finden und nach Hause schicken – mit einer der härtesten Kriegsszenen des Kinos."
   },
   {
@@ -411,7 +411,7 @@
    "regie": "Frank Darabont",
    "imdb": "tt0120689",
    "wertung": 8.6,
-   "stimmen": 1596389,
+   "stimmen": 1599692,
    "beschreibung": "Ein Wärter im Todestrakt der 1930er Jahre merkt, dass ein riesiger, sanfter Häftling eine wundersame Gabe hat."
   },
   {
@@ -427,7 +427,7 @@
    "regie": "Fernando Meirelles, Kátia Lund",
    "imdb": "tt0317248",
    "wertung": 8.6,
-   "stimmen": 886838,
+   "stimmen": 888530,
    "beschreibung": "Zwei Jungen wachsen in einer Favela von Rio auf – der eine wird Fotograf, der andere Drogenboss. Rasant und wuchtig erzählt."
   },
   {
@@ -444,7 +444,7 @@
    "regie": "Roberto Benigni",
    "imdb": "tt0118799",
    "wertung": 8.6,
-   "stimmen": 827430,
+   "stimmen": 828925,
    "beschreibung": "Ein italienischer Vater macht seinem Sohn im KZ weis, alles sei nur ein Spiel – eine Tragikomödie zwischen Lachen und Weinen."
   },
   {
@@ -460,7 +460,7 @@
    "regie": "James Cameron",
    "imdb": "tt0103064",
    "wertung": 8.6,
-   "stimmen": 1309880,
+   "stimmen": 1312524,
    "beschreibung": "Ein umprogrammierter Terminator soll den jungen John Connor vor einer neuen Killermaschine aus flüssigem Metall schützen."
   },
   {
@@ -477,7 +477,7 @@
    "regie": "George Lucas",
    "imdb": "tt0076759",
    "wertung": 8.6,
-   "stimmen": 1597184,
+   "stimmen": 1599826,
    "beschreibung": "Ein Farmjunge, eine Prinzessin, ein Schmuggler und zwei Droiden gegen das Imperium – hier begann alles."
   },
   {
@@ -494,7 +494,7 @@
    "regie": "Robert Zemeckis",
    "imdb": "tt0088763",
    "wertung": 8.5,
-   "stimmen": 1486525,
+   "stimmen": 1489875,
    "beschreibung": "Marty McFly landet mit einem DeLorean im Jahr 1955 und muss dafür sorgen, dass sich seine Eltern ineinander verlieben."
   },
   {
@@ -511,7 +511,7 @@
    "regie": "Hayao Miyazaki",
    "imdb": "tt0245429",
    "wertung": 8.6,
-   "stimmen": 992822,
+   "stimmen": 995334,
    "beschreibung": "Ein Mädchen gerät in eine Geisterwelt, arbeitet in einem Badehaus für Götter und will ihre verzauberten Eltern retten – Ghibli-Magie."
   },
   {
@@ -528,7 +528,7 @@
    "regie": "Roman Polanski",
    "imdb": "tt0253474",
    "wertung": 8.5,
-   "stimmen": 1031175,
+   "stimmen": 1033322,
    "beschreibung": "Ein jüdischer Pianist überlebt das Warschauer Ghetto und versteckt sich in der zerstörten Stadt – nach einer wahren Geschichte."
   },
   {
@@ -545,7 +545,7 @@
    "regie": "Ridley Scott",
    "imdb": "tt0172495",
    "wertung": 8.5,
-   "stimmen": 1893686,
+   "stimmen": 1897239,
    "beschreibung": "Ein verratener römischer General wird zum Sklaven und kämpft sich als Gladiator bis in die Arena des Kaisers."
   },
   {
@@ -561,7 +561,7 @@
    "regie": "Bong Joon Ho",
    "imdb": "tt6751668",
    "wertung": 8.5,
-   "stimmen": 1207766,
+   "stimmen": 1211722,
    "beschreibung": "Eine arme Familie schleicht sich nach und nach bei einer reichen ein – eine bissige Satire, die plötzlich kippt. Oscar als bester Film."
   },
   {
@@ -578,7 +578,7 @@
    "regie": "Alfred Hitchcock",
    "imdb": "tt0054215",
    "wertung": 8.5,
-   "stimmen": 799572,
+   "stimmen": 801040,
    "beschreibung": "Eine Sekretärin auf der Flucht übernachtet im abgelegenen Bates Motel – Hitchcocks Schocker mit der berühmtesten Duschszene."
   },
   {
@@ -595,7 +595,7 @@
    "regie": "Roger Allers, Rob Minkoff",
    "imdb": "tt0110357",
    "wertung": 8.5,
-   "stimmen": 1284783,
+   "stimmen": 1287311,
    "beschreibung": "Der junge Löwe Simba flieht nach dem Tod seines Vaters und muss erwachsen werden, um sein Königreich zurückzuholen."
   },
   {
@@ -612,7 +612,7 @@
    "regie": "Isao Takahata",
    "imdb": "tt0095327",
    "wertung": 8.5,
-   "stimmen": 400780,
+   "stimmen": 402482,
    "beschreibung": "Zwei Geschwister kämpfen im Japan des Zweiten Weltkriegs ums Überleben – einer der traurigsten Animationsfilme überhaupt."
   },
   {
@@ -629,7 +629,7 @@
    "regie": "Martin Scorsese",
    "imdb": "tt0407887",
    "wertung": 8.5,
-   "stimmen": 1589236,
+   "stimmen": 1592594,
    "beschreibung": "Ein Polizist undercover bei der Mafia, ein Spitzel der Mafia bei der Polizei – beide suchen den Verräter. Scorseses Boston-Thriller."
   },
   {
@@ -645,7 +645,7 @@
    "regie": "Damien Chazelle",
    "imdb": "tt2582802",
    "wertung": 8.5,
-   "stimmen": 1191700,
+   "stimmen": 1195336,
    "beschreibung": "Ein junger Schlagzeuger will der Beste werden und gerät an einen gnadenlosen Musiklehrer – packend wie ein Actionfilm."
   },
   {
@@ -662,7 +662,7 @@
    "regie": "Masaki Kobayashi",
    "imdb": "tt0056058",
    "wertung": 8.6,
-   "stimmen": 95440,
+   "stimmen": 95946,
    "beschreibung": "Ein verarmter Samurai bittet an einem Fürstenhof darum, rituellen Selbstmord begehen zu dürfen – und erzählt dabei seine Geschichte."
   },
   {
@@ -679,7 +679,7 @@
    "regie": "Christopher Nolan",
    "imdb": "tt0482571",
    "wertung": 8.5,
-   "stimmen": 1639844,
+   "stimmen": 1644507,
    "beschreibung": "Zwei rivalisierende Zauberkünstler im London um 1900 überbieten sich mit Tricks – bis die Besessenheit gefährlich wird."
   },
   {
@@ -695,7 +695,7 @@
    "regie": "Tony Kaye",
    "imdb": "tt0120586",
    "wertung": 8.5,
-   "stimmen": 1292476,
+   "stimmen": 1294454,
    "beschreibung": "Ein ehemaliger Neonazi kommt aus dem Gefängnis und will seinen jüngeren Bruder vor demselben Weg bewahren."
   },
   {
@@ -712,7 +712,7 @@
    "regie": "Luc Besson",
    "imdb": "tt0110413",
    "wertung": 8.5,
-   "stimmen": 1372619,
+   "stimmen": 1374985,
    "beschreibung": "Ein einsamer Auftragskiller nimmt ein zwölfjähriges Mädchen auf, dessen Familie von einem korrupten Polizisten ermordet wurde."
   },
   {
@@ -729,7 +729,7 @@
    "regie": "Joaquim Dos Santos, Kemp Powers, Justin K. Thompson",
    "imdb": "tt9362722",
    "wertung": 8.5,
-   "stimmen": 561695,
+   "stimmen": 564501,
    "beschreibung": "Miles Morales reist durchs Multiversum und trifft auf eine ganze Gesellschaft von Spider-Leuten – eines der wildesten Animationsabenteuer."
   },
   {
@@ -745,8 +745,8 @@
    ],
    "regie": "Honey Trehan",
    "imdb": "tt28089784",
-   "wertung": 8.8,
-   "stimmen": 107024,
+   "wertung": 8.7,
+   "stimmen": 107126,
    "beschreibung": "Der Menschenrechtler Jaswant Singh Khalra deckt im Punjab der 1990er Tausende heimlich verbrannte Verschwundene auf – nach wahren Ereignissen."
   },
   {
@@ -763,7 +763,7 @@
    "regie": "Michael Curtiz",
    "imdb": "tt0034583",
    "wertung": 8.5,
-   "stimmen": 663939,
+   "stimmen": 665030,
    "beschreibung": "Im Marokko des Zweiten Weltkriegs taucht die frühere Liebe eines Barbesitzers mit ihrem Mann auf – und braucht ausgerechnet seine Hilfe."
   },
   {
@@ -779,7 +779,7 @@
    "regie": "Giuseppe Tornatore",
    "imdb": "tt0095765",
    "wertung": 8.5,
-   "stimmen": 322695,
+   "stimmen": 323404,
    "beschreibung": "Ein Filmregisseur erinnert sich an seine Kindheit im Dorfkino auf Sizilien und an den Vorführer, der sein Freund wurde."
   },
   {
@@ -796,7 +796,7 @@
    "regie": "Olivier Nakache, Éric Toledano",
    "imdb": "tt1675434",
    "wertung": 8.5,
-   "stimmen": 1048270,
+   "stimmen": 1050313,
    "beschreibung": "Ein querschnittsgelähmter Millionär stellt einen jungen Mann aus der Banlieue als Pfleger ein – warmherzig und sehr lustig."
   },
   {
@@ -813,7 +813,7 @@
    "regie": "Bryan Singer",
    "imdb": "tt0114814",
    "wertung": 8.5,
-   "stimmen": 1261713,
+   "stimmen": 1264115,
    "beschreibung": "Fünf Gauner, ein großer Coup und der mysteriöse Keyser Söze – ein Krimi mit einer der bekanntesten Wendungen."
   },
   {
@@ -829,7 +829,7 @@
    "regie": "Ridley Scott",
    "imdb": "tt0078748",
    "wertung": 8.4,
-   "stimmen": 1082825,
+   "stimmen": 1084799,
    "beschreibung": "Die Crew eines Raumfrachters holt einen außerirdischen Organismus an Bord – Science-Fiction-Horror in Reinform."
   },
   {
@@ -846,7 +846,7 @@
    "regie": "Charles Chaplin",
    "imdb": "tt0027977",
    "wertung": 8.5,
-   "stimmen": 289054,
+   "stimmen": 289465,
    "beschreibung": "Charlie Chaplins Tramp kämpft sich durch Fließband, Arbeitslosigkeit und Gefängnis – stumme Komik mit viel Herz."
   },
   {
@@ -862,7 +862,7 @@
    "regie": "Alfred Hitchcock",
    "imdb": "tt0047396",
    "wertung": 8.4,
-   "stimmen": 576622,
+   "stimmen": 577577,
    "beschreibung": "Ein Fotograf mit Gipsbein beobachtet aus Langeweile die Nachbarn – und glaubt, einen Mord gesehen zu haben. Hitchcock pur."
   },
   {
@@ -878,7 +878,7 @@
    "regie": "Quentin Tarantino",
    "imdb": "tt1853728",
    "wertung": 8.5,
-   "stimmen": 1925450,
+   "stimmen": 1929168,
    "beschreibung": "Ein befreiter Sklave zieht mit einem deutschen Kopfgeldjäger los, um seine Frau von einem Plantagenbesitzer zu befreien."
   },
   {
@@ -893,7 +893,7 @@
    "regie": "Sergio Leone",
    "imdb": "tt0064116",
    "wertung": 8.5,
-   "stimmen": 389253,
+   "stimmen": 389826,
    "beschreibung": "Ein wortkarger Mann mit Mundharmonika, eine Witwe und der Bau einer Eisenbahn im Wilden Westen – Leones epischer Western."
   },
   {
@@ -910,7 +910,7 @@
    "regie": "Charles Chaplin",
    "imdb": "tt0021749",
    "wertung": 8.5,
-   "stimmen": 219140,
+   "stimmen": 219465,
    "beschreibung": "Der Tramp verliebt sich in ein blindes Blumenmädchen und versucht alles, um ihr eine Augenoperation zu bezahlen."
   },
   {
@@ -927,7 +927,7 @@
    "regie": "Francis Ford Coppola",
    "imdb": "tt0078788",
    "wertung": 8.4,
-   "stimmen": 781686,
+   "stimmen": 783010,
    "beschreibung": "Ein Offizier soll im Vietnamkrieg einen abtrünnigen Colonel tief im Dschungel töten – eine Reise in den Wahnsinn."
   },
   {
@@ -944,7 +944,7 @@
    "regie": "Andrew Stanton",
    "imdb": "tt0910970",
    "wertung": 8.4,
-   "stimmen": 1349018,
+   "stimmen": 1351780,
    "beschreibung": "Ein kleiner Aufräumroboter auf der verlassenen Erde verliebt sich in eine Roboterin – fast ohne Worte erzählt."
   },
   {
@@ -960,7 +960,7 @@
    "regie": "Christopher Nolan",
    "imdb": "tt0209144",
    "wertung": 8.4,
-   "stimmen": 1466271,
+   "stimmen": 1469112,
    "beschreibung": "Ein Mann ohne Kurzzeitgedächtnis sucht den Mörder seiner Frau – rückwärts erzählt, mit Notizen und Tattoos als Gedächtnis."
   },
   {
@@ -977,7 +977,7 @@
    "regie": "Denis Villeneuve",
    "imdb": "tt15239678",
    "wertung": 8.4,
-   "stimmen": 804741,
+   "stimmen": 810214,
    "beschreibung": "Paul Atreides schließt sich den Fremen an und führt sie gegen die Harkonnen – ein gewaltiges Wüstenepos fürs große Bild."
   },
   {
@@ -993,7 +993,7 @@
    "regie": "Steven Spielberg",
    "imdb": "tt0082971",
    "wertung": 8.4,
-   "stimmen": 1125341,
+   "stimmen": 1126862,
    "beschreibung": "Archäologe Indiana Jones jagt den Nazis die Bundeslade ab – der Abenteuerfilm schlechthin."
   },
   {
@@ -1010,7 +1010,7 @@
    "regie": "Anthony Russo, Joe Russo",
    "imdb": "tt4154756",
    "wertung": 8.4,
-   "stimmen": 1422830,
+   "stimmen": 1427728,
    "beschreibung": "Die Avengers und ihre Verbündeten stellen sich Thanos, der die Infinity-Steine sammelt, um das halbe Universum auszulöschen."
   },
   {
@@ -1027,7 +1027,7 @@
    "regie": "Florian Henckel von Donnersmarck",
    "imdb": "tt0405094",
    "wertung": 8.4,
-   "stimmen": 448855,
+   "stimmen": 449538,
    "beschreibung": "Ein Stasi-Hauptmann überwacht 1984 ein Künstlerpaar in Ost-Berlin – und beginnt, sich auf ihre Seite zu schlagen."
   },
   {
@@ -1043,7 +1043,7 @@
    "regie": "Billy Wilder",
    "imdb": "tt0043014",
    "wertung": 8.4,
-   "stimmen": 264977,
+   "stimmen": 265447,
    "beschreibung": "Ein erfolgloser Drehbuchautor gerät in die Villa eines vergessenen Stummfilmstars, der von seinem Comeback träumt."
   },
   {
@@ -1060,7 +1060,7 @@
    "regie": "Bob Persichetti, Peter Ramsey, Rodney Rothman",
    "imdb": "tt4633694",
    "wertung": 8.4,
-   "stimmen": 823874,
+   "stimmen": 826592,
    "beschreibung": "Teenager Miles Morales wird zu Spider-Man und trifft Spider-Leute aus anderen Dimensionen – Animation wie ein lebendiger Comic."
   },
   {
@@ -1077,7 +1077,7 @@
    "regie": "Billy Wilder",
    "imdb": "tt0051201",
    "wertung": 8.4,
-   "stimmen": 165910,
+   "stimmen": 166307,
    "beschreibung": "Ein alter Starverteidiger übernimmt einen scheinbar aussichtslosen Mordfall – Gerichtskrimi nach Agatha Christie mit Pointe."
   },
   {
@@ -1093,7 +1093,7 @@
    "regie": "Stanley Kubrick",
    "imdb": "tt0050825",
    "wertung": 8.4,
-   "stimmen": 243948,
+   "stimmen": 244449,
    "beschreibung": "Im Ersten Weltkrieg verteidigt ein Oberst drei Soldaten, die nach einem sinnlosen Angriff als Feiglinge hingerichtet werden sollen."
   },
   {
@@ -1109,7 +1109,7 @@
    "regie": "Stanley Kubrick",
    "imdb": "tt0081505",
    "wertung": 8.4,
-   "stimmen": 1253139,
+   "stimmen": 1255988,
    "beschreibung": "Ein Schriftsteller hütet mit Frau und Sohn den Winter über ein leeres Berghotel – und verliert langsam den Verstand."
   },
   {
@@ -1126,7 +1126,7 @@
    "regie": "Charles Chaplin",
    "imdb": "tt0032553",
    "wertung": 8.4,
-   "stimmen": 261320,
+   "stimmen": 261688,
    "beschreibung": "Chaplin spielt einen jüdischen Friseur und den Diktator Hynkel – eine mutige Satire auf Hitler aus dem Jahr 1940."
   },
   {
@@ -1143,7 +1143,7 @@
    "regie": "Quentin Tarantino",
    "imdb": "tt0361748",
    "wertung": 8.4,
-   "stimmen": 1829005,
+   "stimmen": 1833054,
    "beschreibung": "Eine jüdisch-amerikanische Spezialeinheit und eine junge Kinobesitzerin planen im besetzten Frankreich das Ende der Nazi-Führung."
   },
   {
@@ -1160,7 +1160,7 @@
    "regie": "James Cameron",
    "imdb": "tt0090605",
    "wertung": 8.4,
-   "stimmen": 852259,
+   "stimmen": 853606,
    "beschreibung": "Ripley kehrt mit Marines zum Planeten der Aliens zurück, wo eine Kolonie verstummt ist – diesmal mehr Action als Horror."
   },
   {
@@ -1176,8 +1176,8 @@
    "regie": "Vidhu Vinod Chopra",
    "imdb": "tt23849204",
    "schluessel": "f:12th-fail-2023",
-   "wertung": 8.7,
-   "stimmen": 179584,
+   "wertung": 8.6,
+   "stimmen": 180328,
    "beschreibung": "Ein Junge aus armen Verhältnissen will Polizeioffizier im indischen Staatsdienst werden und tritt nach jedem Scheitern wieder zur härtesten Prüfung des Landes an."
   },
   {
@@ -1193,7 +1193,7 @@
    "regie": "Christopher Nolan",
    "imdb": "tt1345836",
    "wertung": 8.4,
-   "stimmen": 2037434,
+   "stimmen": 2041133,
    "beschreibung": "Acht Jahre nach dem Joker tritt Batman gegen den Terroristen Bane an, der Gotham vom Rest der Welt abschneidet."
   },
   {
@@ -1210,7 +1210,7 @@
    "regie": "Lee Unkrich, Adrian Molina",
    "imdb": "tt2380307",
    "wertung": 8.4,
-   "stimmen": 734338,
+   "stimmen": 736954,
    "beschreibung": "Ein Junge, der Musiker werden will, landet am Día de los Muertos im Reich der Toten – farbenfroh und rührend."
   },
   {
@@ -1226,8 +1226,8 @@
    ],
    "regie": "Christopher Nolan",
    "imdb": "tt33764258",
-   "wertung": 8.4,
-   "stimmen": 546045,
+   "wertung": 8.3,
+   "stimmen": 602450,
    "beschreibung": "Nach dem Trojanischen Krieg kämpft sich Odysseus durch Stürme, Ungeheuer und den Zorn der Götter zurück nach Ithaka – Christopher Nolans Homer-Epos."
   },
   {
@@ -1244,7 +1244,7 @@
    "regie": "Milos Forman",
    "imdb": "tt0086879",
    "wertung": 8.4,
-   "stimmen": 475587,
+   "stimmen": 476519,
    "beschreibung": "Der Hofkomponist Salieri erzählt, wie ihn das Genie des jungen Mozart zerfressen hat – opulent und voller Musik."
   },
   {
@@ -1261,7 +1261,7 @@
    "regie": "Anthony Russo, Joe Russo",
    "imdb": "tt4154796",
    "wertung": 8.4,
-   "stimmen": 1506406,
+   "stimmen": 1512901,
    "beschreibung": "Nach Thanos' Triumph versuchen die übrigen Avengers, das Geschehene rückgängig zu machen – das große Finale."
   },
   {
@@ -1278,7 +1278,7 @@
    "regie": "Akira Kurosawa",
    "imdb": "tt0057565",
    "wertung": 8.4,
-   "stimmen": 74417,
+   "stimmen": 74758,
    "beschreibung": "Ein Industrieller soll für ein entführtes Kind zahlen, das gar nicht seins ist – Kurosawas spannender Entführungskrimi."
   },
   {
@@ -1294,7 +1294,7 @@
    "regie": "Gus Van Sant",
    "imdb": "tt0119217",
    "wertung": 8.4,
-   "stimmen": 1252527,
+   "stimmen": 1256093,
    "beschreibung": "Ein Hausmeister am MIT ist ein mathematisches Genie, steht sich aber selbst im Weg – bis er einen Therapeuten findet."
   },
   {
@@ -1311,7 +1311,7 @@
    "regie": "John Lasseter",
    "imdb": "tt0114709",
    "wertung": 8.3,
-   "stimmen": 1206249,
+   "stimmen": 1208769,
    "beschreibung": "Cowboypuppe Woody fürchtet um seinen Platz als Lieblingsspielzeug, als der Astronaut Buzz Lightyear einzieht."
   },
   {
@@ -1328,7 +1328,7 @@
    "regie": "Park Chan-wook",
    "imdb": "tt0364569",
    "wertung": 8.3,
-   "stimmen": 737922,
+   "stimmen": 740041,
    "beschreibung": "Ein Mann wird 15 Jahre lang grundlos eingesperrt, plötzlich freigelassen – und hat fünf Tage, um herauszufinden, warum."
   },
   {
@@ -1344,7 +1344,7 @@
    "regie": "Stanley Kubrick",
    "imdb": "tt0057012",
    "wertung": 8.3,
-   "stimmen": 556851,
+   "stimmen": 557642,
    "beschreibung": "Ein durchgeknallter General schickt Atombomber Richtung Sowjetunion – Kubricks bitterböse Satire auf den Kalten Krieg."
   },
   {
@@ -1360,7 +1360,7 @@
    "regie": "Wolfgang Petersen",
    "imdb": "tt0082096",
    "wertung": 8.3,
-   "stimmen": 291607,
+   "stimmen": 291988,
    "beschreibung": "Die Besatzung eines deutschen U-Boots im Atlantik 1941 zwischen Enge, Langeweile und Todesangst – Wolfgang Petersens Klassiker."
   },
   {
@@ -1377,7 +1377,7 @@
    "regie": "Mel Gibson",
    "imdb": "tt0112573",
    "wertung": 8.3,
-   "stimmen": 1176579,
+   "stimmen": 1178149,
    "beschreibung": "Der Schotte William Wallace führt im 13. Jahrhundert einen Aufstand gegen den englischen König an."
   },
   {
@@ -1394,7 +1394,7 @@
    "regie": "Makoto Shinkai",
    "imdb": "tt5311514",
    "wertung": 8.4,
-   "stimmen": 409665,
+   "stimmen": 411393,
    "beschreibung": "Ein Junge aus Tokio und ein Mädchen vom Land tauschen im Schlaf die Körper – und suchen einander. Ein wunderschöner Anime."
   },
   {
@@ -1411,7 +1411,7 @@
    "regie": "Hayao Miyazaki",
    "imdb": "tt0119698",
    "wertung": 8.3,
-   "stimmen": 494074,
+   "stimmen": 495336,
    "beschreibung": "Ein junger Krieger gerät zwischen eine Eisenhütte und die Götter des Waldes – Ghibli-Epos über Mensch und Natur."
   },
   {
@@ -1426,7 +1426,7 @@
    "regie": "Sam Mendes",
    "imdb": "tt0169547",
    "wertung": 8.3,
-   "stimmen": 1292349,
+   "stimmen": 1293783,
    "beschreibung": "Ein Familienvater in der Midlife-Crisis wirft sein Vorstadtleben über den Haufen – schwarze Komödie mit Tiefgang."
   },
   {
@@ -1442,7 +1442,7 @@
    "regie": "Rajkumar Hirani",
    "imdb": "tt1187043",
    "wertung": 8.4,
-   "stimmen": 492342,
+   "stimmen": 493455,
    "beschreibung": "Zwei Freunde suchen ihren früheren Studienkollegen, der an der Elite-Uni alles anders machte – Bollywood-Komödie mit Herz."
   },
   {
@@ -1459,7 +1459,7 @@
    "regie": "Todd Phillips",
    "imdb": "tt7286456",
    "wertung": 8.3,
-   "stimmen": 1735870,
+   "stimmen": 1739546,
    "beschreibung": "Ein gescheiterter Komiker in Gotham wird immer weiter an den Rand gedrängt und verwandelt sich in den Joker – düstere Charakterstudie."
   },
   {
@@ -1474,7 +1474,7 @@
    "regie": "Nadine Labaki",
    "imdb": "tt8267604",
    "wertung": 8.4,
-   "stimmen": 127995,
+   "stimmen": 128385,
    "beschreibung": "Ein zwölfjähriger Junge aus den Slums von Beirut verklagt seine Eltern, weil sie ihn auf die Welt gebracht haben."
   },
   {
@@ -1490,7 +1490,7 @@
    "regie": "Sergio Leone",
    "imdb": "tt0087843",
    "wertung": 8.3,
-   "stimmen": 414055,
+   "stimmen": 414775,
    "beschreibung": "Jugendfreunde aus dem jüdischen Viertel von New York werden zu Gangstern – Leones Epos über fünf Jahrzehnte."
   },
   {
@@ -1507,7 +1507,7 @@
    "regie": "Stanley Donen, Gene Kelly",
    "imdb": "tt0045152",
    "wertung": 8.3,
-   "stimmen": 287150,
+   "stimmen": 287702,
    "beschreibung": "Hollywood stellt auf Tonfilm um, und ein Stummfilmstar muss plötzlich singen und tanzen – für viele das beste Musical überhaupt."
   },
   {
@@ -1522,7 +1522,7 @@
    "regie": "Darren Aronofsky",
    "imdb": "tt0180093",
    "wertung": 8.3,
-   "stimmen": 989414,
+   "stimmen": 991156,
    "beschreibung": "Vier Menschen in Brooklyn jagen ihren Träumen hinterher und versinken in der Sucht – schwer zu ertragen, aber eindrucksvoll."
   },
   {
@@ -1539,7 +1539,7 @@
    "regie": "Elem Klimov",
    "imdb": "tt0091251",
    "wertung": 8.3,
-   "stimmen": 127955,
+   "stimmen": 128564,
    "beschreibung": "Ein Junge schließt sich 1943 den Partisanen in Weißrussland an und erlebt die Grausamkeit des Krieges – einer der härtesten Antikriegsfilme."
   },
   {
@@ -1556,7 +1556,7 @@
    "regie": "Richard Marquand",
    "imdb": "tt0086190",
    "wertung": 8.3,
-   "stimmen": 1229028,
+   "stimmen": 1231042,
    "beschreibung": "Luke stellt sich Darth Vader und dem Imperator, während die Rebellen den neuen Todesstern angreifen."
   },
   {
@@ -1573,7 +1573,7 @@
    "regie": "Lee Unkrich",
    "imdb": "tt0435761",
    "wertung": 8.3,
-   "stimmen": 996052,
+   "stimmen": 997862,
    "beschreibung": "Andy geht aufs College, und Woody, Buzz und die Bande landen in einer Kita – mit überraschend viel Gefühl."
   },
   {
@@ -1588,7 +1588,7 @@
    "regie": "Thomas Vinterberg",
    "imdb": "tt2106476",
    "wertung": 8.3,
-   "stimmen": 422244,
+   "stimmen": 423741,
    "beschreibung": "Ein Kindergärtner in einem dänischen Dorf wird fälschlich des Missbrauchs beschuldigt – und die Gemeinschaft wendet sich gegen ihn."
   },
   {
@@ -1603,7 +1603,7 @@
    "regie": "Akira Kurosawa",
    "imdb": "tt0044741",
    "wertung": 8.3,
-   "stimmen": 104643,
+   "stimmen": 104929,
    "beschreibung": "Ein Beamter erfährt, dass er Krebs hat, und will in der verbleibenden Zeit noch etwas Sinnvolles schaffen."
   },
   {
@@ -1620,7 +1620,7 @@
    "regie": "Michel Gondry",
    "imdb": "tt0338013",
    "wertung": 8.3,
-   "stimmen": 1202051,
+   "stimmen": 1204145,
    "beschreibung": "Nach der Trennung lässt ein Mann seine Ex aus dem Gedächtnis löschen – und will mittendrin doch alles festhalten."
   },
   {
@@ -1636,7 +1636,7 @@
    "regie": "Denis Villeneuve",
    "imdb": "tt1255953",
    "wertung": 8.3,
-   "stimmen": 262747,
+   "stimmen": 264148,
    "beschreibung": "Zwillinge reisen nach dem Tod ihrer Mutter in den Nahen Osten, um ihr Geheimnis zu lüften – erschütternd."
   },
   {
@@ -1653,7 +1653,7 @@
    "regie": "Billy Wilder",
    "imdb": "tt0053604",
    "wertung": 8.3,
-   "stimmen": 224276,
+   "stimmen": 224807,
    "beschreibung": "Ein kleiner Angestellter verleiht seine Wohnung an Vorgesetzte für Affären – bis er sich in die Freundin seines Chefs verliebt."
   },
   {
@@ -1670,7 +1670,7 @@
    "regie": "David Lean",
    "imdb": "tt0056172",
    "wertung": 8.3,
-   "stimmen": 348096,
+   "stimmen": 348889,
    "beschreibung": "Der britische Offizier T. E. Lawrence vereint im Ersten Weltkrieg arabische Stämme gegen die Osmanen – Wüstenepos in Überlänge."
   },
   {
@@ -1686,7 +1686,7 @@
    "regie": "Stanley Kubrick",
    "imdb": "tt0062622",
    "wertung": 8.3,
-   "stimmen": 796785,
+   "stimmen": 798442,
    "beschreibung": "Von den Urmenschen bis zum Jupiter: Kubricks rätselhafte Reise durch die Menschheitsgeschichte, mit dem Bordcomputer HAL."
   },
   {
@@ -1702,7 +1702,7 @@
    "regie": "Quentin Tarantino",
    "imdb": "tt0105236",
    "wertung": 8.2,
-   "stimmen": 1186850,
+   "stimmen": 1188767,
    "beschreibung": "Nach einem missglückten Juwelenraub treffen sich die Gangster in einer Lagerhalle – und vermuten einen Verräter unter sich."
   },
   {
@@ -1718,7 +1718,7 @@
    "regie": "Brian De Palma",
    "imdb": "tt0086250",
    "wertung": 8.3,
-   "stimmen": 1041797,
+   "stimmen": 1044087,
    "beschreibung": "Der kubanische Flüchtling Tony Montana steigt in Miami zum Kokainkönig auf – und stürzt tief."
   },
   {
@@ -1735,7 +1735,7 @@
    "regie": "Michael Mann",
    "imdb": "tt0113277",
    "wertung": 8.3,
-   "stimmen": 823840,
+   "stimmen": 826259,
    "beschreibung": "Ein Profi-Einbrecher und ein besessener Polizist belauern sich in Los Angeles – mit einer der besten Schießereien des Kinos."
   },
   {
@@ -1752,7 +1752,7 @@
    "regie": "Billy Wilder",
    "imdb": "tt0036775",
    "wertung": 8.3,
-   "stimmen": 184061,
+   "stimmen": 184426,
    "beschreibung": "Ein Versicherungsvertreter lässt sich von einer verführerischen Frau zu einem Mord überreden – der Urtyp des Film noir."
   },
   {
@@ -1769,7 +1769,7 @@
    "regie": "Alfred Hitchcock",
    "imdb": "tt0053125",
    "wertung": 8.2,
-   "stimmen": 373227,
+   "stimmen": 373770,
    "beschreibung": "Ein Werbemann wird mit einem Agenten verwechselt und quer durch die USA gejagt – Hitchcocks elegantes Verfolgungsabenteuer."
   },
   {
@@ -1786,7 +1786,7 @@
    "regie": "Pete Docter, Bob Peterson",
    "imdb": "tt1049413",
    "wertung": 8.3,
-   "stimmen": 1262748,
+   "stimmen": 1265143,
    "beschreibung": "Ein grummeliger Witwer lässt sein Haus an Luftballons nach Südamerika schweben – mit einem blinden Passagier."
   },
   {
@@ -1803,7 +1803,7 @@
    "regie": "Fritz Lang",
    "imdb": "tt0022100",
    "wertung": 8.3,
-   "stimmen": 185190,
+   "stimmen": 185477,
    "beschreibung": "Im Berlin der frühen 1930er jagen Polizei und Unterwelt gemeinsam einen Kindermörder – Fritz Langs erster Tonfilm."
   },
   {
@@ -1819,7 +1819,7 @@
    "regie": "Orson Welles",
    "imdb": "tt0033467",
    "wertung": 8.2,
-   "stimmen": 498416,
+   "stimmen": 499104,
    "beschreibung": "Ein Reporter will das letzte Wort eines verstorbenen Zeitungsmagnaten entschlüsseln: „Rosebud“ – Kinogeschichte von 1941."
   },
   {
@@ -1835,7 +1835,7 @@
    "regie": "Stanley Kubrick",
    "imdb": "tt0093058",
    "wertung": 8.2,
-   "stimmen": 863934,
+   "stimmen": 865572,
    "beschreibung": "Rekruten werden von einem brüllenden Ausbilder gedrillt und dann in den Vietnamkrieg geschickt – Kubrick in zwei Teilen."
   },
   {
@@ -1852,7 +1852,7 @@
    "regie": "Alfred Hitchcock",
    "imdb": "tt0052357",
    "wertung": 8.2,
-   "stimmen": 464803,
+   "stimmen": 465593,
    "beschreibung": "Ein Ex-Polizist mit Höhenangst soll eine Frau beschatten, die von einer Toten besessen scheint – Hitchcocks Film über Obsession."
   },
   {
@@ -1868,7 +1868,7 @@
    "regie": "Jean-Pierre Jeunet",
    "imdb": "tt0211915",
    "wertung": 8.2,
-   "stimmen": 849988,
+   "stimmen": 851066,
    "beschreibung": "Eine schüchterne Kellnerin in Montmartre beschließt, heimlich das Leben der Menschen um sie herum zu verbessern."
   },
   {
@@ -1884,7 +1884,7 @@
    "regie": "Aamir Khan, Amole Gupte",
    "imdb": "tt0986264",
    "wertung": 8.3,
-   "stimmen": 237639,
+   "stimmen": 238240,
    "beschreibung": "Ein Kunstlehrer erkennt, dass ein vermeintlich fauler Junge Legastheniker ist – Bollywood-Drama zum Mitfühlen."
   },
   {
@@ -1899,7 +1899,7 @@
    "regie": "Asghar Farhadi",
    "imdb": "tt1832382",
    "wertung": 8.3,
-   "stimmen": 281621,
+   "stimmen": 282006,
    "beschreibung": "Ein Paar in Teheran trennt sich, und ein Streit mit einer Pflegekraft wächst zu einem moralischen Dilemma."
   },
   {
@@ -1915,7 +1915,7 @@
    "regie": "Robert Mulligan",
    "imdb": "tt0056592",
    "wertung": 8.2,
-   "stimmen": 354389,
+   "stimmen": 354854,
    "beschreibung": "Ein Anwalt im Süden der USA der 1930er Jahre verteidigt einen zu Unrecht angeklagten Schwarzen – erzählt aus Sicht seiner Tochter."
   },
   {
@@ -1931,7 +1931,7 @@
    "regie": "John McTiernan",
    "imdb": "tt0095016",
    "wertung": 8.2,
-   "stimmen": 1044242,
+   "stimmen": 1046202,
    "beschreibung": "Ein New Yorker Polizist kämpft an Heiligabend allein gegen Terroristen in einem Hochhaus – der Actionklassiker."
   },
   {
@@ -1948,7 +1948,7 @@
    "regie": "George Roy Hill",
    "imdb": "tt0070735",
    "wertung": 8.2,
-   "stimmen": 308041,
+   "stimmen": 308581,
    "beschreibung": "Zwei Trickbetrüger ziehen im Chicago der 1930er einen Gangsterboss mit einem raffinierten Schwindel über den Tisch."
   },
   {
@@ -1964,7 +1964,7 @@
    "regie": "Steven Spielberg",
    "imdb": "tt0097576",
    "wertung": 8.2,
-   "stimmen": 874975,
+   "stimmen": 876209,
    "beschreibung": "Indy sucht mit seinem Vater nach dem Heiligen Gral – und wieder sind die Nazis hinter ihm her."
   },
   {
@@ -1980,7 +1980,7 @@
    "regie": "Stanley Kubrick",
    "imdb": "tt0066921",
    "wertung": 8.2,
-   "stimmen": 949294,
+   "stimmen": 950836,
    "beschreibung": "Ein brutaler Jugendlicher wird einer Umerziehungstherapie unterzogen – Kubricks verstörende Gesellschaftssatire."
   },
   {
@@ -1996,7 +1996,7 @@
    "regie": "Fritz Lang",
    "imdb": "tt0017136",
    "wertung": 8.2,
-   "stimmen": 204011,
+   "stimmen": 204383,
    "beschreibung": "In einer Zukunftsstadt leben die Reichen oben und die Arbeiter unten – Fritz Langs Stummfilm-Meilenstein von 1927."
   },
   {
@@ -2012,7 +2012,7 @@
    "regie": "Guy Ritchie",
    "imdb": "tt0208092",
    "wertung": 8.2,
-   "stimmen": 990077,
+   "stimmen": 991738,
    "beschreibung": "Ein gestohlener Diamant, illegale Boxkämpfe und lauter schräge Gauner in London – Guy Ritchies Chaos-Komödie."
   },
   {
@@ -2029,7 +2029,7 @@
    "regie": "Sam Mendes",
    "imdb": "tt8579674",
    "wertung": 8.2,
-   "stimmen": 791649,
+   "stimmen": 793830,
    "beschreibung": "Zwei britische Soldaten müssen im Ersten Weltkrieg eine Nachricht durch Feindesland bringen – wie in einer einzigen Einstellung gedreht."
   },
   {
@@ -2046,7 +2046,7 @@
    "regie": "Christopher Nolan",
    "imdb": "tt15398776",
    "wertung": 8.2,
-   "stimmen": 1110814,
+   "stimmen": 1115624,
    "beschreibung": "Der Physiker, der die Atombombe mitentwickelte, und was danach mit ihm geschah – Christopher Nolans dreistündiges Biopic."
   },
   {
@@ -2063,7 +2063,7 @@
    "regie": "Curtis Hanson",
    "imdb": "tt0119488",
    "wertung": 8.2,
-   "stimmen": 666483,
+   "stimmen": 667523,
    "beschreibung": "Drei sehr unterschiedliche Polizisten stoßen im Los Angeles der 1950er auf ein Netz aus Korruption."
   },
   {
@@ -2080,7 +2080,7 @@
    "regie": "Oliver Hirschbiegel",
    "imdb": "tt0363163",
    "wertung": 8.2,
-   "stimmen": 405561,
+   "stimmen": 406180,
    "beschreibung": "Die letzten Tage im Führerbunker 1945, erzählt aus Sicht von Hitlers Sekretärin – Bruno Ganz in seiner bekanntesten Rolle."
   },
   {
@@ -2095,7 +2095,7 @@
    "regie": "Vittorio De Sica",
    "imdb": "tt0040522",
    "wertung": 8.2,
-   "stimmen": 194162,
+   "stimmen": 194506,
    "beschreibung": "Im Rom der Nachkriegszeit wird einem Arbeiter das Fahrrad gestohlen, das er für seinen Job braucht – ein Klassiker des Neorealismus."
   },
   {
@@ -2112,7 +2112,7 @@
    "regie": "Nitesh Tiwari",
    "imdb": "tt5074352",
    "wertung": 8.3,
-   "stimmen": 250025,
+   "stimmen": 250900,
    "beschreibung": "Ein früherer Ringer trainiert seine Töchter gegen alle Widerstände zu Weltklasse-Ringerinnen – nach einer wahren Geschichte."
   },
   {
@@ -2129,7 +2129,7 @@
    "regie": "Martin Scorsese",
    "imdb": "tt0993846",
    "wertung": 8.2,
-   "stimmen": 1837417,
+   "stimmen": 1841569,
    "beschreibung": "Der Börsenmakler Jordan Belfort wird mit Betrug steinreich und feiert exzessiv – Scorseses wilde Satire."
   },
   {
@@ -2146,7 +2146,7 @@
    "regie": "Peter Farrelly",
    "imdb": "tt6966692",
    "wertung": 8.2,
-   "stimmen": 710924,
+   "stimmen": 713636,
    "beschreibung": "Ein italoamerikanischer Türsteher fährt 1962 einen schwarzen Pianisten auf Tournee durch die Südstaaten."
   },
   {
@@ -2162,7 +2162,7 @@
    "regie": "Peter Weir",
    "imdb": "tt0120382",
    "wertung": 8.2,
-   "stimmen": 1417918,
+   "stimmen": 1421919,
    "beschreibung": "Truman lebt ein ganz normales Leben – ohne zu wissen, dass er der Star einer rund um die Uhr gesendeten Fernsehshow ist."
   },
   {
@@ -2179,7 +2179,7 @@
    "regie": "Thomas Kail",
    "imdb": "tt8503618",
    "wertung": 8.3,
-   "stimmen": 144046,
+   "stimmen": 144533,
    "beschreibung": "Die Aufzeichnung des Broadway-Hits: die Geschichte des US-Gründervaters Alexander Hamilton als Hip-Hop-Musical."
   },
   {
@@ -2196,7 +2196,7 @@
    "regie": "Christopher Nolan",
    "imdb": "tt0372784",
    "wertung": 8.2,
-   "stimmen": 1753334,
+   "stimmen": 1756753,
    "beschreibung": "Bruce Wayne kehrt nach Gotham zurück und wird zu Batman – Christopher Nolans Neustart der Fledermaus."
   },
   {
@@ -2212,7 +2212,7 @@
    "regie": "Martin Scorsese",
    "imdb": "tt0075314",
    "wertung": 8.2,
-   "stimmen": 1047957,
+   "stimmen": 1050295,
    "beschreibung": "Ein schlafloser Vietnam-Veteran fährt nachts Taxi durch New York und steigert sich in einen Rachefeldzug hinein."
   },
   {
@@ -2227,7 +2227,7 @@
    "regie": "Sergio Leone",
    "imdb": "tt0059578",
    "wertung": 8.2,
-   "stimmen": 305418,
+   "stimmen": 305920,
    "beschreibung": "Zwei Kopfgeldjäger tun sich zusammen, um einen gefürchteten Banditen zu fassen – Leones zweiter Dollar-Western."
   },
   {
@@ -2243,7 +2243,7 @@
    "regie": "Stanley Kramer",
    "imdb": "tt0055031",
    "wertung": 8.3,
-   "stimmen": 99044,
+   "stimmen": 99238,
    "beschreibung": "Ein amerikanischer Richter leitet 1948 den Prozess gegen vier NS-Juristen – Gerichtsdrama über Schuld und Gehorsam."
   },
   {
@@ -2259,7 +2259,7 @@
    "regie": "Martin Scorsese",
    "imdb": "tt1130884",
    "wertung": 8.2,
-   "stimmen": 1696463,
+   "stimmen": 1701133,
    "beschreibung": "Zwei US-Marshals suchen in einer Anstalt auf einer Insel nach einer verschwundenen Patientin – und nichts ist, wie es scheint."
   },
   {
@@ -2276,7 +2276,7 @@
    "imdb": "tt0252488",
    "schluessel": "f:hababam-sinifi-sinifta-kaldi-1976",
    "wertung": 8.3,
-   "stimmen": 31795,
+   "stimmen": 31854,
    "beschreibung": "Die chaotischste Klasse eines Istanbuler Internats treibt ihre Lehrer wieder zur Verzweiflung – ein türkischer Komödienklassiker."
   },
   {
@@ -2293,7 +2293,7 @@
    "regie": "Billy Wilder",
    "imdb": "tt0053291",
    "wertung": 8.2,
-   "stimmen": 308623,
+   "stimmen": 309258,
    "beschreibung": "Zwei Musiker werden Zeugen eines Mafiamords und tauchen als Frauen verkleidet in einer Damenkapelle unter."
   },
   {
@@ -2310,7 +2310,7 @@
    "regie": "Phil Lord, Christopher Miller",
    "imdb": "tt12042730",
    "wertung": 8.2,
-   "stimmen": 596778,
+   "stimmen": 613233,
    "beschreibung": "Ein Lehrer wacht ohne Erinnerung allein auf einem Raumschiff auf und soll die Erde vor dem Erlöschen der Sonne retten – nach Andy Weirs Bestseller."
   },
   {
@@ -2327,7 +2327,7 @@
    "regie": "Steven Spielberg",
    "imdb": "tt0107290",
    "wertung": 8.2,
-   "stimmen": 1205738,
+   "stimmen": 1208096,
    "beschreibung": "In einem Freizeitpark mit geklonten Dinosauriern fällt der Strom aus – Spielbergs Abenteuer mit den Sauriern."
   },
   {
@@ -2344,7 +2344,7 @@
    "regie": "Charles Chaplin",
    "imdb": "tt0012349",
    "wertung": 8.2,
-   "stimmen": 147770,
+   "stimmen": 148008,
    "beschreibung": "Chaplins Tramp findet ein ausgesetztes Baby und zieht es groß – sein erster langer Film, komisch und rührend."
   },
   {
@@ -2360,7 +2360,7 @@
    "regie": "Florian Zeller",
    "imdb": "tt10272386",
    "wertung": 8.2,
-   "stimmen": 251862,
+   "stimmen": 252764,
    "beschreibung": "Ein alter Mann mit Demenz versteht die Welt um sich nicht mehr – erzählt aus seiner Sicht, mit Anthony Hopkins."
   },
   {
@@ -2375,7 +2375,7 @@
    "regie": "Paul Thomas Anderson",
    "imdb": "tt0469494",
    "wertung": 8.2,
-   "stimmen": 723489,
+   "stimmen": 725044,
    "beschreibung": "Ein skrupelloser Ölsucher kommt im Kalifornien um 1900 zu Reichtum – und gerät mit einem jungen Prediger aneinander."
   },
   {
@@ -2390,7 +2390,7 @@
    "regie": "Joseph L. Mankiewicz",
    "imdb": "tt0042192",
    "wertung": 8.2,
-   "stimmen": 151159,
+   "stimmen": 151383,
    "beschreibung": "Eine junge Bewunderin schleicht sich ins Leben einer gefeierten Broadway-Diva – scharfzüngig und elegant."
   },
   {
@@ -2407,7 +2407,7 @@
    "regie": "M. Night Shyamalan",
    "imdb": "tt0167404",
    "wertung": 8.2,
-   "stimmen": 1176371,
+   "stimmen": 1180453,
    "beschreibung": "Ein Kinderpsychologe behandelt einen Jungen, der behauptet, tote Menschen zu sehen."
   },
   {
@@ -2424,7 +2424,7 @@
    "regie": "Akira Kurosawa",
    "imdb": "tt0089881",
    "wertung": 8.2,
-   "stimmen": 155872,
+   "stimmen": 156362,
    "beschreibung": "Ein alter Fürst teilt sein Reich unter seinen drei Söhnen auf – Kurosawas „König Lear“ im feudalen Japan."
   },
   {
@@ -2440,7 +2440,7 @@
    "regie": "Martin Scorsese",
    "imdb": "tt0112641",
    "wertung": 8.2,
-   "stimmen": 631363,
+   "stimmen": 632748,
    "beschreibung": "Ein Buchmacher leitet für die Mafia ein Casino in Las Vegas – bis Gier, Gewalt und Liebe alles zerstören."
   },
   {
@@ -2457,7 +2457,7 @@
    "regie": "Ethan Coen, Joel Coen",
    "imdb": "tt0477348",
    "wertung": 8.2,
-   "stimmen": 1221687,
+   "stimmen": 1224631,
    "beschreibung": "Ein Jäger findet Drogengeld in der Wüste und wird von einem eiskalten Killer verfolgt – die Coen-Brüder in Bestform."
   },
   {
@@ -2473,7 +2473,7 @@
    "regie": "Joseph Kosinski",
    "imdb": "tt1745960",
    "wertung": 8.2,
-   "stimmen": 912573,
+   "stimmen": 915067,
    "beschreibung": "Pilot Maverick soll eine junge Elite-Staffel für eine fast unmögliche Mission ausbilden – Flugszenen fürs große Kino."
   },
   {
@@ -2490,7 +2490,7 @@
    "regie": "John Carpenter",
    "imdb": "tt0084787",
    "wertung": 8.2,
-   "stimmen": 542065,
+   "stimmen": 543976,
    "beschreibung": "Forscher in der Antarktis stoßen auf ein Wesen, das jedes Lebewesen nachahmen kann – paranoider Horror-Klassiker."
   },
   {
@@ -2506,7 +2506,7 @@
    "regie": "Clint Eastwood",
    "imdb": "tt0105695",
    "wertung": 8.2,
-   "stimmen": 474800,
+   "stimmen": 475603,
    "beschreibung": "Ein alternder Revolverheld nimmt einen letzten Kopfgeldauftrag an – Clint Eastwoods Abgesang auf den Western."
   },
   {
@@ -2522,8 +2522,8 @@
    ],
    "regie": "Nathan Fielder, Lance Oppenheim",
    "imdb": "tt45368240",
-   "wertung": 9.1,
-   "stimmen": 28267,
+   "wertung": 8.8,
+   "stimmen": 60441,
    "beschreibung": "Nathan Fielder und Lance Oppenheim nähern sich in ihrem eigenwilligen Dokumentarfilm der verurteilten Theranos-Gründerin Elizabeth Holmes."
   },
   {
@@ -2540,7 +2540,7 @@
    "regie": "Guillermo del Toro",
    "imdb": "tt0457430",
    "wertung": 8.2,
-   "stimmen": 756858,
+   "stimmen": 758060,
    "beschreibung": "Im Spanien von 1944 flüchtet ein Mädchen vor seinem grausamen Stiefvater in eine düstere Märchenwelt."
   },
   {
@@ -2557,7 +2557,7 @@
    "regie": "Quentin Tarantino",
    "imdb": "tt0266697",
    "wertung": 8.2,
-   "stimmen": 1331916,
+   "stimmen": 1334275,
    "beschreibung": "Eine Auftragsmörderin erwacht aus dem Koma und rächt sich an ihren früheren Kollegen – Tarantinos Martial-Arts-Rausch."
   },
   {
@@ -2574,7 +2574,7 @@
    "regie": "Denis Villeneuve",
    "imdb": "tt1392214",
    "wertung": 8.2,
-   "stimmen": 967411,
+   "stimmen": 971668,
    "beschreibung": "Als zwei Mädchen verschwinden, nimmt ein verzweifelter Vater die Sache selbst in die Hand – ein düsterer Thriller."
   },
   {
@@ -2590,7 +2590,7 @@
    "regie": "Ron Howard",
    "imdb": "tt0268978",
    "wertung": 8.2,
-   "stimmen": 1068133,
+   "stimmen": 1069780,
    "beschreibung": "Der Mathematiker John Nash revolutioniert die Spieltheorie und kämpft mit einer Schizophrenie."
   },
   {
@@ -2607,7 +2607,7 @@
    "regie": "John Huston",
    "imdb": "tt0040897",
    "wertung": 8.2,
-   "stimmen": 143281,
+   "stimmen": 143536,
    "beschreibung": "Drei Glücksritter suchen in Mexiko nach Gold – und das Misstrauen untereinander wächst mit jedem Fund."
   },
   {
@@ -2624,7 +2624,7 @@
    "regie": "Andrew Stanton, Lee Unkrich",
    "imdb": "tt0266543",
    "wertung": 8.2,
-   "stimmen": 1230936,
+   "stimmen": 1233146,
    "beschreibung": "Clownfisch Marlin durchquert den Ozean, um seinen entführten Sohn zu finden – mit der vergesslichen Dorie an seiner Seite."
   },
   {
@@ -2641,7 +2641,7 @@
    "regie": "Hayao Miyazaki",
    "imdb": "tt0347149",
    "wertung": 8.2,
-   "stimmen": 525337,
+   "stimmen": 526715,
    "beschreibung": "Eine junge Hutmacherin wird in eine alte Frau verwandelt und findet Zuflucht im wandelnden Schloss des Zauberers Howl."
   },
   {
@@ -2658,7 +2658,7 @@
    "regie": "Akira Kurosawa",
    "imdb": "tt0055630",
    "wertung": 8.2,
-   "stimmen": 145407,
+   "stimmen": 145661,
    "beschreibung": "Ein herrenloser Samurai spielt in einer Stadt zwei verfeindete Banden gegeneinander aus – Vorlage für „Für eine Handvoll Dollar“."
   },
   {
@@ -2675,7 +2675,7 @@
    "imdb": "tt0346336",
    "schluessel": "f:la-meglio-gioventu-2003",
    "wertung": 8.4,
-   "stimmen": 29046,
+   "stimmen": 29175,
    "beschreibung": "Zwei Brüder aus Rom und ihre Familie durch vier Jahrzehnte italienischer Geschichte – ursprünglich fürs Fernsehen, gut sechs Stunden lang."
   },
   {
@@ -2692,7 +2692,7 @@
    "regie": "John Sturges",
    "imdb": "tt0057115",
    "wertung": 8.2,
-   "stimmen": 281461,
+   "stimmen": 281896,
    "beschreibung": "Alliierte Kriegsgefangene planen den Massenausbruch aus einem deutschen Lager – mit Steve McQueen auf dem Motorrad."
   },
   {
@@ -2709,7 +2709,7 @@
    "regie": "Terry Gilliam, Terry Jones",
    "imdb": "tt0071853",
    "wertung": 8.1,
-   "stimmen": 609991,
+   "stimmen": 610833,
    "beschreibung": "König Artus und seine Ritter suchen den Heiligen Gral – Monty Pythons absurder Klassiker, ohne Pferde, aber mit Kokosnüssen."
   },
   {
@@ -2725,7 +2725,7 @@
    "regie": "David Lynch",
    "imdb": "tt0080678",
    "wertung": 8.2,
-   "stimmen": 286096,
+   "stimmen": 286835,
    "beschreibung": "Im viktorianischen London nimmt sich ein Arzt eines schwer entstellten Mannes an, der als Jahrmarktsattraktion ausgestellt wurde."
   },
   {
@@ -2742,7 +2742,7 @@
    "regie": "Sergio Pablos, Carlos Martínez López",
    "imdb": "tt4729430",
    "wertung": 8.2,
-   "stimmen": 244697,
+   "stimmen": 245897,
    "beschreibung": "Ein fauler Postbote wird in ein abgelegenes Inseldorf versetzt und freundet sich mit einem einsamen Spielzeugmacher an – ein Weihnachtsfilm."
   },
   {
@@ -2758,7 +2758,7 @@
    "regie": "Alfred Hitchcock",
    "imdb": "tt0046912",
    "wertung": 8.1,
-   "stimmen": 208111,
+   "stimmen": 208514,
    "beschreibung": "Ein Ex-Tennisprofi plant den perfekten Mord an seiner reichen Frau – doch etwas geht schief. Ein Hitchcock-Krimi."
   },
   {
@@ -2775,7 +2775,7 @@
    "regie": "Victor Fleming, George Cukor, Sam Wood",
    "imdb": "tt0031381",
    "wertung": 8.2,
-   "stimmen": 360188,
+   "stimmen": 360747,
    "beschreibung": "Die eigensinnige Scarlett O'Hara im amerikanischen Bürgerkrieg und danach – das große Melodram, fast vier Stunden lang."
   },
   {
@@ -2792,7 +2792,7 @@
    "regie": "Juan José Campanella",
    "imdb": "tt1305806",
    "wertung": 8.2,
-   "stimmen": 246788,
+   "stimmen": 247296,
    "beschreibung": "Ein pensionierter Justizbeamter schreibt einen Roman über einen ungelösten Mordfall, der ihn nie losgelassen hat."
   },
   {
@@ -2809,7 +2809,7 @@
    "regie": "Roman Polanski",
    "imdb": "tt0071315",
    "wertung": 8.1,
-   "stimmen": 381972,
+   "stimmen": 382662,
    "beschreibung": "Ein Privatdetektiv im Los Angeles der 1930er stößt bei einem Ehebruchfall auf einen Skandal um Wasserrechte – Neo-Noir."
   },
   {
@@ -2826,7 +2826,7 @@
    "regie": "Guy Ritchie",
    "imdb": "tt0120735",
    "wertung": 8.1,
-   "stimmen": 656683,
+   "stimmen": 657625,
    "beschreibung": "Vier Kumpel aus London verschulden sich bei einem Gangster und geraten in ein Chaos aus Gaunern und Waffen."
   },
   {
@@ -2843,7 +2843,7 @@
    "regie": "James McTeigue",
    "imdb": "tt0434409",
    "wertung": 8.1,
-   "stimmen": 1261143,
+   "stimmen": 1263175,
    "beschreibung": "In einem totalitären Großbritannien kämpft ein maskierter Rächer gegen das Regime – mit einer jungen Frau an seiner Seite."
   },
   {
@@ -2860,7 +2860,7 @@
    "regie": "Akira Kurosawa",
    "imdb": "tt0042876",
    "wertung": 8.1,
-   "stimmen": 199616,
+   "stimmen": 199983,
    "beschreibung": "Ein Verbrechen im Wald, vier Zeugen, vier Versionen – Kurosawas Klassiker über die Wahrheit."
   },
   {
@@ -2877,7 +2877,7 @@
    "regie": "Pete Docter, Ronnie Del Carmen",
    "imdb": "tt2096673",
    "wertung": 8.1,
-   "stimmen": 938332,
+   "stimmen": 940435,
    "beschreibung": "Freude, Kummer, Wut, Angst und Ekel steuern ein Mädchen durch einen schwierigen Umzug – Pixar von seiner klügsten Seite."
   },
   {
@@ -2894,7 +2894,7 @@
    "regie": "Martin McDonagh",
    "imdb": "tt5027774",
    "wertung": 8.1,
-   "stimmen": 619643,
+   "stimmen": 621669,
    "beschreibung": "Eine wütende Mutter mietet drei Werbetafeln, um die Polizei an den ungelösten Mord an ihrer Tochter zu erinnern."
   },
   {
@@ -2911,7 +2911,7 @@
    "regie": "Steven Spielberg",
    "imdb": "tt0264464",
    "wertung": 8.1,
-   "stimmen": 1273348,
+   "stimmen": 1276510,
    "beschreibung": "Ein junger Hochstapler gibt sich als Pilot, Arzt und Anwalt aus, ein FBI-Agent ist ihm auf den Fersen – nach einer wahren Geschichte."
   },
   {
@@ -2926,7 +2926,7 @@
    "regie": "Danny Boyle",
    "imdb": "tt0117951",
    "wertung": 8.1,
-   "stimmen": 777690,
+   "stimmen": 778811,
    "beschreibung": "Eine Clique junger Junkies in Edinburgh zwischen Rausch, Absturz und Ausstiegsplänen – laut, schnell und schwarzhumorig."
   },
   {
@@ -2943,7 +2943,7 @@
    "regie": "David Lean",
    "imdb": "tt0050212",
    "wertung": 8.1,
-   "stimmen": 252752,
+   "stimmen": 253677,
    "beschreibung": "Britische Kriegsgefangene sollen für die Japaner eine Eisenbahnbrücke bauen – und ihr Oberst macht daraus eine Ehrensache."
   },
   {
@@ -2960,7 +2960,7 @@
    "regie": "Martin Scorsese",
    "imdb": "tt0081398",
    "wertung": 8.1,
-   "stimmen": 416250,
+   "stimmen": 416876,
    "beschreibung": "Aufstieg und Selbstzerstörung des Boxers Jake LaMotta – in Schwarz-Weiß, mit Robert De Niro."
   },
   {
@@ -2977,7 +2977,7 @@
    "regie": "David Yates",
    "imdb": "tt1201607",
    "wertung": 8.1,
-   "stimmen": 1068956,
+   "stimmen": 1071680,
    "beschreibung": "Die Entscheidungsschlacht um Hogwarts: Harry stellt sich Voldemort – das Finale der Reihe."
   },
   {
@@ -2993,7 +2993,7 @@
    "regie": "Joel Coen, Ethan Coen",
    "imdb": "tt0116282",
    "wertung": 8.1,
-   "stimmen": 802085,
+   "stimmen": 804068,
    "beschreibung": "Ein Autoverkäufer lässt seine eigene Frau entführen, und eine hochschwangere Polizistin ermittelt – ein Coen-Krimi im Schnee."
   },
   {
@@ -3011,7 +3011,7 @@
    "imdb": "tt32820897",
    "schluessel": "f:gekijo-ban-kimetsu-no-yaiba-mugen-jo-hen-2025",
    "wertung": 8.3,
-   "stimmen": 89877,
+   "stimmen": 91484,
    "beschreibung": "Tanjiro und die Dämonenjäger werden ins Unendlichkeitsschloss gezogen – der Auftakt zum großen Finale des Animes."
   },
   {
@@ -3029,7 +3029,7 @@
    "imdb": "tt29623480",
    "schluessel": "f:the-wild-robot-2024",
    "wertung": 8.1,
-   "stimmen": 242125,
+   "stimmen": 243796,
    "beschreibung": "Ein Roboter strandet auf einer wilden Insel und zieht ein verwaistes Gänseküken groß – ein berührender Animationsfilm."
   },
   {
@@ -3046,7 +3046,7 @@
    "regie": "Gavin O'Connor",
    "imdb": "tt1291584",
    "wertung": 8.1,
-   "stimmen": 535578,
+   "stimmen": 536306,
    "beschreibung": "Zwei entfremdete Brüder treten im selben Mixed-Martial-Arts-Turnier an – ein Sportdrama mit viel Wucht."
   },
   {
@@ -3062,7 +3062,7 @@
    "regie": "Peter Weir",
    "imdb": "tt0097165",
    "wertung": 8.1,
-   "stimmen": 675465,
+   "stimmen": 678040,
    "beschreibung": "Ein unkonventioneller Englischlehrer begeistert die Schüler eines strengen Internats für Poesie – „Carpe diem“."
   },
   {
@@ -3078,7 +3078,7 @@
    "regie": "Clint Eastwood",
    "imdb": "tt0405159",
    "wertung": 8.1,
-   "stimmen": 776713,
+   "stimmen": 777890,
    "beschreibung": "Eine entschlossene Kellnerin überredet einen alten Boxtrainer, sie zu trainieren – mehr Drama, als man erwartet."
   },
   {
@@ -3094,7 +3094,7 @@
    "regie": "William Wyler",
    "imdb": "tt0052618",
    "wertung": 8.1,
-   "stimmen": 274594,
+   "stimmen": 274991,
    "beschreibung": "Ein jüdischer Prinz wird von seinem römischen Jugendfreund verraten und sinnt auf Rache – mit dem berühmten Wagenrennen."
   },
   {
@@ -3109,7 +3109,7 @@
    "regie": "Clint Eastwood",
    "imdb": "tt1205489",
    "wertung": 8.1,
-   "stimmen": 873572,
+   "stimmen": 874770,
    "beschreibung": "Ein verbitterter Korea-Veteran freundet sich widerwillig mit seinen Nachbarn aus einer Hmong-Familie an."
   },
   {
@@ -3126,7 +3126,7 @@
    "regie": "George Miller",
    "imdb": "tt1392190",
    "wertung": 8.1,
-   "stimmen": 1226782,
+   "stimmen": 1228970,
    "beschreibung": "In einer Wüsten-Endzeit fliehen Max und Furiosa mit einem Tanklaster vor einem Tyrannen – zwei Stunden Vollgas."
   },
   {
@@ -3143,7 +3143,7 @@
    "regie": "Stanley Kubrick",
    "imdb": "tt0072684",
    "wertung": 8.1,
-   "stimmen": 210050,
+   "stimmen": 210757,
    "beschreibung": "Ein irischer Glücksritter will im 18. Jahrhundert in die englische Aristokratie aufsteigen – teils bei Kerzenlicht gedreht."
   },
   {
@@ -3160,7 +3160,7 @@
    "regie": "Hayao Miyazaki",
    "imdb": "tt0096283",
    "wertung": 8.1,
-   "stimmen": 442902,
+   "stimmen": 444248,
    "beschreibung": "Zwei Schwestern ziehen aufs Land und entdecken im Wald den sanften Geist Totoro – Ghibli für jedes Alter."
   },
   {
@@ -3177,7 +3177,7 @@
    "regie": "Majid Majidi",
    "imdb": "tt0118849",
    "wertung": 8.2,
-   "stimmen": 91862,
+   "stimmen": 92069,
    "beschreibung": "Ein Junge in Teheran verliert die Schuhe seiner Schwester, und die beiden teilen sich heimlich ein Paar."
   },
   {
@@ -3194,7 +3194,7 @@
    "regie": "Mel Gibson",
    "imdb": "tt2119532",
    "wertung": 8.1,
-   "stimmen": 702355,
+   "stimmen": 704579,
    "beschreibung": "Ein Sanitäter verweigert im Zweiten Weltkrieg die Waffe und rettet auf Okinawa Dutzende Kameraden – nach einer wahren Geschichte."
   },
   {
@@ -3211,7 +3211,7 @@
    "regie": "Wes Anderson",
    "imdb": "tt2278388",
    "wertung": 8.1,
-   "stimmen": 991736,
+   "stimmen": 993638,
    "beschreibung": "Ein legendärer Concierge und sein Lehrling geraten in einen Kunstraub und einen Erbstreit – Wes Anderson in Bestform."
   },
   {
@@ -3228,7 +3228,7 @@
    "regie": "Steve McQueen",
    "imdb": "tt2024544",
    "wertung": 8.1,
-   "stimmen": 797867,
+   "stimmen": 799002,
    "beschreibung": "Ein freier Schwarzer aus New York wird 1841 entführt und als Sklave verkauft – nach einer wahren Geschichte."
   },
   {
@@ -3244,7 +3244,7 @@
    "regie": "Richard Linklater",
    "imdb": "tt0112471",
    "wertung": 8.1,
-   "stimmen": 386596,
+   "stimmen": 387660,
    "beschreibung": "Ein Amerikaner und eine Französin lernen sich im Zug kennen und verbringen eine Nacht in Wien – nur Gespräche, und es wirkt."
   },
   {
@@ -3261,7 +3261,7 @@
    "regie": "Ridley Scott",
    "imdb": "tt0083658",
    "wertung": 8.1,
-   "stimmen": 896352,
+   "stimmen": 899047,
    "beschreibung": "Im Los Angeles von 2019 jagt ein Blade Runner künstliche Menschen, die auf der Erde untergetaucht sind – Neo-Noir-Science-Fiction."
   },
   {
@@ -3278,7 +3278,7 @@
    "regie": "Jon Watts",
    "imdb": "tt10872600",
    "wertung": 8.1,
-   "stimmen": 1087060,
+   "stimmen": 1091777,
    "beschreibung": "Peters Identität ist aufgeflogen, ein Zauber soll helfen – und öffnet das Multiversum für alte Bekannte."
   },
   {
@@ -3295,7 +3295,7 @@
    "regie": "Bong Joon Ho",
    "imdb": "tt0353969",
    "wertung": 8.1,
-   "stimmen": 278439,
+   "stimmen": 279718,
    "beschreibung": "Zwei Polizisten jagen in den 1980ern einen Serienmörder in Südkorea – Bong Joon-hos Krimi nach wahren Fällen."
   },
   {
@@ -3312,7 +3312,7 @@
    "regie": "Brad Bird, Jan Pinkava",
    "imdb": "tt0382932",
    "wertung": 8.1,
-   "stimmen": 972950,
+   "stimmen": 975605,
    "beschreibung": "Eine Ratte mit feiner Nase träumt davon, in Paris Koch zu werden – und tut sich mit einem tollpatschigen Küchenjungen zusammen."
   },
   {
@@ -3329,7 +3329,7 @@
    "regie": "David Fincher",
    "imdb": "tt2267998",
    "wertung": 8.1,
-   "stimmen": 1194996,
+   "stimmen": 1197651,
    "beschreibung": "Am fünften Hochzeitstag verschwindet eine Frau spurlos – und ihr Mann gerät unter Verdacht. David Finchers Psychothriller."
   },
   {
@@ -3346,7 +3346,7 @@
    "regie": "Dean DeBlois, Chris Sanders",
    "imdb": "tt0892769",
    "wertung": 8.1,
-   "stimmen": 913717,
+   "stimmen": 915682,
    "beschreibung": "Ein schmächtiger Wikingerjunge freundet sich mit einem verletzten Drachen an, statt ihn zu töten."
   },
   {
@@ -3363,7 +3363,7 @@
    "regie": "Pete Docter, David Silverman, Lee Unkrich",
    "imdb": "tt0198781",
    "wertung": 8.1,
-   "stimmen": 1097410,
+   "stimmen": 1099471,
    "beschreibung": "In der Monsterwelt erschrecken Sulley und Mike Kinder, um Energie zu gewinnen – bis ein kleines Mädchen in ihre Welt gerät."
   },
   {
@@ -3379,7 +3379,7 @@
    "regie": "Steven Spielberg",
    "imdb": "tt0073195",
    "wertung": 8.1,
-   "stimmen": 754015,
+   "stimmen": 755397,
    "beschreibung": "Ein Weißer Hai terrorisiert einen Badeort, und drei Männer fahren hinaus, um ihn zu jagen – Spielbergs Durchbruch."
   },
   {
@@ -3396,7 +3396,7 @@
    "regie": "Jim Sheridan",
    "imdb": "tt0107207",
    "wertung": 8.1,
-   "stimmen": 205631,
+   "stimmen": 205991,
    "beschreibung": "Ein junger Nordire wird für einen IRA-Anschlag verurteilt, den er nicht begangen hat – nach einer wahren Geschichte."
   },
   {
@@ -3413,7 +3413,7 @@
    "regie": "Damián Szifron",
    "imdb": "tt3011894",
    "wertung": 8.1,
-   "stimmen": 242946,
+   "stimmen": 243481,
    "beschreibung": "Sechs Episoden über Menschen, die die Beherrschung verlieren – eine schwarze Komödie aus Argentinien."
   },
   {
@@ -3430,7 +3430,7 @@
    "regie": "James Mangold",
    "imdb": "tt1950186",
    "wertung": 8.1,
-   "stimmen": 591891,
+   "stimmen": 593807,
    "beschreibung": "Ein Autobauer und ein Rennfahrer sollen für Ford die Ferraris in Le Mans schlagen – Motorsport-Drama nach wahren Ereignissen."
   },
   {
@@ -3447,7 +3447,7 @@
    "regie": "Charles Chaplin",
    "imdb": "tt0015864",
    "wertung": 8.1,
-   "stimmen": 129668,
+   "stimmen": 129878,
    "beschreibung": "Chaplins Tramp sucht in Alaska nach Gold und isst vor Hunger seinen Schuh – mit dem berühmten Brötchentanz."
   },
   {
@@ -3464,7 +3464,7 @@
    "regie": "Buster Keaton",
    "imdb": "tt0015324",
    "wertung": 8.1,
-   "stimmen": 67530,
+   "stimmen": 67734,
    "beschreibung": "Ein Filmvorführer träumt sich in die Leinwand hinein und wird zum Meisterdetektiv – Buster Keatons verblüffende Stummfilmtricks."
   },
   {
@@ -3481,7 +3481,7 @@
    "regie": "Adam Elliot",
    "imdb": "tt0978762",
    "wertung": 8.1,
-   "stimmen": 204184,
+   "stimmen": 204511,
    "beschreibung": "Ein Mädchen aus Melbourne und ein Mann mit Asperger in New York schreiben sich jahrelang Briefe – Knetanimation für Erwachsene."
   },
   {
@@ -3497,7 +3497,7 @@
    "regie": "Michael Cimino",
    "imdb": "tt0077416",
    "wertung": 8.1,
-   "stimmen": 391412,
+   "stimmen": 392224,
    "beschreibung": "Drei Freunde aus einer Stahlarbeiterstadt ziehen in den Vietnamkrieg – und kommen verändert oder gar nicht zurück."
   },
   {
@@ -3514,7 +3514,7 @@
    "regie": "Clyde Bruckman, Buster Keaton",
    "imdb": "tt0017925",
    "wertung": 8.1,
-   "stimmen": 106709,
+   "stimmen": 106896,
    "beschreibung": "Ein Lokführer jagt im Bürgerkrieg seiner gestohlenen Lokomotive hinterher – Buster Keatons Stummfilm-Actionkomödie."
   },
   {
@@ -3531,7 +3531,7 @@
    "regie": "Henri-Georges Clouzot",
    "imdb": "tt0046268",
    "wertung": 8.1,
-   "stimmen": 74774,
+   "stimmen": 74912,
    "beschreibung": "Vier Männer sollen zwei Lastwagen voller Nitroglyzerin über holprige Pisten fahren – Spannung pur."
   },
   {
@@ -3547,7 +3547,7 @@
    "regie": "Frank Capra",
    "imdb": "tt0031679",
    "wertung": 8.1,
-   "stimmen": 130966,
+   "stimmen": 131165,
    "beschreibung": "Ein naiver Pfadfinderleiter wird Senator und legt sich mit der Korruption im Kongress an."
   },
   {
@@ -3564,7 +3564,7 @@
    "regie": "James Mangold",
    "imdb": "tt3315342",
    "wertung": 8.1,
-   "stimmen": 946514,
+   "stimmen": 948797,
    "beschreibung": "Ein gealterter Wolverine soll ein Mädchen mit ähnlichen Kräften in Sicherheit bringen – ein harter, melancholischer Abschied."
   },
   {
@@ -3581,7 +3581,7 @@
    "regie": "Elia Kazan",
    "imdb": "tt0047296",
    "wertung": 8.1,
-   "stimmen": 182422,
+   "stimmen": 183327,
    "beschreibung": "Ein Ex-Boxer arbeitet im Hafen für einen korrupten Gewerkschaftsboss und entscheidet sich, gegen ihn auszusagen – mit Marlon Brando."
   },
   {
@@ -3597,7 +3597,7 @@
    "regie": "John G. Avildsen",
    "imdb": "tt0075148",
    "wertung": 8.1,
-   "stimmen": 706744,
+   "stimmen": 710332,
    "beschreibung": "Ein unbekannter Boxer aus Philadelphia bekommt die Chance, gegen den Weltmeister anzutreten – und trainiert wie besessen."
   },
   {
@@ -3613,7 +3613,7 @@
    "regie": "Ingmar Bergman",
    "imdb": "tt0050986",
    "wertung": 8.1,
-   "stimmen": 126380,
+   "stimmen": 126593,
    "beschreibung": "Ein alter Professor fährt zu seiner Ehrung und blickt unterwegs auf sein Leben zurück – Ingmar Bergmans Roadmovie."
   },
   {
@@ -3628,7 +3628,7 @@
    "regie": "Yasujirô Ozu",
    "imdb": "tt0046438",
    "wertung": 8.1,
-   "stimmen": 79326,
+   "stimmen": 79505,
    "beschreibung": "Ein altes Ehepaar besucht seine erwachsenen Kinder in Tokio, die kaum Zeit für sie haben – leise und bewegend."
   },
   {
@@ -3645,7 +3645,7 @@
    "regie": "Carol Reed",
    "imdb": "tt0041959",
    "wertung": 8.1,
-   "stimmen": 198166,
+   "stimmen": 198537,
    "beschreibung": "Ein Schriftsteller sucht im zerbombten Wien nach der Wahrheit über den Tod seines Freundes Harry Lime – mit Zitherklängen."
   },
   {
@@ -3662,7 +3662,7 @@
    "regie": "Gore Verbinski",
    "imdb": "tt0325980",
    "wertung": 8.1,
-   "stimmen": 1352532,
+   "stimmen": 1355362,
    "beschreibung": "Captain Jack Sparrow hilft einem Schmied, die von verfluchten Piraten entführte Tochter des Gouverneurs zu retten."
   },
   {
@@ -3679,7 +3679,7 @@
    "regie": "Tom McCarthy",
    "imdb": "tt1895587",
    "wertung": 8.1,
-   "stimmen": 543221,
+   "stimmen": 544122,
    "beschreibung": "Reporter des Boston Globe decken den massenhaften Kindesmissbrauch in der katholischen Kirche auf – Oscar als bester Film."
   },
   {
@@ -3697,7 +3697,7 @@
    "imdb": "tt26548265",
    "schluessel": "f:maharaja-2024",
    "wertung": 8.3,
-   "stimmen": 87209,
+   "stimmen": 87840,
    "beschreibung": "Ein Friseur meldet der Polizei den Diebstahl einer Mülltonne – und hinter der seltsamen Anzeige steckt viel mehr. Ein tamilischer Thriller."
   },
   {
@@ -3713,7 +3713,7 @@
    "regie": "James Cameron",
    "imdb": "tt0088247",
    "wertung": 8.1,
-   "stimmen": 1024088,
+   "stimmen": 1026427,
    "beschreibung": "Ein Cyborg aus der Zukunft soll eine Kellnerin töten, ein Soldat soll sie schützen – der Film, der Arnold Schwarzenegger berühmt machte."
   },
   {
@@ -3729,7 +3729,7 @@
    "regie": "Mathieu Kassovitz",
    "imdb": "tt0113247",
    "wertung": 8.1,
-   "stimmen": 233796,
+   "stimmen": 234546,
    "beschreibung": "24 Stunden mit drei Freunden aus einer Pariser Banlieue nach einer Nacht voller Krawalle – in Schwarz-Weiß."
   },
   {
@@ -3745,7 +3745,7 @@
    "regie": "Joel Coen, Ethan Coen",
    "imdb": "tt0118715",
    "wertung": 8.1,
-   "stimmen": 927763,
+   "stimmen": 929018,
    "beschreibung": "Der Dude, Kiffer und Bowlingfan, wird mit einem Millionär verwechselt – und schlittert in einen absurden Entführungsfall."
   },
   {
@@ -3762,7 +3762,7 @@
    "regie": "T.J. Gnanavel",
    "imdb": "tt15097216",
    "wertung": 8.6,
-   "stimmen": 237329,
+   "stimmen": 237676,
    "beschreibung": "Ein Anwalt kämpft für eine Frau aus einer ausgegrenzten Stammesgemeinschaft, deren Mann in Polizeigewahrsam verschwunden ist – nach wahren Ereignissen."
   },
   {
@@ -3778,7 +3778,7 @@
    "regie": "Ingmar Bergman",
    "imdb": "tt0050976",
    "wertung": 8.1,
-   "stimmen": 219021,
+   "stimmen": 219496,
    "beschreibung": "Ein Ritter kehrt von den Kreuzzügen zurück und spielt mit dem Tod Schach um sein Leben – Bergmans Klassiker."
   },
   {
@@ -3794,7 +3794,7 @@
    "regie": "Lenny Abrahamson",
    "imdb": "tt3170832",
    "wertung": 8.1,
-   "stimmen": 486710,
+   "stimmen": 487364,
    "beschreibung": "Eine Mutter und ihr fünfjähriger Sohn leben eingesperrt in einem einzigen Raum – und wagen die Flucht in die Welt draußen."
   },
   {
@@ -3811,7 +3811,7 @@
    "regie": "Terry George",
    "imdb": "tt0395169",
    "wertung": 8.1,
-   "stimmen": 396045,
+   "stimmen": 396483,
    "beschreibung": "Ein Hotelmanager versteckt während des Völkermords in Ruanda über tausend Flüchtlinge – nach einer wahren Geschichte."
   },
   {
@@ -3827,7 +3827,7 @@
    "regie": "Oliver Stone",
    "imdb": "tt0091763",
    "wertung": 8,
-   "stimmen": 479351,
+   "stimmen": 480032,
    "beschreibung": "Ein junger Freiwilliger erlebt den Vietnamkrieg zwischen zwei Sergeants, die unterschiedlicher nicht sein könnten."
   },
   {
@@ -3844,7 +3844,7 @@
    "regie": "William Wyler",
    "imdb": "tt0036868",
    "wertung": 8.1,
-   "stimmen": 77547,
+   "stimmen": 77762,
    "beschreibung": "Drei Veteranen kehren aus dem Zweiten Weltkrieg in ihre Kleinstadt zurück und finden nur schwer ins zivile Leben."
   },
   {
@@ -3861,7 +3861,7 @@
    "regie": "Robert Wise",
    "imdb": "tt0059742",
    "wertung": 8.1,
-   "stimmen": 296930,
+   "stimmen": 297661,
    "beschreibung": "Eine junge Novizin wird Kindermädchen bei einer Kapitänsfamilie in Salzburg – ein Musical voller Ohrwürmer."
   },
   {
@@ -3877,7 +3877,7 @@
    "regie": "Richard Linklater",
    "imdb": "tt0381681",
    "wertung": 8.1,
-   "stimmen": 321318,
+   "stimmen": 321994,
    "beschreibung": "Neun Jahre nach ihrer Nacht in Wien treffen sich Jesse und Céline in Paris wieder – für einen einzigen Nachmittag."
   },
   {
@@ -3894,7 +3894,7 @@
    "regie": "Brad Bird",
    "imdb": "tt0317705",
    "wertung": 8,
-   "stimmen": 922566,
+   "stimmen": 924499,
    "beschreibung": "Eine Superheldenfamilie muss aus dem Ruhestand zurück, um die Welt zu retten – Pixar im Agentenfilm-Stil."
   },
   {
@@ -3909,7 +3909,7 @@
    "regie": "William Friedkin",
    "imdb": "tt0070047",
    "wertung": 8.1,
-   "stimmen": 509505,
+   "stimmen": 510714,
    "beschreibung": "Ein zwölfjähriges Mädchen ist von einem Dämon besessen, und zwei Priester versuchen einen Exorzismus – ein Horror-Meilenstein."
   },
   {
@@ -3926,7 +3926,7 @@
    "regie": "Lasse Hallström",
    "imdb": "tt1028532",
    "wertung": 8.1,
-   "stimmen": 350383,
+   "stimmen": 351196,
    "beschreibung": "Ein Akita-Hund wartet jeden Tag am Bahnhof auf sein Herrchen – nach einer wahren Geschichte, Taschentücher bereithalten."
   },
   {
@@ -3944,7 +3944,7 @@
    "imdb": "tt5323662",
    "schluessel": "f:koe-no-katachi-2016",
    "wertung": 8.2,
-   "stimmen": 152968,
+   "stimmen": 154086,
    "beschreibung": "Ein Junge, der eine gehörlose Mitschülerin gemobbt hat, sucht Jahre später Vergebung – ein feinfühliger Anime über Schuld."
   },
   {
@@ -3961,7 +3961,7 @@
    "regie": "Ron Howard",
    "imdb": "tt1979320",
    "wertung": 8.1,
-   "stimmen": 569629,
+   "stimmen": 570839,
    "beschreibung": "Die Rivalität zwischen Niki Lauda und James Hunt in der Formel-1-Saison 1976 – rasant erzählt."
   },
   {
@@ -3978,7 +3978,7 @@
    "regie": "Victor Fleming, George Cukor, Mervyn LeRoy",
    "imdb": "tt0032138",
    "wertung": 8.1,
-   "stimmen": 474760,
+   "stimmen": 475670,
    "beschreibung": "Ein Wirbelsturm trägt Dorothy ins Zauberland Oz, wo sie mit Vogelscheuche, Blechmann und Löwe den Zauberer sucht."
   },
   {
@@ -3995,7 +3995,7 @@
    "regie": "Carl Theodor Dreyer",
    "imdb": "tt0019254",
    "wertung": 8.1,
-   "stimmen": 69728,
+   "stimmen": 69912,
    "beschreibung": "Der Prozess gegen Jeanne d'Arc, fast nur in Gesichtern erzählt – ein Stummfilm von 1928, der unter die Haut geht."
   },
   {
@@ -4011,7 +4011,7 @@
    "regie": "Rob Reiner",
    "imdb": "tt0092005",
    "wertung": 8.1,
-   "stimmen": 497951,
+   "stimmen": 499198,
    "beschreibung": "Vier Jungs machen sich 1959 auf die Suche nach einer Leiche im Wald – über Freundschaft und das Ende der Kindheit."
   },
   {
@@ -4028,7 +4028,7 @@
    "regie": "Brad Bird",
    "imdb": "tt0129167",
    "wertung": 8.1,
-   "stimmen": 267474,
+   "stimmen": 268221,
    "beschreibung": "Ein Junge freundet sich im Amerika der 1950er mit einem riesigen Roboter an, den das Militär jagt."
   },
   {
@@ -4044,7 +4044,7 @@
    "regie": "Çagan Irmak",
    "imdb": "tt0476735",
    "wertung": 8.2,
-   "stimmen": 102778,
+   "stimmen": 103031,
    "beschreibung": "Ein Sohn kehrt nach Jahren mit seinem Jungen auf den Hof der Familie zurück und muss sich mit seinem Vater aussöhnen – türkisches Familiendrama."
   },
   {
@@ -4061,7 +4061,7 @@
    "regie": "Park Chan-wook",
    "imdb": "tt4016934",
    "wertung": 8.1,
-   "stimmen": 210090,
+   "stimmen": 210748,
    "beschreibung": "Im Korea der 1930er soll eine Taschendiebin eine reiche Erbin um ihr Vermögen bringen – ein raffinierter Thriller voller Wendungen."
   },
   {
@@ -4076,7 +4076,7 @@
    "regie": "Sidney Lumet",
    "imdb": "tt0074958",
    "wertung": 8,
-   "stimmen": 188769,
+   "stimmen": 189127,
    "beschreibung": "Ein TV-Moderator rastet live aus, und der Sender macht daraus Quote – eine prophetische Satire auf das Fernsehen."
   },
   {
@@ -4092,7 +4092,7 @@
    "regie": "Gillo Pontecorvo",
    "imdb": "tt0058946",
    "wertung": 8.1,
-   "stimmen": 77561,
+   "stimmen": 77772,
    "beschreibung": "Der Unabhängigkeitskampf in Algier gegen die französische Kolonialmacht, gedreht wie eine Dokumentation."
   },
   {
@@ -4110,7 +4110,7 @@
    "imdb": "tt11032374",
    "schluessel": "f:kimetsu-no-yaiba-mugen-ressha-hen-2020",
    "wertung": 8.2,
-   "stimmen": 104189,
+   "stimmen": 104548,
    "beschreibung": "Tanjiro und seine Gefährten steigen in einen Zug, in dem Menschen spurlos verschwinden – ein Anime-Kinohit."
   },
   {
@@ -4125,7 +4125,7 @@
    "regie": "John Ford",
    "imdb": "tt0032551",
    "wertung": 8.1,
-   "stimmen": 107959,
+   "stimmen": 108114,
    "beschreibung": "Eine Farmerfamilie aus Oklahoma zieht während der Wirtschaftskrise auf der Suche nach Arbeit nach Kalifornien."
   },
   {
@@ -4142,7 +4142,7 @@
    "regie": "Ernst Lubitsch",
    "imdb": "tt0035446",
    "wertung": 8.1,
-   "stimmen": 50616,
+   "stimmen": 50708,
    "beschreibung": "Eine Schauspieltruppe im besetzten Warschau führt die Nazis an der Nase herum – Ernst Lubitschs mutige Komödie."
   }
  ]

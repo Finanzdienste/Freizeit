@@ -641,7 +641,7 @@ aus.
 | --- | --- |
 | `id` | stabile Kennung, klein mit Bindestrichen; **gleiche Veranstaltung → gleiche `id`, auch im nächsten Lauf** – die Bock-Haken hängen an `id` und Tag |
 | `daten` | Tage im Zeitraum `von`–`bis`, an denen der Termin stattfindet; Wiederholungen stehen an **jedem** ihrer Tage. Konzerte mit `kuenstler` oder `tipp` dürfen bis 400 Tage voraus liegen |
-| `zeit` | Beginn `HH:MM` oder Zeitraum `HH:MM–HH:MM`; immer mit Doppelpunkt, sonst greifen die Zeitregeln nicht. Bei `ganztags` freier Text („Fr 14–22, Sa 10–22“) |
+| `zeit` | Beginn `HH:MM` oder Zeitraum `HH:MM–HH:MM`, immer in deutscher Zeit und mit Doppelpunkt, sonst greifen die Zeitregeln nicht. Bei `ganztags` freier Text („Fr 14–22, Sa 10–22“). Achtung: bundesliga.com zeigt Anstoßzeiten eine Stunde zu früh (Weltzeit) – Zeiten von Bundesliga und 2. Bundesliga beim Verein oder beim Ticketanbieter prüfen (Fr 20:30, Sa 15:30/18:30, So 15:30/17:30/19:30; 2. Liga Fr 18:30/20:30, Sa 13:00/20:30, So 13:30) |
 | `zeiten` | abweichende Uhrzeit je Tag, `{ "2026-11-04": "20:15" }`; zwei Vorstellungen: `"15:00 + 20:00"`. Nur für Tage aus `daten` |
 | `ende` | Ende `HH:MM`, bekannt oder geschätzt (Film: Laufzeit + ca. 15 Min. Werbung) |
 | `dauer` | Dauer in Minuten, wenn kein `ende` |

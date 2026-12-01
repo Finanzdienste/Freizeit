@@ -160,6 +160,13 @@ größeren Änderungen den passenden Abschnitt lesen.
 
 Den Ideen-Katalog daten/ideen.json pflegt Tobi von Hand; kein Lauf fasst ihn an.
 
+Selbst pushen kann der Monatsplan nur, wenn Finanzdienste/Freizeit als
+Repository an der Aufgabe hängt – das stellt nur Tobi in claude.ai bei der
+Aufgabe ein (Test am 1.12.2026: Läufe starten ohne Klon und ohne add_repo;
+update_trigger kennt keine Repositories, und eine per create_trigger neu
+angelegte Aufgabe hätte keine Connectoren mehr). Der Prompt nutzt den Klon
+dann von selbst; bis dahin bleibt der Weg über die Übergabe.
+
 ## Monatscheck
 1. Läuft der Monatsplan noch (list_triggers: `last_run` ohne `finished_at`),
    in einer Stunde noch einmal nachsehen.

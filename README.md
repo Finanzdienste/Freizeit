@@ -337,9 +337,10 @@ node werkzeug/zeiten-senden.mjs --zugang "<Link „Weiteres Gerät“ des Gastge
 `termine.json` ist eine Liste `[{ "start": "2026-11-03T18:00:00+01:00", "ende": "…" }, { "start": "2026-11-05", "ende": "2026-11-06", "ganztags": true }]`
 nur mit Terminen, an denen er wirklich belegt ist. Geschrieben werden fünf
 Wochen ab Montag dieser Woche, auch leere (dann heißt es: frei). Die
-geplante Aufgabe „Freizeit: Tobis Zeiten“ macht das dreimal täglich: Sie
+geplante Aufgabe „Freizeit: Tobis Zeiten“ macht das montags um 19:40: Sie
 liest Tobis eigene Google-Kalender (ohne als „frei“ markierte Einträge wie
-Geburtstage), rechnet seine Arbeitszeit Mo–Fr dazu und ruft das Werkzeug
+Geburtstage und ohne Workouts – die verschiebt er, seit 4.12.2026 zählen
+sie nicht als belegt), rechnet seine Arbeitszeit Mo–Fr dazu und ruft das Werkzeug
 mit seinem Zugang als Gastgeber auf. `--sql` gibt stattdessen die
 SQL-Anweisung für einen Lauf mit Datenbankzugang aus.
 

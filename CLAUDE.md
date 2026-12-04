@@ -155,7 +155,7 @@ größeren Änderungen den passenden Abschnitt lesen.
 | Aufgabe | Wann (Berlin) | Was |
 |---|---|---|
 | „Freizeit-Monatsplan Hamburg“ | am Ersten jedes Monats, 6:49 | recherchiert und schreibt daten/programm.json (acht Wochen), orte.json und filme.json, schickt Tobi die Monatsnachricht. Ohne Schreibrecht aufs Repo legt sie die drei Dateien ins Claude-Artifact „Freizeit-Datenübergabe“ |
-| „Freizeit: Tobis Zeiten“ | täglich, 19:40 | Tobis belegte Zeiten aus Google Kalender (nur Zeiten, keine Titel) in den gemeinsamen Plan |
+| „Freizeit: Tobis Zeiten“ | montags, 19:40 | Tobis belegte Zeiten aus Google Kalender (nur Zeiten, keine Titel, ohne Workouts) in den gemeinsamen Plan |
 | Monatscheck | am Ersten, 9:31 | prüft den Monatslauf, holt sonst die Daten aus der Übergabe, macht die Ortsfotos – Ablauf unten |
 
 Den Ideen-Katalog daten/ideen.json pflegt Tobi von Hand; kein Lauf fasst ihn an.

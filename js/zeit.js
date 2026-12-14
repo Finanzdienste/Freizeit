@@ -180,6 +180,18 @@ export function ende(e, iso) {
 }
 
 /**
+ * Das Ende in Minuten des Tages (über Mitternacht > 1440) – oder null. Einträge
+ * (karte.js: eintragTermin) bringen es als `endeMin` mit, gerechnet aus dem
+ * Termin selbst: Ihnen fehlt `dauer`, ende() schätzte dort sonst nur nach der
+ * Kategorie (eine fünfstündige Schachpartie stand als zwei Stunden da).
+ */
+export function endeMinuten(e, iso) {
+  if (Number.isFinite(e.endeMin)) return e.endeMin;
+  const i = ende(e, iso);
+  return i ? i.ende : null;
+}
+
+/**
  * Ab welcher Minute ein Termin an diesem Tag vorbei ist: das bekannte Ende,
  * das Ende eines Zeitraums („10:00–17:00“), sonst das geschätzte. null, wenn
  * er bis Mitternacht bleibt – ganztägig, ohne Uhrzeit, oder zum Kommen und

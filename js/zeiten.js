@@ -20,7 +20,7 @@
  */
 import { esc } from './text.js';
 import { zeitenMarken, rolle, gastgeberName } from './gemeinsam.js';
-import { plusTage, montag, beginn, ende, zeitAm } from './zeit.js';
+import { plusTage, montag, beginn, endeMinuten, zeitAm } from './zeit.js';
 
 export const PRAEFIX = 'z:';
 const TAG = 24 * 60;
@@ -84,8 +84,8 @@ export function passt(e) {
   if (!e || !e.datum || e.ganztags || !bekannt(e.datum)) return null;
   const b = beginn(zeitAm(e, e.datum));
   if (b === null) return null;
-  const i = ende(e, e.datum);
-  const bis = i && i.ende > b ? i.ende : b + 120;
+  const i = endeMinuten(e, e.datum);
+  const bis = i !== null && i > b ? i : b + 120;
   const stoert = (liste, versatz) => liste.find(([x, y]) => x + versatz < bis && y + versatz > b);
   const heute = stoert(belegtAm(e.datum), 0);
   const morgen = bis > TAG && bekannt(plusTage(e.datum, 1)) ? stoert(belegtAm(plusTage(e.datum, 1)), TAG) : null;

@@ -8,10 +8,20 @@
  * Die Zeiten legt der Test direkt in den nachgebauten Server, so wie sie
  * eine geplante Aufgabe oder die App des Gastgebers schreiben würde.
  */
-import { oeffne, fakeServer, MO, DI, FR, SA, MO2, DI2, MI2 } from './hilfe.mjs';
+import {
+  oeffne, fakeServer, testProgramm, MO, DI, FR, SA, MO2, DI2, MI2,
+} from './hilfe.mjs';
 
+// Dazu eine lange Schachpartie (Di 15–20 Uhr, „dauer“ 300): Ob sie sich mit Tobis Zeiten beißt, entscheidet ihr
+// echtes Ende – geschätzt nach der Kategorie wären es nur zwei Stunden.
+const basis = testProgramm();
+const programm = testProgramm({
+  termine: [...basis.termine, {
+    id: 'lange-partie', daten: [DI], zeit: '15:00', dauer: 300, titel: 'Lange Partie', ort: 'YouTube · Schach', online: true, region: 'ONL', kategorie: 'Schach', kostenlos: true, draussen: 'drinnen', link: 'https://example.org/partie',
+  }],
+});
 const server = fakeServer();
-const A = await oeffne({ tag: MO, server });
+const A = await oeffne({ tag: MO, server, programm });
 const { check } = A;
 /** Die Karte an einem Tag im Programm – öffnet dafür den Tag (Ansicht Tag). */
 const karteAm = async (x, tag, titel) => {
@@ -47,7 +57,9 @@ const marke = (mo, z) => raum.bock.set(`${tobi.ich.id}|z:${mo}`, {
 marke(MO, [[T + 18 * 60, T + 20 * 60 + 30], [4 * T + 8 * 60, 4 * T + 17 * 60], [5 * T + 22 * 60, 6 * T + 2 * 60]]);
 marke(MO2, [[2 * T + 19 * 60, 2 * T + 21 * 60], [9999, 1]]);
 
-const B = await oeffne({ tag: MO, server, hash: `einladung=${code}`, browser: A.browser });
+const B = await oeffne({
+  tag: MO, server, programm, hash: `einladung=${code}`, browser: A.browser,
+});
 await B.page.fill('#wir-name', 'Kim');
 await B.page.click('[data-aktion="beitreten"]');
 await B.page.waitForFunction(() => document.querySelector('#ansicht').innerText.includes('Kim (du)'));
@@ -57,6 +69,7 @@ await B.page.click('[data-aktion="hilfe-weg"]');
 await B.reiter('programm');
 check((await hinweis(B, DI, 'Theater früh')) === 'Tobi ist da schon verplant', 'Di 19 Uhr Theater: Tobi ist da schon verplant (belegt 18:00–20:30)');
 check((await hinweis(B, DI, 'Workshop mittags')) === '✓ Tobi hat da Zeit', 'Di 12:30 Workshop: Tobi hat da Zeit');
+check((await hinweis(B, DI, 'Lange Partie')) === 'Tobi ist da schon verplant', 'Di 15–20 Uhr Schachpartie: verplant – ihr Ende (20 Uhr) zählt, nicht zwei geschätzte Stunden');
 check((await hinweis(B, FR, 'Konzert spät')) === '✓ Tobi hat da Zeit', 'Fr 20 Uhr Konzert: frei – belegt war nur bis 17 Uhr');
 check((await hinweis(B, SA, 'Party')) === 'Tobi ist da schon verplant', 'Sa 23 Uhr Party: verplant – der Block geht über Mitternacht');
 check((await hinweis(B, SA, 'Messe')) === '', 'Ganztägiges bekommt keine Zeile');

@@ -4,7 +4,9 @@
  * Uhrzeit oder Entfernung), „Das Beste der Woche“ und „Das Beste im Monat“.
  * Was man selbst schon vorhat, drückt Termine derselben Kategorie in den
  * Tagen drumherum (filter.js: abwechslung). „Für dich“ mit Claude gibt es
- * nicht mehr – auch der Schlüssel verschwindet vom Gerät.
+ * nicht mehr – auch der Schlüssel verschwindet vom Gerät. Ein Tipp auf eine
+ * Zeile der Listen springt zum Termin selbst (aufgeklappt, im Blick), nicht
+ * nur an den Anfang seines Tages.
  *
  * Am Di (Testdaten aus hilfe.mjs, 21:30-Regel an): Workshop mittags (Food,
  * 66), Theater früh (Bühne, 40), Theaterstück (Bühne, 70), Keane (eigener
@@ -95,9 +97,18 @@ check((await zeilen())[0] === '♫ Keane' && (await zeilen())[1] === 'Konzert sp
 check((await zeilen()).filter((t) => t === 'Theaterstück').length <= 1 && (await zeilen()).filter((t) => t === '♫ Keane').length === 1,
   'jeder Titel nur einmal – auch an zwei Tagen oder an zwei Orten');
 check(await woche.locator('.konzert-zeile').first().locator('.kz-datum').innerText() === 'Di 3.11.', 'mit Tag');
-await woche.locator('.konzert-zeile').first().click();
+const zielKarte = async (zeile) => `#k-${(await zeile.getAttribute('data-schluessel')).replace(/[^a-z0-9-]/gi, '-')}`;
+const keaneZeile = woche.locator('.konzert-zeile').first();
+const keaneKarte = await zielKarte(keaneZeile);
+await keaneZeile.click();
 await page.locator(`#tag-${DI}`).waitFor();
-check(await page.locator('[data-kal-ansicht="tag"]').getAttribute('aria-pressed') === 'true', 'ein Tipp öffnet den Tag');
+check(await page.locator('[data-kal-ansicht="tag"]').getAttribute('aria-pressed') === 'true', 'ein Tipp öffnet den Tag …');
+const imBlick = (sel) => page.locator(sel).evaluate((el) => {
+  const r = el.getBoundingClientRect();
+  return r.top >= 0 && r.top < window.innerHeight * 0.6;
+});
+check(await page.locator(`#tag-${DI} ${keaneKarte}`).count() === 1 && await page.locator(keaneKarte).evaluate((el) => el.classList.contains('auf'))
+  && await imBlick(keaneKarte), `… und springt zum Termin: Keane aufgeklappt und im Blick (${keaneKarte})`);
 
 // --- Monat
 await ansicht('monat');
@@ -105,6 +116,22 @@ const monat = page.locator('#monat-beste');
 check(await monat.locator('.tagesteil').innerText() === 'Das Beste im Monat' && await monat.locator('.konzert-zeile').count() === 8
   && await monat.locator('.kz-titel').first().innerText() === '♫ Keane', 'der Monat: „Das Beste im Monat“, acht Zeilen, oben Keane');
 check(await page.locator('#fuer-dich').count() === 0, 'auch im Monat kein „Für dich“');
+// Aus dem Monat ein Termin weiter unten am Tag: Der Sprung geht zur Karte, nicht nur an den Anfang des Tages.
+const workshopZeile = monat.locator('.konzert-zeile', { hasText: 'Workshop mittags' });
+const workshopKarte = await zielKarte(workshopZeile);
+await workshopZeile.click();
+await page.locator(workshopKarte).waitFor();
+await page.waitForTimeout(150);
+check(await page.locator(workshopKarte).evaluate((el) => el.classList.contains('auf')) && await imBlick(workshopKarte)
+  && await page.evaluate(() => window.scrollY) > 100, 'aus „Das Beste im Monat“: der Workshop aufgeklappt und hingescrollt');
+await ansicht('monat');
+
+// --- Zeitstreifen: Der Marker eines Hakens ist so lang wie der Termin – das Theaterstück dauert 110 Minuten
+// (aus „dauer“, nicht die 150, die die Kategorie Bühne schätzen würde; so stand eine fünfstündige Schachpartie als zwei Stunden da).
+await zeigeTag(DI);
+await karteAm(DI, 'Ohnsorg').locator('[data-bock]').first().click();
+const minutenImStreifen = await page.locator(`#tag-${DI} .deine-zeit .zs-haken.ich`).evaluate((el) => (el.getBoundingClientRect().width / el.parentElement.getBoundingClientRect().width) * 17 * 60);
+check(Math.abs(minutenImStreifen - 110) < 4, `der Marker des Theaterstücks deckt 110 Minuten ab (${minutenImStreifen.toFixed(0)})`);
 
 // --- Einstellungen ohne KI-Tipp, und der alte Schlüssel ist weg
 await einstellungen();

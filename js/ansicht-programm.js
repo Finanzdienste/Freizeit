@@ -25,6 +25,10 @@
  *           aufs Feld) öffnet ihn. Dazu „Das Beste im Monat“ (acht) und die
  *           Konzerte deiner Künstler im Monat.
  *
+ * Ein Tipp auf eine Zeile in „Das Beste …“ oder „Deine Konzerte“ springt zum
+ * Termin selbst: an seinen Tag, die Karte aufgeklappt und im Blick
+ * (app.js, zuEintrag – wie aus „Wir“).
+ *
  * Alle drei teilen den Kopf: die Ansicht, blättern (‹ ›, „Heute“, auch
  * Wischen), Filter mit Chips und Zähler. Überall dieselbe Auswahl: Filter und
  * 21:30-Regel (filter.js). Nach dem Programm reichen Konzerte der eigenen
@@ -37,13 +41,13 @@
 import { esc, anzahl } from './text.js';
 import {
   monatsRaster, monatVon, monatPlus, monatJahr, datumMitTag, montag, plusTage, kalenderwoche, wochentag, wochentagKurz, tagMonat,
-  beginn, ende, zeitAm, uhrzeit, jetztMinuten, werktag, schonVorbei, sortierung,
+  beginn, endeMinuten, zeitAm, uhrzeit, jetztMinuten, werktag, schonVorbei, sortierung,
 } from './zeit.js';
 import {
   termineAm, laufendZwischen, letzterTag, filterFuer, spaetText, umkreisAn, istOnline, rang, reihenfolge, besteZuerst, titelSchluessel,
 } from './filter.js';
 import {
-  karte, eintragTermin, eintragLaufend, aufklappbar,
+  karte, eintragTermin, eintragLaufend, aufklappbar, kennung,
 } from './karte.js';
 import { meinBock } from './speicher.js';
 import {
@@ -132,8 +136,8 @@ function spanne(e) {
   if (e.ganztags) return null;
   const b = beginn(zeitAm(e, e.datum));
   if (b === null) return null;
-  const i = ende(e, e.datum);
-  const bis = i && i.ende > b ? Math.min(i.ende, TAG) : Math.min(b + 120, TAG);
+  const i = endeMinuten(e, e.datum);
+  const bis = i !== null && i > b ? Math.min(i, TAG) : Math.min(b + 120, TAG);
   return [b, Math.max(bis, b + 30)];
 }
 
@@ -195,6 +199,9 @@ const ISO_TAG = /^\d{4}-\d{2}-\d{2}$/;
  * ersten); was man selbst
  * schon angehakt hat, fehlt – das steht in den Tagen. Ein Tipp öffnet den Tag.
  */
+/** Die Daten für einen Sprung zum Termin: an seinen Tag, die Karte aufgeklappt (app.js, zuEintrag). */
+const zumTermin = (schluessel, d, titel) => `data-aktion="zum-eintrag" data-schluessel="${esc(schluessel)}" data-quelle="termin" data-datum="${d}" data-titel="${esc(titel)}"`;
+
 function besteListe(p, tage, f, plaene, { zahl, titel, id }) {
   const beste = new Map();
   for (const d of tage) {
@@ -212,7 +219,7 @@ function besteListe(p, tage, f, plaene, { zahl, titel, id }) {
   if (!liste.length) return '';
   return `<section class="abschnitt-klein beste" id="${id}">
     <h3 class="tagesteil" data-teil="beste"><span>${esc(titel)}</span></h3>
-    ${liste.map(({ x, d }) => `<button type="button" class="konzert-zeile" data-tag="${d}">
+    ${liste.map(({ x, d }) => `<button type="button" class="konzert-zeile" ${zumTermin(x.schluessel, d, x.titel)}>
       <span class="kz-datum">${wochentagKurz(d)} ${tagMonat(d)}</span><span class="kz-titel">${x.kuenstler ? '♫ ' : ''}${esc(x.titel)}</span><span class="kz-ort">${esc([x.online ? `📺 ${x.ort}` : x.ort, x.ganztags ? 'ganztägig' : x.zeit].filter(Boolean).join(' · '))}</span>
     </button>`).join('')}
   </section>`;
@@ -488,7 +495,7 @@ function monatAnsicht(p, st, heute, monat, datum, plaene) {
     .sort((a, b) => a.d.localeCompare(b.d) || String(a.e.zeit).localeCompare(String(b.e.zeit)));
   const konzertListe = konzerte.length ? `<section class="abschnitt-klein" id="monat-konzerte">
       <h3 class="tagesteil" data-teil="konzerte"><span>Deine Konzerte</span><span class="tt-zahl">${konzerte.length}</span></h3>
-      ${konzerte.map(({ e, d }) => `<button type="button" class="konzert-zeile" data-tag="${d}">
+      ${konzerte.map(({ e, d }) => `<button type="button" class="konzert-zeile" ${zumTermin(`t:${kennung(e)}:${d}`, d, e.titel)}>
         <span class="kz-datum">${wochentagKurz(d)} ${tagMonat(d)}</span><span class="kz-titel">♫ ${esc(e.titel)}</span><span class="kz-ort">${esc([e.ort, zeitAm(e, d)].filter(Boolean).join(' · '))}</span>
       </button>`).join('')}
     </section>` : '';

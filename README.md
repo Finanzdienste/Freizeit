@@ -446,7 +446,9 @@ Danach sortiert das Programm, ohne Netz und ohne KI:
   **Monat:** unter der Vorschau **Das Beste im Monat** – die acht besten.
   Beide mit denselben Filtern und der 21:30-Regel wie die Tage, jeder Titel
   einmal (an seinem besten Tag, auch ein Film in mehreren Kinos), ohne was
-  man selbst schon angehakt hat. Ein Tipp öffnet den Tag.
+  man selbst schon angehakt hat. Ein Tipp springt zum Termin: an seinen Tag,
+  die Karte aufgeklappt und im Blick (wie aus „Wir“); ebenso in „Deine
+  Konzerte“ unter dem Monat.
 - **Abwechslung:** Was man selbst vorhat (eigene Haken auf Terminen,
   Eingeplantes), drückt Termine derselben Kategorie in den sechs Tagen davor
   und danach – je Vorhaben 8 Punkte, höchstens 24 (`abwechslung` und `rang`
@@ -862,7 +864,7 @@ nimmt `FREIZEIT_CHROMIUM=<Pfad zum Browser>` dieses statt Playwrights eigenem.
 | --- | --- |
 | `test-programm.mjs` | Tag und Woche: der Kopf (Ansichten, Blättern, Filter, Tagesleiste, erster Termin ohne Scrollen), Gliederung nach Tageszeit, beide Zeitregeln, „Läuft heute“, Tageskarten der Woche mit „Diese Woche“ (Highlights ihrer Woche, Infos mit Ende), Laufendem und Hinweisen, Filter, Wischen, Vergangenes (keine Tage vor heute, heute ohne Beendetes – auch bei offener App), Feiertag, ein alter Stand „Liste“ |
 | `test-filter.mjs` | das Filter-Blatt: Dialog, Wahl gilt sofort, Chips mit ✕, „Alle zeigen“, Zurücksetzen, Escape, Tipp daneben, Fokus, weniger Bewegung, dasselbe in Woche, Monat und Karte, das Blatt von „Was immer geht“, nichts scrollt quer |
-| `test-beste.mjs` | der Score: Vorgabe „Beste zuerst“ im Tag, Uhrzeit, Abwechslung nach einem Haken, „Das Beste der Woche“ und „im Monat“ (jede Veranstaltung einmal, ohne Angehaktes, ein Tipp öffnet den Tag), „Score 95“ an der Karte, kein „Für dich“ und kein KI-Tipp mehr, der alte Schlüssel wird gelöscht |
+| `test-beste.mjs` | der Score: Vorgabe „Beste zuerst“ im Tag, Uhrzeit, Abwechslung nach einem Haken, „Das Beste der Woche“ und „im Monat“ (jede Veranstaltung einmal, ohne Angehaktes, ein Tipp springt zur aufgeklappten Karte), „Score 95“ an der Karte, der Marker im Zeitstreifen so lang wie der Termin, kein „Für dich“ und kein KI-Tipp mehr, der alte Schlüssel wird gelöscht |
 | `test-einstellungen.mjs` | der Reiter Einstellungen (kein ⚙, kein „Zurück“), die Abschnitte je Rolle, Stand der Daten, Installieren, Hinweise zu den Daten, Name ändern, Weiteres Gerät |
 | `test-reiter.mjs` | Reiter unten: an und aus (auch mit der Tastatur), der letzte bleibt, Neuladen, Start-Reiter, Ausgeblendetes über `#…`, Einladung und „Zu „Wir““, der Punkt nur an „Wir“, `#ideen` führt zu „Was immer geht“, vier Beschriftungen bei 360 und 390 px ganz lesbar ohne Querscrollen, alte und kaputte Stände |
 | `test-online.mjs` | Online & TV: Sender statt Ort, 21:30 nach Beginn, Filter „Art“, Umkreis und Entfernung, Monat und Tag, WhatsApp und Kalender, Schnappschuss, Landkarte |
@@ -878,7 +880,7 @@ nimmt `FREIZEIT_CHROMIUM=<Pfad zum Browser>` dieses statt Playwrights eigenem.
 | `test-teilen.mjs` | WhatsApp, Google Kalender, .ics – auch für Eingeplantes |
 | `test-offline.mjs` | Offline-Vorrat, App ohne Netz |
 | `test-daten.mjs` | `daten/programm.json` (auch Online & TV: `online` mit `ONL`, ohne `geo`), `daten/ideen.json`, `daten/filme.json` und `daten/orte.json` – mit `FREIZEIT_DATEN=<ordner>` einen anderen Ordner, etwa einen zusammengeführten Lauf vor dem Kopieren |
-| `test-zeiten.mjs` | Zeiten des Gastgebers: an den Karten (frei/verplant), in Woche und Tag als schraffierte Blöcke mit Satz, nirgends als Eintrag |
+| `test-zeiten.mjs` | Zeiten des Gastgebers: an den Karten (frei/verplant – nach dem echten Ende, auch bei langen Terminen), in Woche und Tag als schraffierte Blöcke mit Satz, nirgends als Eintrag |
 | `test-zeiten-rechnen.mjs` | Blöcke je Woche: Zeitzone, Mitternacht, Wochenwechsel, Zeitumstellung |
 | `test-zeiten-senden.mjs` | das Werkzeug gegen einen nachgebauten Server |
 | `test-sql.mjs` | `supabase/gemeinsam.sql` in PGlite: über der ersten Fassung, Rollen und was wer sieht, Schlüssel, Funktionen, Rechte, Grenzen, Push (Abos, was gemeldet wird, Abholen, VAPID-Paar), zuletzt geöffnet (wer es sieht, höchstens eine Mitteilung je Stunde) |

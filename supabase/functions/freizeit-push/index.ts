@@ -6,6 +6,8 @@
  *         siehe supabase/gemeinsam.sql, PUSH); sie holt dann alles Offene
  *         mit dem Betreiber-Schlüssel ab und schickt es verschlüsselt an die
  *         Geräte.
+ *   POST  { "art": "highlights" } – einmal am Tag von pg_cron (HIGHLIGHTS):
+ *         was im Programm besonders gut ist und bald kommt (highlights.js).
  *   GET   Der öffentliche VAPID-Schlüssel für die App (js/push.js), wenn
  *         ein Gerät sich anmeldet – { "oeffentlich": "…" }.
  *
@@ -15,7 +17,7 @@
  * es in der Datenbank ab; SUPABASE_URL und SUPABASE_SERVICE_ROLE_KEY setzt
  * Supabase von selbst. Geheimnisse von Hand braucht es keine.
  */
-import { lauf, vapidHolen } from './lauf.js';
+import { lauf, highlightLauf, vapidHolen } from './lauf.js';
 
 const KOPF = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'content-type' };
 const antwort = (body: unknown, status = 200) => Response.json(body, { status, headers: KOPF });
@@ -29,6 +31,12 @@ Deno.serve(async (req: Request) => {
     if (req.method === 'GET') {
       const { oeffentlich } = await vapidHolen({ url, schluessel });
       return antwort({ oeffentlich });
+    }
+    const auftrag = await req.json().catch(() => null);
+    if (auftrag && auftrag.art === 'highlights') {
+      const ergebnis = await highlightLauf({ url, schluessel });
+      console.log('freizeit-push highlights:', JSON.stringify(ergebnis));
+      return antwort(ergebnis);
     }
     const ergebnis = await lauf({ url, schluessel });
     // Jeder Lauf eine Zeile im Protokoll (Supabase → Edge Functions → Logs): was raus ging und was die Dienste sagten.

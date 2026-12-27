@@ -103,6 +103,8 @@ await page.waitForFunction(() => document.querySelectorAll('#ansicht .karte').le
 const karten = await page.locator('#ansicht .karte').count();
 const tage = await page.locator('#ansicht .tag').count();
 check(karten > 0 && tage > 0, `mit Netz: die Woche ist da (${tage} Tage, ${karten} Karten)`);
+// Für später: ein Termin weiter unten in der Woche – so, wie eine Highlight-Mitteilung ihn verlinkt.
+const linkZiel = await page.locator('#ansicht .karte [data-bock^="t:"]').last().getAttribute('data-bock');
 // Einen Bock-Haken setzen, solange das Netz noch da ist.
 await page.locator('#ansicht .karte [data-bock]').first().click();
 
@@ -160,6 +162,14 @@ await page.waitForTimeout(500);
 const kachelnOhne = await kachelnZaehlen();
 check(kachelnOhne.geladen > 0 && kachelnOhne.geladen === kachelnOhne.alle,
   `ohne Netz: die angesehenen Kacheln sind da (${kachelnOhne.geladen} von ${kachelnOhne.alle}, ${kachelAbrufe - abrufeVorher} Abrufe ins Leere)`);
+
+// Ein Tipp auf eine Highlight-Mitteilung ohne Netz: Der Worker öffnet ./#eintrag=t:… (sw.js, notificationclick).
+await page.goto('about:blank');
+await page.goto(`${BASIS}/#eintrag=${linkZiel}`, { waitUntil: 'load' });
+const zielKarte = page.locator(`#ansicht .karte:has([data-bock="${linkZiel}"])`).first();
+await zielKarte.waitFor({ timeout: 5000 }).catch(() => {});
+check(await zielKarte.evaluate((el) => el.classList.contains('auf') && el.getBoundingClientRect().top < window.innerHeight).catch(() => false),
+  `ohne Server: der Link aus einer Mitteilung öffnet die App beim Termin, aufgeklappt und im Blick (${linkZiel})`);
 
 check(fehler.length === 0, `keine Fehler in der Seite${fehler.length ? `: ${fehler.slice(0, 2).join(' | ')}` : ''}`);
 await browser.close();

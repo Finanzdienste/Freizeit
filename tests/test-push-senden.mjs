@@ -6,11 +6,14 @@
  * nachgebautes Gerät mit eigenem Schlüsselpaar entschlüsselt, was die
  * Function schickt (RFC 8291), und der Push-Dienst prüft die Unterschrift
  * unter dem VAPID-Token mit dem öffentlichen Schlüssel (RFC 8292). Dann die
- * Texte, und ein ganzer Durchlauf gegen einen nachgebauten Supabase.
+ * Texte, ein ganzer Durchlauf gegen einen nachgebauten Supabase und die
+ * Highlights: was dran ist, die Mitteilung, ihr Durchlauf.
  */
 import { b64url, schluesselpaar, vapidKopf, verschluesseln, entschluesseln, senden } from '../supabase/functions/freizeit-push/webpush.js';
 import { wann, einzeln, mitteilungen } from '../supabase/functions/freizeit-push/nachricht.js';
-import { lauf, vapidHolen, SUBJECT } from '../supabase/functions/freizeit-push/lauf.js';
+import { lauf, highlightLauf, vapidHolen, SUBJECT } from '../supabase/functions/freizeit-push/lauf.js';
+import { highlights, highlightMitteilung, berlin, SCHWELLE, VORLAUF, AUSGEBLENDET_REGIONEN, PROGRAMM } from '../supabase/functions/freizeit-push/highlights.js';
+import { AUSGEBLENDET } from '../js/text.js';
 
 let oks = 0;
 let fails = 0;
@@ -222,6 +225,97 @@ check(ohnePaar === 'kein VAPID-Schlüsselpaar', 'kommt kein brauchbares Paar zur
 let kaputterServer = null;
 try { await lauf({ url: 'https://db.example.org', schluessel: 'dienst', vapid, holen: async () => ({ ok: false, status: 401, text: async () => 'Invalid API key', json: async () => null }) }); } catch (e) { kaputterServer = e.message; }
 check(kaputterServer === 'freizeit_push_offen: 401 Invalid API key', 'antwortet Supabase mit Fehler, bricht der Lauf mit Status und Text ab');
+
+// --------------------------------------------------------------- Highlights
+check(SCHWELLE === 85 && VORLAUF === 14 && gleich([...AUSGEBLENDET_REGIONEN].sort(), [...AUSGEBLENDET].sort()) && PROGRAMM === 'https://finanzdienste.github.io/Freizeit/daten/programm.json',
+  'Highlights: ab Score 85, zwei Wochen vorher, dieselben ausgeblendeten Regionen wie die App (js/text.js), das Programm von GitHub Pages');
+check(gleich(berlin(new Date('2026-12-27T23:30:00Z')), { heute: '2026-12-28', minute: 30 }) && gleich(berlin(new Date('2027-07-01T22:30:00Z')), { heute: '2027-07-02', minute: 30 })
+  && gleich(berlin(new Date('2026-12-27T16:00:00Z')), { heute: '2026-12-27', minute: 17 * 60 }),
+  'berlin: Tag und Minute in Hamburg – im Winter UTC+1, im Sommer UTC+2');
+const JETZT = new Date('2026-12-27T16:00:00Z'); // So 27.12., 17:00 in Hamburg
+const T = (id, mehr) => ({ id, titel: `Titel ${id}`, ort: `Ort ${id}`, region: 'HH', kategorie: 'Konzert', score: 90, daten: ['2026-12-27'], zeit: '20:00', ...mehr });
+const PROG = { stand: '2026-12-01T07:30', termine: [
+  T('gleich', { zeit: '17:30' }), // fängt in einer halben Stunde an – zu spät
+  T('weiter', { zeit: '17:30', daten: ['2026-12-27', '2026-12-30'] }), // heute zu spät, aber Mittwoch
+  T('heute', { score: 86 }),
+  T('knapp-drunter', { score: 84 }),
+  T('rand', { score: 95, daten: ['2027-01-10'] }), // genau 14 Tage
+  T('zu-weit', { score: 99, daten: ['2027-01-11'] }),
+  T('voll', { ausverkauft: true }),
+  T('hannover', { region: 'HAN' }),
+  T('angehakt', { daten: ['2026-12-29', '2027-01-02'] }),
+  T('schon', {}),
+  T('ganztags', { zeit: '', ganztags: true }),
+  T('textscore', { score: '90' }),
+  { ...T('', {}) },
+  T('vorbei', { daten: ['2026-12-20'] }),
+  T('spaeter', { zeit: '10:00', zeiten: { '2026-12-27': '21:00' } }),
+  null,
+] };
+const BOCK = ['t:angehakt:2027-01-02', 'z:2026-12-28', 'konzert-1'];
+const dran = highlights(PROG, { jetzt: JETZT, bock: BOCK, gemeldet: ['schon'] });
+check(gleich(dran.map((h) => h.id), ['ganztags', 'spaeter', 'heute', 'weiter', 'rand']),
+  `highlights: nach Tag, am selben Tag das Bessere zuerst – nicht unter 85, nicht in unter einer Stunde, nicht weiter als 14 Tage, nicht ausverkauft, Hannover, angehakt (an irgendeinem Tag) oder schon gemeldet (${dran.map((h) => h.id).join(', ')})`);
+check(gleich(dran.find((h) => h.id === 'weiter'), { id: 'weiter', titel: 'Titel weiter', datum: '2026-12-30', zeit: '17:30', ort: 'Ort weiter', score: 90 })
+  && dran.find((h) => h.id === 'spaeter').zeit === '21:00',
+  '… mit dem nächsten Tag, der noch geht, und der Zeit an diesem Tag (zeiten vor zeit)');
+check(gleich(highlights(null), []) && gleich(highlights({ termine: 'x' }), []) && highlights(PROG, { jetzt: JETZT }).some((h) => h.id === 'schon'),
+  'kein Programm: nichts; ohne Gemeldetes ist auch „schon“ dabei');
+const eins = highlightMitteilung([dran[3]], 'r1-0123456789abcdef', JETZT);
+check(gleich(eins, { titel: 'Highlight: Titel weiter', text: 'Mi 30.12., 17:30 Uhr · Ort weiter · Score 90', tag: 'freizeit:hl:r1-012345678:2026-12-27', url: './#eintrag=t:weiter:2026-12-30' }),
+  `eins: Titel, Tag, Ort und Score; ein Tipp öffnet die Karte wie ein geteilter Link (${JSON.stringify(eins)})`);
+check(new URLSearchParams(eins.url.slice(3)).get('eintrag') === 't:weiter:2026-12-30'
+  && new URLSearchParams(highlightMitteilung([{ ...dran[3], id: 'a&b c' }], 'r1', JETZT).url.slice(3)).get('eintrag') === 't:a&b c:2026-12-30',
+  '… und die App liest den Schlüssel wieder heraus, auch mit & und Leerzeichen in der id');
+const drei = highlightMitteilung(dran.slice(0, 3), 'r1', JETZT);
+check(gleich(drei, { titel: '3 Highlights in den nächsten zwei Wochen', text: 'So 27.12. · Titel ganztags\nSo 27.12. · Titel spaeter\nSo 27.12. · Titel heute', tag: 'freizeit:hl:r1:2026-12-27', url: './#programm' }),
+  'mehrere: eine Zeile je Highlight, ein Tipp öffnet das Programm');
+const sieben = highlightMitteilung(Array.from({ length: 7 }, (_, i) => ({ ...dran[0], id: `x${i}` })), 'r1', JETZT);
+check(sieben.titel.startsWith('7 Highlights') && sieben.text.split('\n').length === 5 && sieben.text.endsWith('… und 3 weitere'), 'mehr als fünf: vier Zeilen und „… und 3 weitere“');
+
+// Ein ganzer Highlight-Lauf: zwei Pläne, im zweiten ist alles schon gemeldet; Supabase gibt vom ersten
+// nur zurück, was nicht ein Lauf zugleich schon eingetragen hat („heute“). In r2 ist ohne Haken auch „angehakt“ dran – schon gemeldet.
+const RAEUME = [
+  { raum: 'r1', abos: [g1.abo, g2.abo], bock: BOCK, gemeldet: ['schon'] },
+  { raum: 'r2', abos: [g3.abo], bock: [], gemeldet: ['angehakt', 'ganztags', 'spaeter', 'heute', 'weiter', 'rand', 'schon'] },
+];
+const hlAnfragen = [];
+const hlHolen = (raeume, programmStatus = 200) => async (url, init) => {
+  if (url === PROGRAMM) {
+    hlAnfragen.push({ name: 'programm', init });
+    return { ok: programmStatus === 200, status: programmStatus, json: async () => PROG };
+  }
+  if (url.startsWith('https://db.example.org/rest/v1/rpc/')) {
+    const name = url.split('/').pop();
+    hlAnfragen.push({ name, init });
+    if (name === 'freizeit_highlight_raeume') return postgrest(raeume);
+    if (name === 'freizeit_highlight_melden') return postgrest(JSON.parse(init.body).p_termine.filter((t) => t !== 'heute'));
+    if (name === 'freizeit_push_fertig') return postgrest(undefined);
+    return postgrest(null);
+  }
+  return holen(url, init);
+};
+anfragen.length = 0;
+const hl = await highlightLauf({ url: 'https://db.example.org', schluessel: 'dienst', vapid, holen: hlHolen(RAEUME), jetzt: JETZT });
+check(gleich(hl, { raeume: 2, highlights: 4, gesendet: 1, fehler: [], tot: 1, versuche: ['push.example.org 201', 'push.example.org 410'] }),
+  `highlightLauf: zwei Pläne, vier neue Highlights in einer Mitteilung, Gerät 1 bekommt sie, Gerät 2 ist tot (${JSON.stringify(hl)})`);
+check(gleich(hlAnfragen.map((x) => x.name), ['freizeit_highlight_raeume', 'programm', 'freizeit_highlight_melden', 'freizeit_push_fertig'])
+  && gleich(JSON.parse(hlAnfragen[2].init.body), { p_raum: 'r1', p_termine: ['ganztags', 'spaeter', 'heute', 'weiter', 'rand'] })
+  && gleich(JSON.parse(hlAnfragen[3].init.body), { p_ids: [], p_tot: [g2.abo.endpoint] }) && hlAnfragen[1].init.headers['Cache-Control'] === 'no-cache',
+  'erst die Pläne, dann das Programm (frisch), eintragen nur für r1 (in r2 ist nichts neu), am Ende das tote Abo weg');
+const hlText = JSON.parse((await entschluesseln(anfragen.find((x) => x.url === g1.abo.endpoint).init.body, g1)).text);
+check(hlText.titel === '4 Highlights in den nächsten zwei Wochen' && !hlText.text.includes('Titel heute') && hlText.url === './#programm' && hlText.tag === 'freizeit:hl:r1:2026-12-27',
+  'entschlüsselt: die vier, ohne das, was ein anderer Lauf schon gemeldet hat');
+check(!anfragen.some((x) => x.url === g3.abo.endpoint), 'r2 bekommt nichts');
+hlAnfragen.length = 0;
+check(gleich(await highlightLauf({ url: 'https://db.example.org', schluessel: 'dienst', holen: hlHolen([]), jetzt: JETZT }), { raeume: 0, highlights: 0, gesendet: 0, fehler: [], tot: 0, versuche: [] })
+  && gleich(hlAnfragen.map((x) => x.name), ['freizeit_highlight_raeume']), 'kein Plan mit Abo: nicht einmal das Programm wird geholt');
+hlAnfragen.length = 0;
+check(gleich(await highlightLauf({ url: 'https://db.example.org', schluessel: 'dienst', holen: hlHolen([RAEUME[1]]), jetzt: JETZT }), { raeume: 1, highlights: 0, gesendet: 0, fehler: [], tot: 0, versuche: [] })
+  && gleich(hlAnfragen.map((x) => x.name), ['freizeit_highlight_raeume', 'programm']), 'nichts Neues: kein Eintragen, kein Schlüssel, nichts gesendet');
+let ohneProgramm = null;
+try { await highlightLauf({ url: 'https://db.example.org', schluessel: 'dienst', vapid, holen: hlHolen(RAEUME, 404), jetzt: JETZT }); } catch (e) { ohneProgramm = e.message; }
+check(ohneProgramm === 'Programm: 404', 'ist das Programm nicht zu haben, bricht der Lauf ab – ohne etwas einzutragen');
 
 console.log(fails ? `FEHLER: ${oks} von ${oks + fails} Prüfungen bestanden.` : `Alles gut: ${oks} von ${oks} Prüfungen bestanden.`);
 process.exit(fails || !oks ? 1 : 0);

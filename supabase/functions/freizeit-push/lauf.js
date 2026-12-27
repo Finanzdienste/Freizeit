@@ -10,9 +10,13 @@
  * verlieren, wenn ein Push-Dienst gerade hakt, als dieselbe nach jedem
  * Anstoß noch einmal brummen zu lassen. Ein Abo, das der Dienst nicht mehr
  * kennt (404, 410), fliegt raus.
+ *
+ * highlightLauf ist der zweite Durchlauf, einmal am Tag: die Highlights aus
+ * dem Programm (highlights.js) an dieselben Geräte.
  */
 import { mitteilungen } from './nachricht.js';
 import { senden, b64url, schluesselpaar } from './webpush.js';
+import { highlights, highlightMitteilung, PROGRAMM } from './highlights.js';
 
 /** Wen ein Push-Dienst anschreiben kann, wenn etwas klemmt (RFC 8292, sub). */
 export const SUBJECT = 'https://finanzdienste.github.io/Freizeit/';
@@ -55,6 +59,30 @@ async function thema(tag) {
 }
 
 /**
+ * Eine Mitteilung an die Abos ihres Raums. Zählt mit, was durchging, was
+ * schiefging und welche Abos tot sind (404, 410 – je Endpunkt nur einmal
+ * versucht).
+ */
+async function zustellen(m, abos, vapid, holen, z) {
+  const text = JSON.stringify({ titel: m.titel, text: m.text, tag: m.tag, url: m.url });
+  const topic = await thema(m.tag);
+  for (const abo of Array.isArray(abos) ? abos : []) {
+    if (!abo || typeof abo.endpoint !== 'string' || z.tot.has(abo.endpoint)) continue;
+    const dienst = new URL(abo.endpoint).host;
+    try {
+      const status = await senden(abo, text, vapid, { topic, holen });
+      z.versuche.push(`${dienst} ${status}`);
+      if (status === 201 || status === 200) z.gesendet++;
+      else if (status === 404 || status === 410) z.tot.add(abo.endpoint);
+      else z.fehler.push(`${status} ${dienst}`);
+    } catch (e) {
+      z.versuche.push(`${dienst} ${String(e && e.message ? e.message : e).slice(0, 60)}`);
+      z.fehler.push(String(e && e.message ? e.message : e).slice(0, 120));
+    }
+  }
+}
+
+/**
  * @param {object} o
  * @param {string} o.url         Supabase-URL des Projekts
  * @param {string} o.schluessel  service_role
@@ -67,32 +95,45 @@ export async function lauf({ url, schluessel, vapid = null, holen = fetch }) {
   if (!liste.length) return { nachrichten: 0, mitteilungen: 0, gesendet: 0, fehler: [], tot: 0, versuche: [] };
   if (!vapid) vapid = await vapidHolen({ url, schluessel, holen });
   const alle = mitteilungen(liste);
-  const tot = new Set();
-  let gesendet = 0;
-  const fehler = [];
   // Je Versuch eine Zeile fürs Protokoll: Push-Dienst und sein Status.
-  const versuche = [];
-  for (const m of alle) {
-    const text = JSON.stringify({ titel: m.titel, text: m.text, tag: m.tag, url: m.url });
-    const topic = await thema(m.tag);
-    for (const abo of m.abos) {
-      if (!abo || typeof abo.endpoint !== 'string' || tot.has(abo.endpoint)) continue;
-      const dienst = new URL(abo.endpoint).host;
-      try {
-        const status = await senden(abo, text, vapid, { topic, holen });
-        versuche.push(`${dienst} ${status}`);
-        if (status === 201 || status === 200) gesendet++;
-        else if (status === 404 || status === 410) tot.add(abo.endpoint);
-        else fehler.push(`${status} ${dienst}`);
-      } catch (e) {
-        versuche.push(`${dienst} ${String(e && e.message ? e.message : e).slice(0, 60)}`);
-        fehler.push(String(e && e.message ? e.message : e).slice(0, 120));
-      }
+  const z = { gesendet: 0, fehler: [], tot: new Set(), versuche: [] };
+  for (const m of alle) await zustellen(m, m.abos, vapid, holen, z);
+  const ids = liste.map((n) => n.id).filter((id) => Number.isInteger(id));
+  if (ids.length || z.tot.size) {
+    await rpc(url, schluessel, 'freizeit_push_fertig', { p_ids: ids, p_tot: [...z.tot] }, holen);
+  }
+  return { nachrichten: liste.length, mitteilungen: alle.length, gesendet: z.gesendet, fehler: z.fehler, tot: z.tot.size, versuche: z.versuche };
+}
+
+/**
+ * Der Lauf für die Highlights (highlights.js): je Plan mit Abo, was jetzt
+ * dran ist, als eine Mitteilung. Erst eintragen, dann senden – die
+ * Datenbank gibt nur zurück, was vorher noch nicht gemeldet war, so kommt
+ * auch bei zwei Läufen zugleich nichts doppelt.
+ * @param {object} o  wie bei lauf, dazu
+ * @param {Date}   [o.jetzt]
+ * @param {string} [o.programm]  Adresse von programm.json
+ * @returns {{ raeume, highlights, gesendet, fehler, tot, versuche }}
+ */
+export async function highlightLauf({ url, schluessel, vapid = null, holen = fetch, jetzt = new Date(), programm = PROGRAMM }) {
+  const raeume = await rpc(url, schluessel, 'freizeit_highlight_raeume', {}, holen);
+  const z = { gesendet: 0, fehler: [], tot: new Set(), versuche: [] };
+  let gemeldet = 0;
+  if (Array.isArray(raeume) && raeume.length) {
+    const r = await holen(programm, { headers: { 'Cache-Control': 'no-cache' } });
+    if (!r.ok) throw new Error(`Programm: ${r.status}`);
+    const daten = await r.json();
+    for (const raum of raeume) {
+      const dran = highlights(daten, { jetzt, bock: raum.bock, gemeldet: raum.gemeldet });
+      if (!dran.length) continue;
+      const neu = await rpc(url, schluessel, 'freizeit_highlight_melden', { p_raum: raum.raum, p_termine: dran.map((h) => h.id) }, holen);
+      const liste = dran.filter((h) => Array.isArray(neu) && neu.includes(h.id));
+      if (!liste.length) continue;
+      gemeldet += liste.length;
+      if (!vapid) vapid = await vapidHolen({ url, schluessel, holen });
+      await zustellen(highlightMitteilung(liste, raum.raum, jetzt), raum.abos, vapid, holen, z);
     }
   }
-  const ids = liste.map((n) => n.id).filter((id) => Number.isInteger(id));
-  if (ids.length || tot.size) {
-    await rpc(url, schluessel, 'freizeit_push_fertig', { p_ids: ids, p_tot: [...tot] }, holen);
-  }
-  return { nachrichten: liste.length, mitteilungen: alle.length, gesendet, fehler, tot: tot.size, versuche };
+  if (z.tot.size) await rpc(url, schluessel, 'freizeit_push_fertig', { p_ids: [], p_tot: [...z.tot] }, holen);
+  return { raeume: Array.isArray(raeume) ? raeume.length : 0, highlights: gemeldet, gesendet: z.gesendet, fehler: z.fehler, tot: z.tot.size, versuche: z.versuche };
 }

@@ -376,6 +376,25 @@ Function in Node: ein nachgebautes Gerät entschlüsselt, der Push-Dienst
 prüft die Unterschrift) und `tests/test-sql.mjs`. Auf dem iPhone geht Push
 erst in der App vom Home-Bildschirm.
 
+**Highlights per Push** (seit 27.12.2026, Tobi: „Ich will auch push
+benachrichtigungen bekommen wenns iwelche besonders coolen Events oder so
+gibt“): An dieselben Geräte schickt der Server auch, was im Programm
+besonders gut ist – Score ab 85, das ist etwa jeder hundertste Termin.
+Jeder Termin kommt einmal, sobald sein nächster Tag höchstens 14 Tage
+entfernt ist, egal an wie vielen Tagen er läuft; mehrere am selben Tag
+werden eine Mitteilung („3 Highlights in den nächsten zwei Wochen“, ein
+Tipp öffnet das Programm), ein einzelnes öffnet seine Karte
+(`#eintrag=t:…`, wie ein geteilter Link – auch ohne Netz). Nicht gemeldet
+wird, was der Gastgeber schon angehakt hat, was ausverkauft ist, was in
+einer ausgeblendeten Region liegt und was heute in weniger als einer Stunde
+anfängt. Technisch: `pg_cron` ruft die Function jeden Tag um 17 Uhr UTC (18
+Uhr in Hamburg, im Sommer 19 Uhr) mit `{"art": "highlights"}`; sie holt die
+Pläne mit Abo (`freizeit_highlight_raeume`), das Programm von GitHub Pages
+und trägt das Fällige erst ein (`freizeit_highlight_melden`, Tabelle
+`freizeit_highlight`) – zurück kommt nur, was noch nicht drinstand, so geht
+auch bei zwei Läufen zugleich nichts doppelt raus. Schwelle und Vorlauf
+stehen oben in `supabase/functions/freizeit-push/highlights.js`.
+
 **Zuletzt in der App:** Beim Öffnen und jedes Mal, wenn man in die App
 zurückkommt (nicht beim Abgleich jede Minute), liest sie über
 `freizeit_offen` statt `freizeit_lesen`. Der Server merkt sich dabei den
@@ -842,7 +861,7 @@ Widget“), und der Worker räumt nur seine eigenen Vorräte weg.
 | `js/push.js` | Push-Mitteilungen für den Gastgeber: Abo holen, beim Server an- und abmelden |
 | `js/bildschirmzeit.js` | Bildschirmzeit fürs Widget: Link nehmen, sichtbare Zeit zählen, an Supabase melden, trennen – wortgleiche Kopie aus dem Repo Finanzdienste/Bildschirmzeit (`web/bildschirmzeit.js`), hier nie ändern |
 | `js/standort.js` | Bezugspunkt für Entfernungen: Gerätestandort, Adresssuche (Nominatim), Luftlinie, „3,2 km“ |
-| `supabase/functions/freizeit-push/` | die Edge Function: offene Nachrichten holen, verschlüsseln, an die Push-Dienste schicken |
+| `supabase/functions/freizeit-push/` | die Edge Function: offene Nachrichten holen, verschlüsseln, an die Push-Dienste schicken; einmal am Tag die Highlights (`highlights.js`) |
 | `werkzeug/push-buendeln.mjs` | die Function als eine Datei fürs Dashboard |
 | `js/config.js` | Adresse und öffentlicher Schlüssel des Servers |
 | `js/ansicht-*.js` | die Seiten – `ansicht-programm.js` das Programm mit Tag, Woche und Monat (und dem Kopf mit Ansicht, Blättern und Filter), `ansicht-ideen.js` „Was immer geht“ darunter, `ansicht-filme.js` die IMDb Top 250 (Daten: `js/filme.js`), `ansicht-landkarte.js`, `ansicht-wir.js`, `ansicht-einstellungen.js` die Einstellungen |
@@ -878,15 +897,15 @@ nimmt `FREIZEIT_CHROMIUM=<Pfad zum Browser>` dieses statt Playwrights eigenem.
 | `test-laufend.mjs` | Laufendes für einen Tag einplanen: „Einplanen“ erst aufgeklappt, Vorschlag (angesehener Tag, in der Woche ihr Samstag), nur solange es läuft, Sprung zum Tag mit Meldung, „Eingeplant“ mit Uhrzeit, Zeiten in der Beschreibung, Kalender, Rückgängig |
 | `test-ideen.mjs` | „Was immer geht“: Katalog, eigener Filter nach Wirkung, Saison, Bock, Einplanen (Tag, Monat), Wie war's? und „Tut dir gut“, eigene Ideen im Plan, Einplanen mit/ohne Gastgeber, fremder Text, Ideen auf der Karte und der Sprung zurück |
 | `test-teilen.mjs` | WhatsApp, Google Kalender, .ics – auch für Eingeplantes |
-| `test-offline.mjs` | Offline-Vorrat, App ohne Netz |
+| `test-offline.mjs` | Offline-Vorrat, App ohne Netz – auch der Link aus einer Mitteilung |
 | `test-daten.mjs` | `daten/programm.json` (auch Online & TV: `online` mit `ONL`, ohne `geo`), `daten/ideen.json`, `daten/filme.json` und `daten/orte.json` – mit `FREIZEIT_DATEN=<ordner>` einen anderen Ordner, etwa einen zusammengeführten Lauf vor dem Kopieren |
 | `test-zeiten.mjs` | Zeiten des Gastgebers: an den Karten (frei/verplant – nach dem echten Ende, auch bei langen Terminen), in Woche und Tag als schraffierte Blöcke mit Satz, nirgends als Eintrag |
 | `test-zeiten-rechnen.mjs` | Blöcke je Woche: Zeitzone, Mitternacht, Wochenwechsel, Zeitumstellung |
 | `test-zeiten-senden.mjs` | das Werkzeug gegen einen nachgebauten Server |
-| `test-sql.mjs` | `supabase/gemeinsam.sql` in PGlite: über der ersten Fassung, Rollen und was wer sieht, Schlüssel, Funktionen, Rechte, Grenzen, Push (Abos, was gemeldet wird, Abholen, VAPID-Paar), zuletzt geöffnet (wer es sieht, höchstens eine Mitteilung je Stunde) |
+| `test-sql.mjs` | `supabase/gemeinsam.sql` in PGlite: über der ersten Fassung, Rollen und was wer sieht, Schlüssel, Funktionen, Rechte, Grenzen, Push (Abos, was gemeldet wird, Abholen, VAPID-Paar, Highlights), zuletzt geöffnet (wer es sieht, höchstens eine Mitteilung je Stunde) |
 | `test-push.mjs` | Push in der App (Einstellungen → Mitteilungen): anschalten, was der Server sammelt (auch „App geöffnet“), ausschalten, ohne Erlaubnis, iPhone im Browser |
 | `test-standort.mjs` | Standort und Adresse als Bezugspunkt (Einstellungen): Entfernung an den Karten, Umkreis und Reihenfolge im Filter für alle Ansichten und die Karte, Ideen, Löschen, Neuladen, nichts davon zum Server |
-| `test-push-senden.mjs` | die Edge Function in Node: VAPID-Token, Verschlüsselung (ein nachgebautes Gerät liest sie), Texte, ein Durchlauf |
+| `test-push-senden.mjs` | die Edge Function in Node: VAPID-Token, Verschlüsselung (ein nachgebautes Gerät liest sie), Texte, ein Durchlauf; Highlights (was dran ist, die Mitteilung, ihr Durchlauf) |
 | `test-bildschirmzeit.mjs` | Bildschirmzeit fürs Widget: ohne Link nichts (keine Anfrage, kein Speicher, kein Wort); der Link öffnet den Start-Reiter (auch ohne Programm) und verschwindet aus der Adresse, Meldung mit heute = 0 und nur `apikey`; Zeit nur sichtbar, Wegschalten mit keepalive; der Abschnitt in den Einstellungen mit Fehler; Antwort false trennt, „Trennen“; verbunden und ganz normal geöffnet (ohne #): Meldung beim Start, Wegschalten, Zurückkommen; ein Link in der offenen App behält Reiter und Adresse (`#einstellungen`, `#karte`, `#filme`); `#wir`, `#karte`, `#filme`, `#eintrag=…`, `#ideen` wie vorher; Plan, Einladung, Weiteres Gerät und WhatsApp ohne die Kennung |
 
 Die Browsertests laufen gegen feste Testdaten und einen nachgebauten Server

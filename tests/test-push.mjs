@@ -52,7 +52,7 @@ check(!raum().nachrichten.length, 'ohne Abo im Raum sammelt der Server nichts');
 // --- Anschalten
 await A.page.click('[data-aktion="push-an"]');
 await A.page.waitForFunction(() => document.querySelector('.push-zeile[data-push="an"]'));
-check((await zeile(A).innerText()).includes('Du bekommst Bescheid, wenn jemand dazukommt, die App öffnet oder anhakt') && await A.page.locator('[data-aktion="push-aus"]').count() === 1,
+check((await zeile(A).innerText()).includes('Du bekommst Bescheid, wenn jemand dazukommt, die App öffnet oder anhakt – und zwei Wochen vor Highlights im Programm (Score ab 85)') && await A.page.locator('[data-aktion="push-aus"]').count() === 1,
   'nach dem Tipp: „Du bekommst Bescheid …“ mit „Ausschalten“');
 let p = await protokoll(A);
 check(p.gefragt === 1 && p.abonniert === 1 && JSON.stringify(p.schluessel) === JSON.stringify(bytes(server.vapid)) && p.schluessel.length === 65,

@@ -55,17 +55,19 @@ const SIGNATUR = {
   freizeit_offen: 'p_code text, p_person text, p_schluessel text DEFAULT NULL::text',
 };
 const SECHS = Object.keys(SIGNATUR).sort();
-// Die zwei für die Edge Function – nur mit dem Schlüssel des Betreibers (service_role).
+// Die sechs für die Edge Function – nur mit dem Schlüssel des Betreibers (service_role).
 const DIENST = {
   freizeit_push_offen: '', freizeit_push_fertig: 'p_ids bigint[], p_tot text[]',
   freizeit_push_schluessel: '', freizeit_push_schluessel_setzen: 'p_oeffentlich text, p_privat text',
+  freizeit_highlight_raeume: '', freizeit_highlight_melden: 'p_raum text, p_termine text[]',
 };
 const HELFER = ['freizeit_raum', 'freizeit_kennung', 'freizeit_hash', 'freizeit_gastgeber_von', 'freizeit_rolle', 'freizeit_stand', 'freizeit_melden'];
 const AUSLOESER = 'freizeit_push_anstossen';
-const TABELLEN = ['freizeit_person', 'freizeit_bock', 'freizeit_gastgeber', 'freizeit_push', 'freizeit_nachricht', 'freizeit_einstellung'];
+const TABELLEN = ['freizeit_person', 'freizeit_bock', 'freizeit_gastgeber', 'freizeit_push', 'freizeit_nachricht', 'freizeit_einstellung', 'freizeit_highlight'];
 const TYP = {
   p_code: 'text', p_person: 'text', p_name: 'text', p_eintrag: 'text', p_bock: 'boolean', p_daten: 'jsonb', p_schluessel: 'text', p_wer: 'text',
   p_abo: 'jsonb', p_an: 'boolean', p_ids: 'bigint[]', p_tot: 'text[]', p_oeffentlich: 'text', p_privat: 'text',
+  p_raum: 'text', p_termine: 'text[]',
 };
 
 const A = 'abcd-efgh-jkmn';
@@ -185,7 +187,7 @@ async function rechtePruefen(wann) {
   check(!sonst.length, `${wann}: authenticated und public dürfen keine der ${f.length} freizeit-Funktionen ausführen`
     + `${sonst.length ? ` – doch: ${sonst.join(', ')}` : ''}`);
   const dienst = f.filter((x) => x.dienst).map((x) => x.name).sort();
-  check(gleich(dienst, Object.keys(DIENST).sort()), `${wann}: service_role darf genau die vier für die Edge Function ausführen (${dienst.join(', ')})`);
+  check(gleich(dienst, Object.keys(DIENST).sort()), `${wann}: service_role darf genau die sechs für die Edge Function ausführen (${dienst.join(', ')})`);
 
   const RECHTE = 'select, insert, update, delete, truncate, references, trigger';
   const t = await su(`select t.name,
@@ -194,7 +196,7 @@ async function rechtePruefen(wann) {
         or has_table_privilege('service_role', t.name, '${RECHTE}')
         or has_table_privilege('fremd', t.name, '${RECHTE}') as irgendwer
       from unnest($1::text[]) as t(name)`, [TABELLEN]);
-  check(t.length === 6 && t.every((x) => !x.irgendwer), `${wann}: auf die sechs Tabellen hat weder anon noch authenticated noch service_role noch public ein Recht`);
+  check(t.length === TABELLEN.length && t.every((x) => !x.irgendwer), `${wann}: auf die ${TABELLEN.length} Tabellen hat weder anon noch authenticated noch service_role noch public ein Recht`);
   const lesbar = [];
   for (const tabelle of TABELLEN) if (!verweigert(await fehler(als('anon', `select * from ${tabelle}`)))) lesbar.push(tabelle);
   check(!lesbar.length, `${wann}: anon – select * auf jede Tabelle → permission denied${lesbar.length ? ` – nicht bei ${lesbar.join(', ')}` : ''}`);
@@ -206,6 +208,7 @@ async function rechtePruefen(wann) {
     "insert into freizeit_push (raum, person, endpunkt, abo) values ('x', 'x', 'https://x', '{}')",
     'delete from freizeit_nachricht',
     'select wert from freizeit_einstellung',
+    "insert into freizeit_highlight (raum, termin) values ('x', 'y')",
   ];
   const durch = [];
   for (const sql of schreiben) if (!verweigert(await fehler(als('anon', sql)))) durch.push(sql.split(' ').slice(0, 3).join(' '));
@@ -224,13 +227,14 @@ async function rechtePruefen(wann) {
   check(!auth.length, `${wann}: authenticated darf keine der sechs aufrufen${auth.length ? ` – doch: ${auth.join(', ')}` : ''}`);
   const dienstFalsch = [];
   for (const name of SECHS) if (!verweigert(await fehler(rufe(name, beispiel[name], 'service_role')))) dienstFalsch.push(name);
-  const dienstBeispiel = { freizeit_push_offen: {}, freizeit_push_fertig: { p_ids: [1], p_tot: ['x'] }, freizeit_push_schluessel: {}, freizeit_push_schluessel_setzen: { p_oeffentlich: 'x', p_privat: 'y' } };
+  const dienstBeispiel = { freizeit_push_offen: {}, freizeit_push_fertig: { p_ids: [1], p_tot: ['x'] }, freizeit_push_schluessel: {}, freizeit_push_schluessel_setzen: { p_oeffentlich: 'x', p_privat: 'y' },
+    freizeit_highlight_raeume: {}, freizeit_highlight_melden: { p_raum: 'x', p_termine: ['y'] } };
   for (const name of Object.keys(DIENST)) {
     for (const rolle of ['anon', 'authenticated']) {
       if (!verweigert(await fehler(rufe(name, dienstBeispiel[name], rolle)))) dienstFalsch.push(`${name} als ${rolle}`);
     }
   }
-  check(!dienstFalsch.length, `${wann}: service_role darf die sechs nicht, anon und authenticated nicht die vier der Edge Function${dienstFalsch.length ? ` – doch: ${dienstFalsch.join(', ')}` : ''}`);
+  check(!dienstFalsch.length, `${wann}: service_role darf die sechs nicht, anon und authenticated nicht die sechs der Edge Function${dienstFalsch.length ? ` – doch: ${dienstFalsch.join(', ')}` : ''}`);
   const helfer = [];
   const probe = {
     freizeit_raum: ['$1::text', [A]],
@@ -305,7 +309,7 @@ async function pruefen() {
   // ----------------------------------------------------------------- Aufbau
   const tabellen = await su(`select c.relname as name, c.relrowsecurity as rls from pg_class c
      where c.relkind = 'r' and c.relname = any($1::text[])`, [TABELLEN]);
-  check(tabellen.length === 6 && tabellen.every((t) => t.rls), 'alle sechs Tabellen da, Row Level Security an');
+  check(tabellen.length === TABELLEN.length && tabellen.every((t) => t.rls), `alle ${TABELLEN.length} Tabellen da, Row Level Security an`);
   check(await zaehle('select count(*) from pg_policies where tablename = any($1::text[])', [TABELLEN]) === 0,
     'keine einzige Regel (Policy) – herein kommt man nur über die Funktionen');
   const funktionen = await su(`select p.proname as name, pg_get_function_arguments(p.oid) as args,
@@ -325,7 +329,7 @@ async function pruefen() {
   }
   const uebrig = funktionen.map((f) => f.name).filter((n) => !SECHS.includes(n) && !HELFER.includes(n) && !(n in DIENST) && n !== AUSLOESER);
   const helferDa = HELFER.filter((h) => funktionen.filter((f) => f.name === h).length === 1);
-  check(!uebrig.length && helferDa.length === HELFER.length && funktionen.some((f) => f.name === AUSLOESER && f.rueckgabe === 'trigger') && funktionen.length === 18,
+  check(!uebrig.length && helferDa.length === HELFER.length && funktionen.some((f) => f.name === AUSLOESER && f.rueckgabe === 'trigger') && funktionen.length === 20,
     `sonst nur die sieben Helfer und der Auslöser für pg_net, je einmal – von der ersten Fassung ist keine Funktion übrig${uebrig.length ? ` – doch: ${uebrig.join(', ')}` : ''}`);
   await rechtePruefen('nach dem ersten Lauf');
 
@@ -763,6 +767,44 @@ async function pruefen() {
   await weg(P, TOBI, SCHLUESSEL);
   check(!(await abos(P)).length && !(await nachrichten(P)).length, 'aufgelöst: Abo und Nachrichten des Raums sind weg');
   check(gleich(await lesen(P, KIM), LEER), '… und Kim ist Gast in einem leeren Raum');
+
+  // ------------------------------------------------------------- Highlights
+  const hlRaeume = () => rufe('freizeit_highlight_raeume', {}, 'service_role');
+  const melden = (code, termine) => rufe('freizeit_highlight_melden', { p_raum: raumVon(code), p_termine: termine }, 'service_role');
+  const gemeldetIn = (code) => su('select termin from freizeit_highlight where raum = $1 order by termin', [raumVon(code)]).then((z) => z.map((x) => x.termin));
+  await bock(A, TOBI, 't:darts-finale:2027-01-03', true, KINO, SCHLUESSEL);
+  await bock(A, KIM, 't:kim-mag-das:2027-01-04', true, KINO);
+  let hl = await hlRaeume();
+  check(hl.length === 1 && hl[0].raum === raumVon(A) && gleich(hl[0].abos.map((a) => a.endpoint), [ABO('handy').endpoint]) && gleich(hl[0].gemeldet, []),
+    'highlight_raeume: nur der Plan mit Abo (A), mit seinen Abos und noch nichts gemeldet');
+  check(hl[0].bock.includes('t:darts-finale:2027-01-03') && !hl[0].bock.includes('t:kim-mag-das:2027-01-04'),
+    '… dazu die Haken des Gastgebers – nur seine, nur die Schlüssel');
+  check(gleich(await melden(A, ['schach', 'darts', 'schach', '', 'x'.repeat(201)]), ['darts', 'schach']),
+    'highlight_melden: neu Eingetragenes kommt zurück – doppelt einmal, leer und über 200 Zeichen nicht');
+  check(gleich(await melden(A, ['darts', 'hsv']), ['hsv']) && gleich(await gemeldetIn(A), ['darts', 'hsv', 'schach']),
+    'ein zweiter Lauf mit Bekanntem: nur das Neue kommt zurück – so geht nichts doppelt raus');
+  check(gleich((await hlRaeume())[0].gemeldet, ['darts', 'hsv', 'schach']), '… und highlight_raeume kennt es als gemeldet');
+  check(gleich(await melden(A, null), []) && gleich(await melden(A, []), []), 'nichts zu melden: nichts');
+  check(gleich(await rufe('freizeit_highlight_melden', { p_raum: 'kein-raum', p_termine: ['x'] }, 'service_role'), [])
+    && await zaehle("select count(*) from freizeit_highlight where raum = 'kein-raum'") === 0, 'ein Plan ohne Gastgeber: nichts eingetragen');
+  const viele = Array.from({ length: 60 }, (_, i) => `viel-${String(i).padStart(2, '0')}`);
+  check((await melden(A, viele)).length === 50, 'höchstens 50 auf einmal');
+  await su("update freizeit_highlight set gemeldet = now() - interval '400 days' where raum = $1 and termin like 'viel-%'", [raumVon(A)]);
+  await melden(A, []);
+  check(gleich(await gemeldetIn(A), ['darts', 'hsv', 'schach']), 'älter als ein Jahr: beim nächsten Melden weggeräumt');
+  const Q = 'hoch-raum-0001';
+  await ich(Q, TOBI, 'Tobi', SCHLUESSEL);
+  check((await hlRaeume()).length === 1, 'ein Plan ohne Abo kommt nicht vor');
+  await push(Q, TOBI, SCHLUESSEL, ABO('q'), true);
+  hl = await hlRaeume();
+  check(hl.length === 2 && gleich(hl.find((x) => x.raum === raumVon(Q)), { raum: raumVon(Q), abos: [ABO('q')], bock: [], gemeldet: [] }),
+    'mit Abo schon: ein zweiter Plan für sich, ohne Haken und Gemeldetes');
+  check(gleich(await melden(Q, ['darts']), ['darts']), 'was in A gemeldet ist, ist es in Q noch nicht');
+  await weg(Q, TOBI, SCHLUESSEL);
+  check(!(await gemeldetIn(Q)).length && (await hlRaeume()).length === 1, 'aufgelöst: was dort gemeldet war, ist mit weg');
+  await bock(A, TOBI, 't:darts-finale:2027-01-03', false, null, SCHLUESSEL);
+  await bock(A, KIM, 't:kim-mag-das:2027-01-04', false);
+  await su('delete from freizeit_nachricht where raum = $1', [raumVon(A)]);
   // Das Schlüsselpaar der Edge Function: erst keins, dann das erste, das bleibt.
   const OEFF = `B${'o'.repeat(86)}`;
   const PRIV = 'p'.repeat(43);
@@ -774,7 +816,7 @@ async function pruefen() {
   check(gleich(await paar(`C${'x'.repeat(86)}`, 'q'.repeat(43)), { oeffentlich: OEFF, privat: PRIV }), 'ein zweites ersetzt es nicht – es gilt das erste');
 
   // ---------------------------------------------- der Code und der Schlüssel
-  const gespeichert = (await su('select raum from freizeit_person union select raum from freizeit_bock union select raum from freizeit_gastgeber union select raum from freizeit_push union select raum from freizeit_nachricht'))
+  const gespeichert = (await su('select raum from freizeit_person union select raum from freizeit_bock union select raum from freizeit_gastgeber union select raum from freizeit_push union select raum from freizeit_nachricht union select raum from freizeit_highlight'))
     .map((z) => z.raum).sort();
   check(gleich(gespeichert, [A, B, C, L].map(raumVon).sort()), 'in der Spalte raum steht SHA-256 über "freizeit:" + Code, klein, als Hex');
   const gefunden = [];

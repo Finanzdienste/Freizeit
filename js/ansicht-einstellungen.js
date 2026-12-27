@@ -104,13 +104,14 @@ function standortTeil(st) {
 
 /**
  * Push für den Gastgeber (push.js): an, ausschaltbar – oder der Knopf zum
- * Anschalten. Steht etwas im Weg, steht das da statt des Knopfs; ein
+ * Anschalten. Die Highlights schickt der Server von sich aus an dieselben
+ * Geräte (supabase/functions/freizeit-push/highlights.js). Steht etwas im Weg, steht das da statt des Knopfs; ein
  * Browser, der es gar nicht kann, bekommt eine Zeile, die das sagt.
  */
 function mitteilungenTeil(ui) {
   let zeile;
   if (pushAn()) {
-    zeile = `<div class="e-zeile push-zeile" data-push="an"><span>🔔 Du bekommst Bescheid, wenn jemand dazukommt, die App öffnet oder anhakt.</span>
+    zeile = `<div class="e-zeile push-zeile" data-push="an"><span>🔔 Du bekommst Bescheid, wenn jemand dazukommt, die App öffnet oder anhakt – und zwei Wochen vor Highlights im Programm (Score ab 85).</span>
       <button type="button" class="textknopf" data-aktion="push-aus">Ausschalten</button></div>`;
   } else {
     const h = pushHindernis();
@@ -119,7 +120,7 @@ function mitteilungenTeil(ui) {
     else {
       zeile = `<div class="e-zeile push-zeile" data-push="aus">
         <button type="button" class="knopf" data-aktion="push-an"${ui.laeuft ? ' disabled' : ''}>🔔 Bescheid sagen</button>
-        <span class="fein">wenn jemand dazukommt, die App öffnet oder anhakt – auch bei geschlossener App</span></div>`;
+        <span class="fein">wenn jemand dazukommt, die App öffnet oder anhakt, und vor Highlights im Programm – auch bei geschlossener App</span></div>`;
     }
   }
   return abschnitt('e-mitteilungen', 'Mitteilungen', zeile + fehlerBox(ui, 'push'));

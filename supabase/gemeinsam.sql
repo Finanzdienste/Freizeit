@@ -233,12 +233,25 @@ create table if not exists freizeit_einstellung (
   wert       text not null
 );
 
+-- HIGHLIGHTS: Was im Programm besonders gut ist, meldet die Edge Function
+-- dem Gastgeber einmal (supabase/functions/freizeit-push/highlights.js).
+-- Hier steht, was in welchem Plan schon gemeldet ist, je Termin-id eine
+-- Zeile. Mit dem Gastgeber geht sie (Fremdschlüssel); nach einem Jahr räumt
+-- freizeit_highlight_melden sie weg.
+create table if not exists freizeit_highlight (
+  raum     text not null references freizeit_gastgeber (raum) on delete cascade,
+  termin   text not null,
+  gemeldet timestamptz not null default now(),
+  primary key (raum, termin)
+);
+
 alter table freizeit_person enable row level security;
 alter table freizeit_bock enable row level security;
 alter table freizeit_gastgeber enable row level security;
 alter table freizeit_push enable row level security;
 alter table freizeit_nachricht enable row level security;
 alter table freizeit_einstellung enable row level security;
+alter table freizeit_highlight enable row level security;
 
 -- Erst weg, dann neu: Ändert sich eine Signatur oder ein Rückgabetyp,
 -- verweigert "create or replace" den Dienst. Die Funktionen der ersten
@@ -746,6 +759,52 @@ begin
   return freizeit_push_schluessel();
 end $$;
 
+-- Für die Edge Function (nur service_role): die Pläne mit Abo – je Plan die
+-- Abos, die Haken des Gastgebers (nur ihre Schlüssel: t:<id>:<Tag>, …) und
+-- die Termin-ids, die dort schon als Highlight gemeldet sind.
+create or replace function freizeit_highlight_raeume()
+returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v jsonb;
+begin
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'raum', g.raum,
+      'abos', (select coalesce(jsonb_agg(p.abo order by p.angelegt), '[]'::jsonb) from freizeit_push p where p.raum = g.raum),
+      'bock', (select coalesce(jsonb_agg(b.eintrag order by b.eintrag), '[]'::jsonb) from freizeit_bock b where b.raum = g.raum and b.person = g.person),
+      'gemeldet', (select coalesce(jsonb_agg(h.termin order by h.termin), '[]'::jsonb) from freizeit_highlight h where h.raum = g.raum))
+    order by g.raum), '[]'::jsonb)
+    into v
+    from freizeit_gastgeber g
+   where exists (select 1 from freizeit_push p where p.raum = g.raum);
+  return v;
+end $$;
+
+-- Für die Edge Function (nur service_role): Highlights als gemeldet
+-- eintragen, bevor sie rausgehen. Zurück kommen nur die, die noch nicht
+-- drinstanden – zwei Läufe zugleich melden so nichts doppelt. Höchstens 50
+-- auf einmal; was älter als ein Jahr ist, fliegt raus.
+create or replace function freizeit_highlight_melden(p_raum text, p_termine text[])
+returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v jsonb;
+begin
+  delete from freizeit_highlight where gemeldet < now() - interval '1 year';
+  if not exists (select 1 from freizeit_gastgeber where raum = p_raum) then
+    return '[]'::jsonb;
+  end if;
+  with neu as (
+    insert into freizeit_highlight (raum, termin)
+    select distinct p_raum, t
+      from unnest((coalesce(p_termine, '{}'::text[]))[1:50]) as t
+     where t is not null and length(t) between 1 and 200
+    on conflict do nothing
+    returning termin)
+  select coalesce(jsonb_agg(termin order by termin), '[]'::jsonb) into v from neu;
+  return v;
+end $$;
+
 -- Die Zustellung anstoßen: Nach jedem Einfügen in freizeit_nachricht ruft die
 -- Datenbank die Edge Function (über pg_net, ohne zu warten). Ohne pg_net –
 -- etwa im Test mit PGlite – passiert hier nichts; die Function holt die
@@ -778,18 +837,36 @@ create trigger freizeit_push_anstossen
   after insert on freizeit_nachricht
   for each statement execute function freizeit_push_anstossen();
 
+-- Einmal am Tag nach Highlights sehen: pg_cron ruft die Edge Function mit
+-- {"art": "highlights"} um 17 Uhr UTC – 18 Uhr in Hamburg, im Sommer 19 Uhr.
+-- Ein Auftrag dieses Namens wird ersetzt, nicht verdoppelt. Ohne pg_cron
+-- oder pg_net – etwa im Test mit PGlite – passiert hier nichts.
+do $$
+begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron')
+     and exists (select 1 from pg_extension where extname = 'pg_net') then
+    perform cron.schedule('freizeit-highlights', '0 17 * * *', $cron$select net.http_post(
+      url := 'https://vjyohppohmvhhxgwouti.supabase.co/functions/v1/freizeit-push',
+      body := '{"art": "highlights"}'::jsonb,
+      headers := '{"Content-Type": "application/json"}'::jsonb,
+      timeout_milliseconds := 30000)$cron$);
+  end if;
+end $$;
+
 -- Nur die sechs Funktionen sind erreichbar – die Tabellen und die Helfer nicht;
--- die vier für die Edge Function nur mit dem Schlüssel des Betreibers.
+-- die sechs für die Edge Function nur mit dem Schlüssel des Betreibers.
 -- Supabase gibt neuen Tabellen und Funktionen von sich aus Rechte für anon und
 -- authenticated, Postgres jeder Funktion eins für alle (public). Deshalb erst
 -- alles weg, dann das eine Recht dazu.
-revoke all on table freizeit_person, freizeit_bock, freizeit_gastgeber, freizeit_push, freizeit_nachricht, freizeit_einstellung
+revoke all on table freizeit_person, freizeit_bock, freizeit_gastgeber, freizeit_push, freizeit_nachricht, freizeit_einstellung,
+                    freizeit_highlight
   from public, anon, authenticated, service_role;
 revoke all on function freizeit_ich(text, text, text, text), freizeit_lesen(text, text, text),
                        freizeit_bock(text, text, text, boolean, jsonb, text), freizeit_weg(text, text, text, text),
                        freizeit_push(text, text, text, jsonb, boolean), freizeit_offen(text, text, text),
                        freizeit_push_offen(), freizeit_push_fertig(bigint[], text[]), freizeit_push_anstossen(),
                        freizeit_push_schluessel(), freizeit_push_schluessel_setzen(text, text),
+                       freizeit_highlight_raeume(), freizeit_highlight_melden(text, text[]),
                        freizeit_raum(text), freizeit_kennung(text), freizeit_hash(text), freizeit_melden(text, text, text, jsonb),
                        freizeit_gastgeber_von(text), freizeit_rolle(text, text, text), freizeit_stand(text, text, text)
   from public, anon, authenticated, service_role;
@@ -798,7 +875,8 @@ grant execute on function freizeit_ich(text, text, text, text), freizeit_lesen(t
                           freizeit_push(text, text, text, jsonb, boolean), freizeit_offen(text, text, text)
   to anon;
 grant execute on function freizeit_push_offen(), freizeit_push_fertig(bigint[], text[]),
-                          freizeit_push_schluessel(), freizeit_push_schluessel_setzen(text, text)
+                          freizeit_push_schluessel(), freizeit_push_schluessel_setzen(text, text),
+                          freizeit_highlight_raeume(), freizeit_highlight_melden(text, text[])
   to service_role;
 
 -- PostgREST die neuen Funktionen sofort zeigen, statt auf den nächsten

@@ -54,8 +54,10 @@ geschätzten Ende; beides zählt bei offener App von selbst weiter), darunter da
 Herz **Bock** – wer Bock hat, dem leuchtet der Abriss im Bernstein. Eingeladene
 haben ihre zwei Knöpfe unten an der Karte. Ganztägiges zeigt im Abriss eine Uhr. Ein Tipp auf den Titel klappt den
 Rest auf: Beschreibung, Region, drinnen/draußen, Anreise, dazu **WhatsApp**
-(fertige Nachricht: Titel, Datum und Uhrzeit, Ort, Beschreibung, Preis,
-Anreise – und der Link in die App, nicht zur Quelle; siehe „Geteilte Links“), **Kalender** (auf dem iPhone eine .ics-Datei für den
+(fertige Nachricht: vorweg die Frage „Hey, hättest du Lust, das mit mir zu
+machen?“ – bei Online & TV und Filmen „… zu schauen?“ –, dann Titel, Datum und
+Uhrzeit, Ort, Beschreibung, Preis, Anreise – und der Link in die App, nicht zur
+Quelle; siehe „Geteilte Links“), **Kalender** (auf dem iPhone eine .ics-Datei für den
 Kalender des Geräts, sonst ein ausgefüllter Termin in Google Kalender) und
 die **Quelle**. Konzerte der eigenen Künstler tragen „♫ Dein Künstler“, der
 Filter „♫ Meine Künstler“ zeigt nur sie.

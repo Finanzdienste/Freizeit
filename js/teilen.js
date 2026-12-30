@@ -1,5 +1,6 @@
 /*
- * Weitergeben: als fertige WhatsApp-Nachricht oder als Termin im Google-Kalender.
+ * Weitergeben: als fertige WhatsApp-Nachricht (vorweg die Frage, ob der andere
+ * Lust hat) oder als Termin im Google-Kalender.
  *
  * Beides sind gewöhnliche Links. wa.me öffnet WhatsApp mit dem Text, man
  * wählt nur noch den Kontakt; der Kalender-Link öffnet einen ausgefüllten
@@ -63,9 +64,15 @@ export function appLink(eintrag, basis) {
   return `${basis}#${p.toString().replaceAll('%3A', ':')}`;
 }
 
-/** Die Nachricht; `app` ist der Link in die App (appLink) – ohne ihn der Link zur Quelle. */
+/**
+ * Die Frage, mit der die Nachricht anfängt (Tobi, 29.12.2026: „hey, hättest du lust, das mit mir zu
+ * machen?“) – eine Übertragung oder einen Film schaut man, alles andere macht man.
+ */
+export const frageText = (eintrag) => `Hey, hättest du Lust, das mit mir zu ${istOnline(eintrag) || eintrag.imdb ? 'schauen' : 'machen'}?`;
+
+/** Die Nachricht: erst die Frage, dann der Eintrag; `app` ist der Link in die App (appLink) – ohne ihn der Link zur Quelle. */
 export function whatsappText(eintrag, { app = '' } = {}) {
-  const zeilen = [`*${eintrag.titel}*`];
+  const zeilen = [frageText(eintrag), '', `*${eintrag.titel}*`];
   const wann = wannText(eintrag);
   if (wann) zeilen.push(`${eintrag.datum || eintrag.von ? '📅' : '🕒'} ${wann}`);
   if (eintrag.ort) zeilen.push(`${istOnline(eintrag) ? '📺' : '📍'} ${eintrag.ort}`);

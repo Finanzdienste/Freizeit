@@ -8,7 +8,7 @@
  * prüft test-link.mjs).
  */
 import {
-  whatsappText, kalenderLink, wannText, icsText, appLink, teilenAdresse,
+  whatsappText, frageText, kalenderLink, wannText, icsText, appLink, teilenAdresse,
 } from '../js/teilen.js';
 import { oeffne, IPHONE, DI, SA } from './hilfe.mjs';
 
@@ -22,7 +22,10 @@ const termin = {
 };
 check(wannText(termin) === 'Dienstag, 3.11.2026, 19:00 Uhr', 'Datum und Uhrzeit für Menschen');
 const text = whatsappText(termin);
-check(text.startsWith('*Theater früh*\n'), 'Nachricht beginnt mit dem Titel in Fettschrift');
+check(text.startsWith('Hey, hättest du Lust, das mit mir zu machen?\n\n*Theater früh*\n'), 'Nachricht beginnt mit der Frage, nach einer Leerzeile der Titel in Fettschrift');
+check(frageText({ ...termin, ort: 'Sky / WOW', region: 'ONL' }) === 'Hey, hättest du Lust, das mit mir zu schauen?' && frageText({ ...termin, online: true }).endsWith('zu schauen?'),
+  'Online & TV: „… das mit mir zu schauen?“');
+check(frageText({ ...termin, imdb: '2' }).endsWith('zu schauen?') && frageText({ titel: 'Elbstrand' }).endsWith('zu machen?'), 'ein Film wird geschaut, eine Idee gemacht');
 check(text.includes('📅 Dienstag, 3.11.2026, 19:00 Uhr') && text.includes('📍 Thalia') && text.includes('💶 ab 20 €') && text.endsWith('🔗 https://example.org/theater'),
   'Nachricht enthält Datum, Ort, Preis und Link');
 check(!whatsappText({ ...termin, preis: 'Preis nicht genannt' }).includes('💶'), 'eine Preisangabe ohne Aussage fällt weg');
@@ -65,9 +68,9 @@ const wa = await karte.locator('a', { hasText: 'WhatsApp' }).getAttribute('href'
 check(wa.startsWith('https://wa.me/?text='), 'WhatsApp-Knopf zeigt auf wa.me');
 const nachricht = decodeURIComponent(wa.split('text=')[1]);
 const basis = new URL('./', page.url()).href;
-check(nachricht.includes('*Theater früh*') && nachricht.includes('📅 Dienstag, 3.11.2026, 19:00 Uhr')
+check(nachricht.startsWith('Hey, hättest du Lust, das mit mir zu machen?\n\n*Theater früh*') && nachricht.includes('📅 Dienstag, 3.11.2026, 19:00 Uhr')
   && nachricht.endsWith(`🔗 ${basis}#eintrag=t:theater-frueh:${DI}`) && !nachricht.includes('example.org'),
-  'die Nachricht der Karte nennt Titel, Tag, Uhrzeit – und verlinkt den Termin in der App, nicht die Quelle');
+  'die Nachricht der Karte fragt zuerst, nennt Titel, Tag, Uhrzeit – und verlinkt den Termin in der App, nicht die Quelle');
 const kalKarte = new URL(await karte.locator('a', { hasText: 'Kalender' }).getAttribute('href'));
 check(kalKarte.searchParams.get('dates') === '20261103T190000/20261103T210000', 'Kalender-Knopf der Karte mit geschätztem Ende');
 check(await karte.locator('a', { hasText: 'WhatsApp' }).getAttribute('target') === '_blank', 'Links öffnen außerhalb der App');
@@ -83,7 +86,7 @@ await page.locator('details[data-kat="natur"] .plan-zeit').fill('14:00');
 await page.locator('details[data-kat="natur"] [data-aktion="plan-speichern"]').click();
 const plan = page.locator('#abschnitt-geplant .karte', { hasText: 'Elbstrand' });
 const waPlan = decodeURIComponent((await plan.locator('a', { hasText: 'WhatsApp' }).getAttribute('href')).split('text=')[1]);
-check(waPlan.includes('*Elbstrand*') && waPlan.includes('📅 Samstag, 7.11.2026, 14:00 Uhr') && waPlan.includes('📍 Övelgönne')
+check(waPlan.startsWith('Hey, hättest du Lust, das mit mir zu machen?\n\n*Elbstrand*') && waPlan.includes('📅 Samstag, 7.11.2026, 14:00 Uhr') && waPlan.includes('📍 Övelgönne')
   && /🔗 \S+#eintrag=i:[a-z0-9-]+$/.test(waPlan), 'eingeplant: die Nachricht nennt Tag, Uhrzeit und Ort – der Link führt zur Idee in der App');
 const kalPlan = new URL(await plan.locator('a', { hasText: 'Kalender' }).getAttribute('href'));
 check(kalPlan.searchParams.get('dates') === '20261107T140000/20261107T160000', 'eingeplant: der Kalender-Knopf mit zwei Stunden ab Beginn');

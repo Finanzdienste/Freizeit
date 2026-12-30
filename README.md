@@ -894,6 +894,12 @@ in Tutto blieb sie nach so einem Update ganz stehen.
 - **Eingerichtet wird nur eine ganze Fassung** (`fuellen()`): erst alles aus
   `SHELL` holen, dann prüfen, dass Seite und Code zu `VERSION` gehören, dann
   ablegen. Bis v50 ging eine fehlende Datei still durch.
+- **Fehlt die Seite im Vorrat, füllt er sich neu.** Eine andere App unter
+  derselben Adresse kann ihn weggeräumt haben, oder der Browser brauchte
+  Platz. v51 sah nur nach, ob es ihn gibt – war er leer wieder da, weil eben
+  noch eine Anfrage unterwegs war, blieb er leer. Behoben in v52, eine Stunde
+  später: In Boxenstopp war der Test ab und
+  zu rot.
 - **Das zuletzt geladene Programm zieht mit um** (`datenMitnehmen()`): Bis v50
   war es nach einem Update weg, bis die App es wieder vom Netz holte.
 - **Handys mit einem Worker bis v50** bekommen die neue Seite noch von dem

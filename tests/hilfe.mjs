@@ -27,7 +27,7 @@ export const APP_URL = process.env.FREIZEIT_URL || 'http://127.0.0.1:8099/index.
  * statt Playwrights eigenem – etwa in einer Cloud-Sitzung, deren
  * vorinstallierter Browser nicht zur Version in package.json passt.
  */
-export const starteBrowser = () => chromium.launch(process.env.FREIZEIT_CHROMIUM ? { executablePath: process.env.FREIZEIT_CHROMIUM } : {});
+export const starteBrowser = (mehr = {}) => chromium.launch({ ...mehr, ...(process.env.FREIZEIT_CHROMIUM ? { executablePath: process.env.FREIZEIT_CHROMIUM } : {}) });
 export const SCHLUESSEL = 'freizeit.stand.v1';
 export const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';
 const SUPABASE = 'https://vjyohppohmvhhxgwouti.supabase.co/rest/v1/rpc/*';

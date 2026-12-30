@@ -25,6 +25,13 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
+/**
+ * So startet der Browser für die Probe: ohne Weg nach draußen. Hier läuft die echte App mit echtem Worker, und
+ * manche schickt beim Öffnen von selbst etwas nach (eine offene Idee, die Nutzung, eine Sicherung) – aus einem
+ * Test käme das bei echten Leuten an. Einmal passiert, am 30.12.2026.
+ */
+export const OHNE_DRAUSSEN = { args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'] };
+
 /** Der Abruf eines Workers alter Bauart. `erneuern`: Er legte neue Dateien nebenbei einzeln in seinen Vorrat. */
 const alterAbruf = (erneuern) => `self.addEventListener('fetch', (event) => {
   const { request } = event;
@@ -42,7 +49,7 @@ const alterAbruf = (erneuern) => `self.addEventListener('fetch', (event) => {
 
 /**
  * @param {object} p
- * @param {import('playwright').Browser} p.browser
+ * @param {import('playwright').Browser} p.browser   mit OHNE_DRAUSSEN gestartet
  * @param {(ok: unknown, was: string) => void} p.check
  * @param {(port: number, maxAge: number, wurzel: string) => Promise<import('node:http').Server>} p.starte
  * @param {number} p.port
@@ -62,6 +69,10 @@ const alterAbruf = (erneuern) => `self.addEventListener('fetch', (event) => {
  */
 export async function updateProbe(p) {
   const { browser, check, port, projekt, unter = '', code = 'js/app.js', erneuern = false, fehlt = 'manifest.webmanifest' } = p;
+  const pruefer = await browser.newContext();
+  const offen = await (await pruefer.newPage()).goto('https://github.com/').then(() => true, () => false);
+  await pruefer.close();
+  if (offen) throw new Error('Die Probe darf nicht ins Netz: Browser mit OHNE_DRAUSSEN starten.');
   const ort = mkdtempSync(path.join(tmpdir(), 'update-probe-'));
   const heute = readFileSync(path.join(projekt, unter, 'sw.js'), 'utf8').match(/const VERSION = '([a-z]+)(\d+)'/);
   const [jetzt, davor, naechste, danach] = [0, -1, 1, 2].map((n) => `${heute[1]}${Number(heute[2]) + n}`);
@@ -218,10 +229,17 @@ export async function updateProbe(p) {
       const d = await oeffne(ctx, danach);
       check(d.laeuft && !d.fehler.length && await steht(d.s, danach), `B: ganz ausgeliefert – ${danach} ist beim nächsten Öffnen da`);
 
-      // Räumt eine andere App im selben Ursprung den Vorrat weg, füllt ihn der nächste Aufruf wieder.
-      await d.s.evaluate(() => caches.keys().then((k) => Promise.all(k.map((x) => caches.delete(x)))));
-      await d.s.reload();
-      check(await steht(d.s, danach), 'B: ein weggeräumter Vorrat füllt sich von selbst wieder');
+      // Räumt eine andere App im selben Ursprung den Vorrat weg, füllt ihn der nächste Aufruf wieder – auch wenn ihn
+      // eine Anfrage, die gerade unterwegs war, leer wieder angelegt hat.
+      for (const leer of [false, true]) {
+        await d.s.evaluate(async ({ v, wieder }) => {
+          const namen = await caches.keys();
+          for (const k of namen) await caches.delete(k);
+          if (wieder) await caches.open(namen.find((k) => k.startsWith(v)));
+        }, { v: p.vorrat, wieder: leer });
+        await d.s.reload();
+        check(await steht(d.s, danach), leer ? 'B: … auch einer, der leer wieder da ist' : 'B: ein weggeräumter Vorrat füllt sich von selbst wieder');
+      }
       await d.s.close();
 
       await new Promise((fertig) => { server.closeAllConnections(); server.close(fertig); });

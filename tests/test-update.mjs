@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { ROOT, starteBrowser } from './hilfe.mjs';
 import { starte } from './server.mjs';
-import { updateProbe } from './update-probe.mjs';
+import { OHNE_DRAUSSEN, updateProbe } from './update-probe.mjs';
 
 let fails = 0;
 let oks = 0;
@@ -17,7 +17,7 @@ const check = (c, m) => { console.log(`${c ? 'OK  ' : 'FAIL'} ${m}`); if (c) oks
 const TEILE = ['index.html', 'sw.js', 'manifest.webmanifest', 'js', 'css', 'schrift', 'vendor', 'daten',
   'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
-const browser = await starteBrowser();
+const browser = await starteBrowser(OHNE_DRAUSSEN);
 await updateProbe({
   browser, check, starte, port: 8176, projekt: ROOT, teile: TEILE,
   vorrat: 'freizeit-v',

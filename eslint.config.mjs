@@ -37,6 +37,7 @@ export default [
         setTimeout: 'readonly',
         clearTimeout: 'readonly',
         setInterval: 'readonly',
+        clearInterval: 'readonly',
         crypto: 'readonly',
         AbortController: 'readonly',
         TextEncoder: 'readonly',

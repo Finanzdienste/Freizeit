@@ -1373,23 +1373,32 @@ window.addEventListener(BZ_EREIGNIS, () => bildschirmzeitAuffrischen());
 // Bei „Automatisch“ folgt die Farbe der Browserleiste dem Gerät, auch wenn es umschaltet.
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => darstellungAnwenden());
 
+// Die Fassung dieses Codes – dieselbe wie VERSION in sw.js und oben in
+// index.html (tests/test-offline.mjs vergleicht alle drei). Daran erkennt der
+// Service Worker, dass Seite und Code zusammengehören.
+const FASSUNG = 'v51';
+
 // Offline-Betrieb, nur über http(s). Nach einer neuen Fassung einmal neu
 // laden – aber nur, wenn vorher schon der eigene Worker die Seite hatte (beim
-// allerersten Besuch gibt es noch keinen, ein Neuladen brächte nichts).
+// allerersten Besuch gibt es noch keinen, ein Neuladen brächte nichts). Einmal
+// je Fassung, nicht je Sitzung (bis v50): Die installierte App bleibt tagelang
+// dieselbe Sitzung, und jede weitere Fassung kam dann erst beim übernächsten
+// Öffnen.
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   const eigenerWorker = new URL('./sw.js', location.href).href;
   const hatteWorker = navigator.serviceWorker.controller?.scriptURL === eigenerWorker;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!hatteWorker) return;
     try {
-      if (sessionStorage.getItem('freizeit.neugeladen')) return;
-      sessionStorage.setItem('freizeit.neugeladen', '1');
+      const schon = (sessionStorage.getItem('freizeit.neugeladen') || '').split(',').filter(Boolean);
+      if (schon.includes(FASSUNG)) return;
+      sessionStorage.setItem('freizeit.neugeladen', [...schon, FASSUNG].join());
     } catch { return; }
     location.reload();
   });
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => { /* dann ohne Offline-Betrieb */ });
-  });
+  const anmelden = () => { navigator.serviceWorker.register('./sw.js').catch(() => { /* dann ohne Offline-Betrieb */ }); };
+  // Hat index.html erst im Vorrat nachgesehen, ist „load“ womöglich schon vorbei.
+  if (document.readyState === 'complete') anmelden(); else window.addEventListener('load', anmelden);
 }
 
 laden();
@@ -1413,3 +1422,9 @@ ladeAlles().then((d) => {
   if (linkZiel) linkFolgen();
   abgleichJetzt();
 });
+
+// Bis hierher gekommen: Diese Fassung läuft. Damit weiß index.html beim
+// nächsten Start, dass Seite und Code zusammenpassen, und dass die App selbst
+// entscheidet, wann sie für eine neue Fassung neu lädt.
+if (window.SEITE) window.SEITE.laeuft = true;
+try { localStorage.setItem('freizeit.fassung', FASSUNG); } catch { /* dann sieht sie eben jedes Mal nach */ }

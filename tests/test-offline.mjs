@@ -38,6 +38,8 @@ const fehlt = module.filter((f) => !shell.includes(`js/${f}`));
 check(!fehlt.length, `jedes Modul unter js/ steht in SHELL${fehlt.length ? ` – es fehlen: ${fehlt.join(', ')}` : ''}`);
 const tot = shell.filter((f) => f && !existsSync(path.join(ROOT, f)));
 check(!tot.length, `jeden Eintrag in SHELL gibt es als Datei${tot.length ? ` – nicht da: ${tot.join(', ')}` : ''}`);
+const fassungen = [['js/app.js', /const FASSUNG = '([^']+)'/], ['index.html', /var SEITE = \{ fassung: '([^']+)'/]].map(([d, m]) => [d, readFileSync(path.join(ROOT, d), 'utf8').match(m)?.[1]]);
+check(fassungen.every(([, f]) => f === version), `die Fassung ist überall ${version} (sw.js${fassungen.map(([d, f]) => `, ${d} ${f}`).join('')})`);
 check(!shell.some((f) => f.startsWith('daten/')), 'die Daten stehen nicht in SHELL – ein Datenlauf muss sw.js nicht anfassen');
 check(['vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'vendor/leaflet/leaflet.markercluster.js', 'vendor/leaflet/MarkerCluster.css'].every((f) => shell.includes(f)),
   'Leaflet samt Haufen steht im Vorrat – die Karte geht ohne Netz auf (nur die Kacheln fehlen)');

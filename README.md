@@ -871,6 +871,47 @@ Widget“), und der Worker räumt nur seine eigenen Vorräte weg.
 | `js/blatt.js` | das Blatt von unten: Dialog, Escape, Tipp daneben, Fokus hinein und zurück, der Rest der Seite inert |
 | `supabase/gemeinsam.sql` | Tabellen und Funktionen für den gemeinsamen Plan |
 
+### Seite und Code aus einer Fassung
+
+Seit v51 (30.12.2026). Claude, nach einem Fehler in Tobis Tutto: „‚Meine
+Apps‘ holt Updates noch auf dieselbe anfällige Art, deine anderen Apps
+vermutlich auch. Soll ich das dort auch beheben?“ – Tobi: „Jo“.
+
+**Vorher** holte `sw.js` die Seite frisch vom Netz, den Code aber aus dem
+Vorrat, und erneuerte dabei jede Datei nebenbei einzeln. Beim ersten Öffnen
+nach einem Update lief also die neue Seite mit dem alten Code, bis der neue
+Worker übernahm und die App neu lud. Heißt in der neuen Seite etwas anders,
+das der alte Code beim Start braucht, bricht er ab. Nachgestellt mit einem
+umbenannten `#ansicht` war die App rund eine Sekunde kaputt und lud dann neu;
+in Tutto blieb sie nach so einem Update ganz stehen.
+
+**Jetzt** kommt beides immer aus derselben Fassung:
+
+- **`sw.js` liefert auch die Seite aus dem Vorrat.** Die App geht dadurch auch
+  bei schlechtem Netz sofort auf. Neue Fassungen kommen wie bisher von selbst:
+  Der Browser sieht beim Öffnen nach, der neue Worker richtet sich im
+  Hintergrund ein, die Seite lädt einmal neu.
+- **Eingerichtet wird nur eine ganze Fassung** (`fuellen()`): erst alles aus
+  `SHELL` holen, dann prüfen, dass Seite und Code zu `VERSION` gehören, dann
+  ablegen. Bis v50 ging eine fehlende Datei still durch.
+- **Das zuletzt geladene Programm zieht mit um** (`datenMitnehmen()`): Bis v50
+  war es nach einem Update weg, bis die App es wieder vom Netz holte.
+- **Handys mit einem Worker bis v50** bekommen die neue Seite noch von dem
+  alten. Das Skript ganz oben in `index.html` merkt das (im Vorrat liegt noch
+  eine ältere Fassung) und zeigt die alte Seite, die zum alten Code gehört,
+  bis der neue Worker übernimmt. Es muss stehen bleiben: Wer die App lange
+  nicht geöffnet hat, kommt mit einem alten Worker zurück.
+- **Sicherheitsnetz:** Läuft eine Fassung gar nicht an, lädt die Seite von
+  selbst neu, sobald die nächste da ist.
+- **Einmal neu laden je Fassung, nicht je Sitzung.** Die installierte App
+  bleibt tagelang dieselbe Sitzung; kamen darin zwei Fassungen, lud sie nur
+  für die erste von selbst neu.
+
+Die Fassung steht damit an drei Stellen, die zusammen hochgezählt werden:
+`VERSION` in `sw.js`, `FASSUNG` in `js/app.js` und oben in `index.html`
+(`test-offline.mjs` vergleicht sie). Ein Datenlauf muss weiterhin nichts davon
+anfassen.
+
 ## Tests
 
     npm ci                      # einmal: Playwright, ESLint, PGlite
@@ -900,6 +941,7 @@ nimmt `FREIZEIT_CHROMIUM=<Pfad zum Browser>` dieses statt Playwrights eigenem.
 | `test-ideen.mjs` | „Was immer geht“: Katalog, eigener Filter nach Wirkung, Saison, Bock, Einplanen (Tag, Monat), Wie war's? und „Tut dir gut“, eigene Ideen im Plan, Einplanen mit/ohne Gastgeber, fremder Text, Ideen auf der Karte und der Sprung zurück |
 | `test-teilen.mjs` | WhatsApp, Google Kalender, .ics – auch für Eingeplantes |
 | `test-offline.mjs` | Offline-Vorrat, App ohne Netz – auch der Link aus einer Mitteilung |
+| `test-update.mjs` | Updates mit echtem Service Worker: von einem alter Bauart, auf die nächste Fassung, eine halbe Auslieferung, ein weggeräumter Vorrat, ohne Netz, eine Fassung, die nicht anläuft; das Programm zieht mit um. Der gemeinsame Teil `update-probe.mjs` ist in Meine Apps, Workout, Boxenstopp, Freizeit und Body Check dieselbe Datei |
 | `test-daten.mjs` | `daten/programm.json` (auch Online & TV: `online` mit `ONL`, ohne `geo`), `daten/ideen.json`, `daten/filme.json` und `daten/orte.json` – mit `FREIZEIT_DATEN=<ordner>` einen anderen Ordner, etwa einen zusammengeführten Lauf vor dem Kopieren |
 | `test-zeiten.mjs` | Zeiten des Gastgebers: an den Karten (frei/verplant – nach dem echten Ende, auch bei langen Terminen), in Woche und Tag als schraffierte Blöcke mit Satz, nirgends als Eintrag |
 | `test-zeiten-rechnen.mjs` | Blöcke je Woche: Zeitzone, Mitternacht, Wochenwechsel, Zeitumstellung |

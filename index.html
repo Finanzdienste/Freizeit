@@ -3,6 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/*
+ * Seite und Code immer aus derselben Fassung (README „Seite und Code aus einer Fassung“).
+ * Worker bis v50 holen die Seite vom Netz, den Code aber aus ihrem Vorrat.
+ * Kommt diese Seite über einen solchen Worker, zeigt das Skript die alte
+ * Seite, die zu diesem Code gehört, bis der neue Worker übernimmt. Es steht
+ * deshalb vor allem anderen. Die Fassung hier, VERSION in sw.js und die in
+ * js/app.js zählen zusammen hoch.
+ */
+var SEITE = { fassung: 'v51', los: true, laeuft: false, getauscht: false };
+(function (sw) {
+  if (!sw || !sw.controller || !window.caches) return;
+  var html = document.documentElement, zuSpaet = false;
+  function nummer(vorrat) { return Number((/^freizeit-v(\d+)$/.exec(vorrat) || [])[1]); }
+  // Ist die App nicht angelaufen, hilft nur neu laden, sobald ein neuer Worker da ist. Läuft sie, entscheidet sie selbst.
+  function angelaufen() { return SEITE.laeuft || (SEITE.getauscht && document.querySelector('#ansicht > *')); }
+  sw.addEventListener('controllerchange', function () { if (!angelaufen()) location.reload(); });
+  try { if (localStorage.getItem('freizeit.fassung') === SEITE.fassung) return; } catch (e) { /* dann eben nachsehen */ }
+  html.style.visibility = 'hidden';
+  // Diese Worker legten neue Dateien auch einzeln in ihren Vorrat. Getauscht wird nur, wenn Seite und Code dort
+  // aus derselben Fassung sind (vor dieser stand sie in keiner Datei); sonst ist der Code schon der neue.
+  function aus(text) { return (/(?:FASSUNG = |fassung: )'(v\d+)'/.exec(text) || [])[1]; }
+  function seiteAus(vorrat) {
+    return caches.open(vorrat).then(function (c) {
+      return Promise.all(['./index.html', './', './js/app.js'].map(function (url) { return c.match(url).then(function (r) { return r ? r.text() : ''; }); }));
+    }).then(function (t) {
+      var code = aus(t[2]);
+      return t[2] && code !== SEITE.fassung && [t[0], t[1]].filter(function (seite) { return seite && aus(seite) === code; })[0];
+    });
+  }
+  var nachsehen = caches.keys().then(function (namen) {
+    return namen.filter(function (n) { return nummer(n) < nummer('freizeit-' + SEITE.fassung); }).sort(function (a, b) { return nummer(a) - nummer(b); })
+      .reduce(function (kette, n) { return kette.then(function (seite) { return seite || seiteAus(n); }); }, Promise.resolve());
+  }).then(function (seite) {
+    if (!seite || zuSpaet) return true;
+    SEITE.getauscht = true;
+    document.open(); document.write(seite); document.close();
+    return false;
+  }).catch(function () { return true; });
+  // Antwortet der Speicher des Browsers nicht, geht es nach zwei Sekunden trotzdem los.
+  var uhr = new Promise(function (ok) { setTimeout(function () { zuSpaet = !SEITE.getauscht; ok(zuSpaet); }, 2000); });
+  SEITE.los = Promise.race([nachsehen, uhr]).then(function (ja) { html.style.visibility = ''; return ja; });
+})(navigator.serviceWorker);
+</script>
 <meta name="theme-color" content="#e7ecf0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a1520" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Was in Hamburg und Umgebung los ist – als Tag, Woche und Monat, auf der Karte, mit Ideen für alles ohne Termin und gemeinsam geplant.">
@@ -102,6 +146,12 @@
   </button>
 </nav>
 
-<script type="module" src="js/app.js"></script>
+<script>
+/* Erst loslegen, wenn feststeht, dass Seite und Code zusammenpassen (oben). */
+(function () {
+  function los() { var s = document.createElement('script'); s.type = 'module'; s.src = 'js/app.js'; document.body.appendChild(s); }
+  if (SEITE.los === true) los(); else SEITE.los.then(function (ja) { if (ja) los(); });
+})();
+</script>
 </body>
 </html>

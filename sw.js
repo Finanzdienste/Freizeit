@@ -9,11 +9,20 @@
  *
  * Drei Strategien:
  *
- *   Seitenaufrufe   erst Netz, bei Fehlschlag der Zwischenspeicher.
+ *   Die Fassung     (SHELL) Seite wie Code nur aus dem Vorrat dieser Fassung –
+ *                   die App geht sofort auf, und nie mischen sich zwei
+ *                   Fassungen. Vom Netz nur, wenn der Vorrat weg ist.
  *   daten/*.json    erst Netz, bei Fehlschlag der Zwischenspeicher – das
  *                   Programm ändert sich jede Woche, der Ideen-Katalog ab und
- *                   zu; eine alte Fassung darf nur ohne Netz kommen.
- *   Alles andere    sofort aus dem Zwischenspeicher, parallel erneuern.
+ *                   zu; eine alte Fassung darf nur ohne Netz kommen. Andere
+ *                   Seiten im Ordner genauso.
+ *   Alles andere    (die Fotos der Orte) sofort aus dem Zwischenspeicher,
+ *                   parallel erneuern.
+ *
+ * Bis v50 kam die Seite frisch vom Netz und der Code aus dem Vorrat, und jede
+ * Datei wurde nebenbei einzeln erneuert: Beim ersten Öffnen nach einem Update
+ * lief die neue Seite mit altem Code (README „Seite und Code aus einer
+ * Fassung“).
  *
  * Dazu die Kartenkacheln von tile.openstreetmap.org in einem eigenen Vorrat
  * (KACHELN), der Updates übersteht: Was man auf der Karte schon angesehen
@@ -26,12 +35,13 @@
  * und den teilen sich alle Apps unter finanzdienste.github.io.
  *
  * VERSION bei jeder Änderung an einer der unten gelisteten Dateien
- * hochzählen. Die Daten stehen bewusst nicht in SHELL: Sie ändern sich jede
- * Woche, und ein geplanter Lauf soll sie schreiben können, ohne an diese
- * Datei zu müssen.
+ * hochzählen; dieselbe Fassung steht als FASSUNG in js/app.js und oben in
+ * index.html (tests/test-offline.mjs vergleicht alle drei). Die Daten stehen
+ * bewusst nicht in SHELL: Sie ändern sich jede Woche, und ein geplanter Lauf
+ * soll sie schreiben können, ohne an diese Datei zu müssen.
  */
 
-const VERSION = 'v50';
+const VERSION = 'v51';
 const CACHE = `freizeit-${VERSION}`;
 // Absichtlich nicht „freizeit-…“: activate räumt alles mit diesem Anfang weg
 const KACHELN = 'kacheln-freizeit-v1';
@@ -82,6 +92,10 @@ const SHELL = [
   './manifest.webmanifest',
 ];
 
+const GEHOERT_DAZU = new Set(SHELL.map((url) => new URL(url, self.location).href));
+/* Darin steht die Fassung als Text; daran erkennt fuellen(), dass alles aus derselben Auslieferung ist. */
+const MIT_FASSUNG = ['./', './index.html', './js/app.js'];
+
 /*
  * Am Zwischenspeicher des Browsers vorbei laden: GitHub Pages schickt die
  * Dateien mit zehn Minuten Haltbarkeit, ein gewöhnliches fetch() bekäme die
@@ -89,14 +103,58 @@ const SHELL = [
  */
 const frisch = (eingabe) => fetch(new Request(eingabe, { cache: 'reload' }));
 
+const gut = (res) => res && res.ok && !res.redirected && res.type === 'basic';
+
+/*
+ * Erst alles holen und prüfen, dann ablegen: Ein Vorrat ist ganz da oder gar
+ * nicht. Jede Datei wird gleich ganz gelesen – eine ungelesene Antwort hält
+ * ihre Verbindung fest, und über HTTP/1.1 hat der Browser nur sechs je
+ * Server; dann wartete das Einrichten auf sich selbst.
+ */
+async function fuellen() {
+  const dateien = await Promise.all(SHELL.map(async (url) => {
+    const res = await frisch(url);
+    if (!gut(res)) throw new Error(`${url}: ${res ? res.status : 'keine Antwort'}`);
+    return { url, art: res.headers.get('content-type') || '', inhalt: await res.arrayBuffer() };
+  }));
+  const text = (url) => new TextDecoder().decode(dateien.find((d) => d.url === url).inhalt);
+  if (!MIT_FASSUNG.every((url) => text(url).includes(`'${VERSION}'`))) throw new Error('zwei Fassungen gemischt');
+  const schonDa = await caches.has(CACHE);
+  const cache = await caches.open(CACHE);
+  try {
+    await Promise.all(dateien.map((d) => cache.put(d.url, new Response(d.inhalt, { headers: { 'content-type': d.art } }))));
+  } catch (e) {
+    if (!schonDa) await caches.delete(CACHE);
+    throw e;
+  }
+}
+
+/*
+ * Das zuletzt geladene Programm zieht aus der alten Fassung mit um: Sonst
+ * stünde, wer das Update holt und gleich danach kein Netz mehr hat, vor einer
+ * App ohne Termine.
+ */
+async function datenMitnehmen() {
+  try {
+    const ordner = new URL('./daten/', self.location).href;
+    const cache = await caches.open(CACHE);
+    for (const name of (await caches.keys()).filter((k) => k.startsWith('freizeit-') && k !== CACHE)) {
+      const alt = await caches.open(name);
+      for (const k of (await alt.keys()).filter((r) => r.url.startsWith(ordner))) {
+        if (!await cache.match(k)) await cache.put(k, await alt.match(k));
+      }
+    }
+  } catch { /* dann kommen sie mit dem nächsten Netz */ }
+}
+
+/* Nie auf Verdacht öffnen: caches.open() legte einen weggeräumten Vorrat leer wieder an, und er sähe aus, als wäre er da. */
+const imVorrat = (was) => caches.has(CACHE)
+  .then((da) => (da ? caches.open(CACHE).then((c) => c.match(was)) : undefined));
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE)
-      .then((cache) => Promise.all(SHELL.map((url) => frisch(url)
-        .then((res) => (res && res.ok ? cache.put(url, res) : null))
-        .catch(() => null))))
-      .then(() => self.skipWaiting()),
-  );
+  // Ganz oder gar nicht: Fehlt eine Datei (schlechtes Netz, die Auslieferung läuft noch), bleibt der alte Worker
+  // mit seinem vollständigen Vorrat, und der Browser versucht es beim nächsten Öffnen wieder.
+  event.waitUntil(fuellen().then(datenMitnehmen).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -150,34 +208,49 @@ self.addEventListener('fetch', (event) => {
   }
   if (url.origin !== self.location.origin) return;
 
-  const imVorrat = (req) => caches.open(CACHE).then((c) => c.match(req, { ignoreSearch: true }));
-  const gut = (res) => res && res.ok && !res.redirected && res.type === 'basic';
-  const ablegen = (req, res) => { const kopie = res.clone(); caches.open(CACHE).then((c) => c.put(req, kopie)); };
+  const seite = request.mode === 'navigate';
+  const stueck = url.origin + url.pathname;
+
+  // Die Fassung: Seite und Code aus demselben Vorrat. Bei einem Seitenaufruf ist gleich, was hinter ? steht;
+  // wer eine Datei mit ? holt, will sie frisch.
+  if (GEHOERT_DAZU.has(stueck) && (seite || !url.search)) {
+    event.respondWith(imVorrat(stueck).then((hit) => hit || frisch(request).then((res) => {
+      // Der Vorrat ist weg (eine andere App im selben Ursprung hat ihn geräumt, oder der Browser brauchte Platz):
+      // beim Seitenaufruf neu füllen.
+      if (seite && gut(res)) event.waitUntil(caches.has(CACHE).then((da) => (da ? null : fuellen())).catch(() => null));
+      return res;
+    })));
+    return;
+  }
+
+  // Alles andere darf in den Vorrat dieser Fassung dazu – solange es ihn gibt.
+  const daneben = () => caches.has(CACHE).then((da) => (da ? caches.open(CACHE) : null));
+  const ausVorrat = () => daneben().then((c) => (c ? c.match(request, { ignoreSearch: true }) : undefined));
+  const ablegen = (res) => {
+    const kopie = res.clone();
+    event.waitUntil(daneben().then((c) => c && c.put(request, kopie)).catch(() => null));
+    return res;
+  };
 
   const erstNetz = (fallback) => frisch(request)
-    .then((res) => {
-      if (gut(res)) { ablegen(request, res); return res; }
-      return fallback().then((hit) => hit || res);
-    })
+    .then((res) => (gut(res) ? ablegen(res) : fallback().then((hit) => hit || res)))
     .catch(() => fallback().then((hit) => hit || Response.error()));
 
-  if (request.mode === 'navigate') {
-    event.respondWith(erstNetz(() => imVorrat(request).then((hit) => hit || imVorrat('./index.html'))));
+  if (seite) {
+    event.respondWith(erstNetz(() => ausVorrat().then((hit) => hit || imVorrat('./index.html'))));
     return;
   }
   if (url.pathname.startsWith(new URL('./daten/', self.location).pathname)) {
-    event.respondWith(erstNetz(() => imVorrat(request)));
+    event.respondWith(erstNetz(ausVorrat));
     return;
   }
 
-  event.respondWith(
-    imVorrat(request).then((hit) => {
-      const erneuern = frisch(request)
-        .then((res) => { if (gut(res)) ablegen(request, res); return res; })
-        .catch(() => hit);
-      return hit || erneuern;
-    }),
-  );
+  event.respondWith(ausVorrat().then((hit) => {
+    const erneuern = frisch(request).then((res) => (gut(res) ? ablegen(res) : res));
+    if (!hit) return erneuern;
+    event.waitUntil(erneuern.catch(() => null));
+    return hit;
+  }));
 });
 
 /*

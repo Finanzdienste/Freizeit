@@ -103,8 +103,13 @@ größeren Änderungen den passenden Abschnitt lesen.
   Tests mit `FREIZEIT_CHROMIUM=/opt/pw-browsers/chromium` starten.
 
 ## Regeln für Änderungen
-- Nach jeder Änderung an App-Dateien `VERSION` in sw.js hochzählen; neue
-  Dateien in die Vorratsliste von sw.js.
+- Nach jeder Änderung an App-Dateien die Fassung hochzählen, an drei Stellen
+  zusammen: `VERSION` in sw.js, `FASSUNG` in js/app.js und oben in index.html –
+  passt eine nicht, richtet sich das Update auf keinem Handy ein (README „Seite
+  und Code aus einer Fassung“). Neue Dateien in die Vorratsliste von sw.js. Wer
+  an sw.js, am Kopf von index.html oder am Start der App etwas ändert, lässt
+  `tests/test-update.mjs` laufen; das Skript ganz oben in index.html bleibt.
+  Datenläufe fassen nichts davon an.
 - Verhalten ändert sich → Tests anpassen oder ergänzen. Viele Tests lesen
   Texte und Selektoren (`.zeit`, `[data-bock]`, `.kal-titel` …); innerText
   hängt am CSS (etwa text-transform).
@@ -245,7 +250,7 @@ Hohwachter Bucht. Was weiter weg liegt, nur ausnahmsweise: ein wirklich
 herausragender Tagesausflug am Wochenende, Region `WEI`.
 - Hannover und Wismar: Die App blendet beide Regionen aus (`AUSGEBLENDET` in
   js/text.js), der Monatslauf sucht dort nicht mehr. Wieder aufnehmen: die
-  Region aus `AUSGEBLENDET` nehmen (sw.js-VERSION hoch) und im Prompt des
+  Region aus `AUSGEBLENDET` nehmen (Fassung hoch) und im Prompt des
   Monatsplans den Absatz „Zurzeit gilt …“ durch die alten Absätze ersetzen,
   dazu die Quellen bei der Recherche und bei den Konzerten „und Hannover
   (Region „HAN“)“. Wismar war: „Wismar (Region „WIS“: die Stadt und die Insel

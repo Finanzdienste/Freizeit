@@ -154,6 +154,16 @@ check(await page.locator('#ansicht .karte').count() === 1, 'ohne Server: die Boc
 await page.click('.reiterleiste [data-reiter="programm"]');
 await page.click('[data-kal-ansicht="monat"]');
 check(await page.locator('.kalender .feld').count() === 42, 'ohne Server: der Monat zeichnet');
+// Eine Idee abhaken geht ohne Netz und überlebt das Neuladen.
+const kategorie = page.locator('details.kategorie[data-kat="ausflug"]');
+const haken = kategorie.locator('[data-aktion="abhaken"]').first();
+await kategorie.locator('summary').click();
+const abgehakt = await haken.getAttribute('data-idee');
+await haken.click();
+await page.reload({ waitUntil: 'load' });
+await kategorie.locator('summary').click();
+check(await kategorie.locator(`[data-aktion="abhaken"][data-idee="${abgehakt}"]`).getAttribute('aria-pressed') === 'true'
+  && (await page.locator('#ideen-gemacht').innerText()).startsWith('1 Idee schon gemacht'), `ohne Server: „Gemacht“ hakt eine Idee ab, auch nach dem Neuladen (${abgehakt})`);
 kachelnOhneNetz = true;
 const abrufeVorher = kachelAbrufe;
 await page.click('.reiterleiste [data-reiter="karte"]');

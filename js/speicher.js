@@ -43,9 +43,9 @@ export const LEERER_FILTER = () => ({
   auchSpaet: false,
 });
 
-/** Filter im Reiter Ideen: Wirkungen (alle müssen passen), wo, und Schalter. */
+/** Filter von „Was immer geht“: Wirkungen (alle müssen passen), wo, und Schalter; neues: ohne, was man abgehakt hat. */
 export const LEERER_IDEENFILTER = () => ({
-  wirkung: [], wo: '', drinnen: false, draussen: false, kostenlos: false, kurz: false, zuZweit: false,
+  wirkung: [], wo: '', drinnen: false, draussen: false, kostenlos: false, kurz: false, zuZweit: false, neues: false,
 });
 
 const LEER = () => ({
@@ -55,6 +55,8 @@ const LEER = () => ({
   // Was man gemacht hat und wie es war – nur auf diesem Gerät:
   // [{ schluessel, titel, datum, bewertung (0–3), flow, plan? }]
   verlauf: [],
+  // Ideen, die man abgehakt hat („Gemacht“) – auch nur auf diesem Gerät: schluessel → Tag
+  abgehakt: {},
   // Karte: Orte aus den Ideen dazu; nur, worauf jemand Bock hat
   karteIdeen: false,
   karteBock: false,
@@ -105,6 +107,12 @@ function filterPruefen(roh) {
   return f;
 }
 
+/** Abgehakte Ideen, geprüft. Ein Stand von vor v54 kennt sie nicht: Dort gilt als abgehakt, was im Verlauf steht. */
+function abgehaktPruefen(roh, verlauf) {
+  if (roh && typeof roh === 'object' && !Array.isArray(roh)) return Object.fromEntries(Object.entries(roh).filter(([, tag]) => typeof tag === 'string'));
+  return Object.fromEntries(verlauf.map((v) => [v.schluessel, String(v.datum || '')]));
+}
+
 let stand = LEER();
 
 function ausErsterFassung(roh) {
@@ -125,12 +133,14 @@ export function laden() {
       speichern();
     } else if (roh && roh.version === 2) {
       const leer = LEER();
+      const verlauf = Array.isArray(roh.verlauf) ? roh.verlauf.filter((v) => v && typeof v.schluessel === 'string') : [];
       stand = {
         ...leer,
         ...roh,
         filter: filterPruefen(roh.filter),
         ideenFilter: { ...leer.ideenFilter, ...(roh.ideenFilter || {}) },
-        verlauf: Array.isArray(roh.verlauf) ? roh.verlauf.filter((v) => v && typeof v.schluessel === 'string') : [],
+        verlauf,
+        abgehakt: abgehaktPruefen(roh.abgehakt, verlauf),
         gesehen: { ...leer.gesehen, ...(roh.gesehen || {}) },
         bock: roh.bock && typeof roh.bock === 'object' ? roh.bock : {},
         warteschlange: Array.isArray(roh.warteschlange) ? roh.warteschlange : [],
@@ -215,9 +225,23 @@ export function bockWeg(schluessel) {
   bockUmschalten(roh);
 }
 
+/** Hat man diese Idee abgehakt („Gemacht“)? */
+export const istAbgehakt = (schluessel) => Object.hasOwn(stand.abgehakt, schluessel);
+
 /**
- * „Gemacht“ mit „Wie war's?“ festhalten. Bleibt auf dem Gerät – daraus wird
- * im Reiter Ideen „Tut dir gut“. Zurück: die Stelle im Verlauf (für Rückgängig).
+ * Eine Idee abhaken oder den Haken wegnehmen – mehr als den Tag braucht es
+ * dafür nicht. Der Verlauf („Wie war's?“) bleibt beim Wegnehmen stehen.
+ */
+export function abhaken(schluessel, an, tag = '') {
+  if (an) stand.abgehakt[schluessel] = tag;
+  else delete stand.abgehakt[schluessel];
+  speichern();
+}
+
+/**
+ * „Wie war's?“ festhalten – damit ist die Idee auch abgehakt. Bleibt auf dem
+ * Gerät; daraus wird „Tut dir gut“. Zurück: die Stelle im Verlauf (für
+ * Rückgängig).
  */
 export function gemachtSpeichern({ schluessel, titel, datum, bewertung = 0, flow = false, plan = '' }) {
   stand.verlauf.push({
@@ -225,6 +249,7 @@ export function gemachtSpeichern({ schluessel, titel, datum, bewertung = 0, flow
     ...(plan ? { plan } : {}),
   });
   if (stand.verlauf.length > 1000) stand.verlauf.splice(0, stand.verlauf.length - 1000);
+  if (!istAbgehakt(schluessel)) stand.abgehakt[schluessel] = datum;
   speichern();
   return stand.verlauf.length - 1;
 }

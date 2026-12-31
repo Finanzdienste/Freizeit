@@ -17,8 +17,8 @@
  * über Links erreichbar; unten ist dann keiner markiert.
  */
 import {
-  laden, speichern, aktuell, bockUmschalten, bockWeg, meinBock, gemachtSpeichern, gemachtWeg, LEERER_FILTER, LEERER_IDEENFILTER, ARTEN,
-  INHALTS_REITER, regionenPruefen,
+  laden, speichern, aktuell, bockUmschalten, bockWeg, meinBock, istAbgehakt, abhaken, gemachtSpeichern, gemachtWeg,
+  LEERER_FILTER, LEERER_IDEENFILTER, ARTEN, INHALTS_REITER, regionenPruefen,
 } from './speicher.js';
 import { ladeAlles } from './daten.js';
 import {
@@ -108,9 +108,10 @@ const ui = {
   einladungVon: null, offen: new Set(),
   zeitenWoche: '', // Montag der Woche in „Wann hat … Zeit?“
 };
-// „Was immer geht“ (unten im Programm): offene Formulare („bereich|schlüssel“), aufgeklappte Kategorien, letzte Meldung
+// „Was immer geht“ (unten im Programm): offene Formulare („bereich|schlüssel“), aufgeklappte Kategorien, letzte Meldung,
+// und was beim letzten Wechsel schon abgehakt war (vorher – danach ordnet der Katalog, siehe zeichnen)
 const uiIdeen = {
-  neu: false, planen: '', planFehler: '', bewerten: '', offen: new Set(), saisonAlle: false, meldung: null, fehler: '',
+  neu: false, planen: '', planFehler: '', bewerten: '', offen: new Set(), saisonAlle: false, vorher: null, meldung: null, fehler: '',
 };
 // IMDb Top 250 (ansicht-filme.js): eine eigene Seite im Programm (#filme) – Suche, Genre, Auswahl
 let filmListe = [];
@@ -236,6 +237,9 @@ function zeichnen({ nachOben = false, behalteScroll = false } = {}) {
   const y = window.scrollY;
   const fokus = fokusSchluessel(document.activeElement);
   if (reiter !== 'karte') karteVergessen();
+  // Abgehakte Ideen rücken erst beim nächsten Wechsel nach hinten (oder mit „Nur Neues“ weg), nicht unter dem Finger.
+  // Wohin ein Sprung führt, das steht immer da.
+  if (nachOben || !uiIdeen.vorher) uiIdeen.vorher = new Set(Object.keys(st.abgehakt).filter((k) => ideeAnker(k) !== springeZu));
   let html;
   if (reiter === 'einstellungen') {
     html = einstellungenAnsicht(st, ui, {
@@ -272,6 +276,24 @@ function zeichnen({ nachOben = false, behalteScroll = false } = {}) {
     if (ziel) ziel.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
   zeitMarkeZuletzt = zeitMarke();
+}
+
+/** Wo ein Knopf gerade steht: in welcher Karte oder welchem Abschnitt (dieselbe Idee kann zweimal auf der Seite sein), wie hoch, ob mit Fokus. */
+const stelleVon = (z) => ({
+  wer: `#${CSS.escape(z.closest('[id]').id)} ${fokusSchluessel(z)}`, oben: z.getBoundingClientRect().top, fokus: z === document.activeElement,
+});
+
+/**
+ * Neu zeichnen, und der getippte Knopf bleibt unter dem Finger – auch wenn
+ * weiter oben etwas dazukommt: eine Karte in „Wollen wir mal“, eine Zeile im
+ * Kopf. Gibt es ihn dort nicht mehr, bleibt nur der Ausschnitt.
+ */
+function zeichnenBei({ wer, oben, fokus }) {
+  zeichnen({ behalteScroll: true });
+  const neu = document.querySelector(wer);
+  if (!neu) return;
+  window.scrollBy({ top: neu.getBoundingClientRect().top - oben, behavior: 'instant' });
+  if (fokus) neu.focus({ preventScroll: true });
 }
 
 /**
@@ -514,6 +536,7 @@ function ideenBlattBauen() {
 /** Nach einer Wahl: speichern, die Seite dahinter neu, das Blatt mit. Die Karte bleibt stehen, nur Kopf und Marker kommen neu. */
 function filterGeaendert() {
   speichern();
+  uiIdeen.vorher = null;
   if (reiter === 'karte') {
     const kopf = $('#karte-kopf');
     if (kopf) kopf.innerHTML = karteKopf(aktuell(), raum);
@@ -999,7 +1022,17 @@ function ideenAktion(name, z) {
       neuZeichnen();
       if (st.gemeinsam) abgleichSpaeter();
       break;
+    case 'abhaken': {
+      // „Gemacht“ an einer Idee: ein Tipp hakt ab, ein zweiter nimmt den Haken wieder weg.
+      const an = !istAbgehakt(z.dataset.idee);
+      abhaken(z.dataset.idee, an, h);
+      if (an && typeof navigator.vibrate === 'function') navigator.vibrate(12);
+      if (!an) uiIdeen.bewerten = '';
+      zeichnenBei(stelleVon(z));
+      break;
+    }
     case 'gemacht': {
+      // „Wie war's?“ – an einer abgehakten Idee und nach einem eingeplanten Tag.
       const hier = `${z.dataset.bereich}|${z.dataset.plan || z.dataset.idee}`;
       uiIdeen.bewerten = uiIdeen.bewerten === hier ? '' : hier;
       uiIdeen.planen = '';
@@ -1017,17 +1050,19 @@ function ideenAktion(name, z) {
       const flow = Boolean(imFormular(z, '.gemacht-flow')?.checked);
       const datum = plan ? plan.slice(2, 12) : (imFormular(z, '.gemacht-datum')?.value || h);
       const titel = (eintragZu(plan) || eintragZu(z.dataset.idee) || {}).titel || '';
+      const abgehakt = istAbgehakt(z.dataset.idee);
       const stelle = gemachtSpeichern({
         schluessel: z.dataset.idee, titel, datum: datum > h ? h : datum, bewertung, flow, plan,
       });
       uiIdeen.bewerten = '';
-      melden(`Gemacht: ${titel}${bewertung ? ` ${BEWERTUNG[bewertung][0]}` : ''}${flow ? ' ⚡' : ''}`, { verlauf: stelle });
+      melden(`Gemacht: ${titel}${bewertung ? ` ${BEWERTUNG[bewertung][0]}` : ''}${flow ? ' ⚡' : ''}`, { verlauf: stelle, haken: abgehakt ? '' : z.dataset.idee });
       neuZeichnen();
       break;
     }
     case 'rueckgaengig': {
       const r = uiIdeen.meldung && uiIdeen.meldung.rueckgaengig;
       if (r && r.verlauf !== undefined) gemachtWeg(r.verlauf);
+      if (r && r.haken) abhaken(r.haken, false);
       if (r && r.bock) {
         bockWeg(r.bock);
         if (st.gemeinsam) abgleichSpaeter();
@@ -1204,6 +1239,7 @@ document.addEventListener('click', (ev) => {
   } else if (z.dataset.bock) {
     const eintrag = eintragZu(z.dataset.bock);
     if (!eintrag) return;
+    const stelle = reiter === 'programm' ? stelleVon(z) : null;
     bockUmschalten(eintrag, z.dataset.mitwem || '');
     // Ein kurzes Antippen in der Hand (wo das Gerät es kann), und das Herz schlägt einmal.
     if (meinBock(eintrag.schluessel) && typeof navigator.vibrate === 'function') navigator.vibrate(12);
@@ -1214,12 +1250,16 @@ document.addEventListener('click', (ev) => {
     });
     // Die Karte frischt ihre Marker auf; sonst alles neu – Punkte, Zeitstreifen und „Wollen wir mal“ zeigen den Haken.
     if (reiter === 'karte') landkarteAuffrischen(st);
-    else if (reiter === 'programm' || reiter === 'wir') zeichnen({ behalteScroll: true });
+    else if (stelle) zeichnenBei(stelle);
+    else if (reiter === 'wir') zeichnen({ behalteScroll: true });
     bockFrisch('');
     leisteAktualisieren();
     if (st.gemeinsam) abgleichSpaeter();
   } else if (z.dataset.ifilter !== undefined) {
+    const imKopf = z.closest('#ideen-gemacht');
     ideenFilterUmschalten(z.dataset.ifilter);
+    // „Nur Neues zeigen“ steht danach nicht mehr da – der Fokus geht auf seinen Chip.
+    if (imKopf) $('#ansicht .filterchip[data-chip="x:neues"]')?.focus({ preventScroll: true });
   } else if (z.dataset.zuIdee) {
     zuIdee(z.dataset.zuIdee);
   } else if (z.dataset.filter) {
@@ -1464,7 +1504,7 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', (
 // Die Fassung dieses Codes – dieselbe wie VERSION in sw.js und oben in
 // index.html (tests/test-offline.mjs vergleicht alle drei). Daran erkennt der
 // Service Worker, dass Seite und Code zusammengehören.
-const FASSUNG = 'v53';
+const FASSUNG = 'v54';
 
 // Offline-Betrieb, nur über http(s). Nach einer neuen Fassung einmal neu
 // laden – aber nur, wenn vorher schon der eigene Worker die Seite hatte (beim

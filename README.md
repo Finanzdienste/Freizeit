@@ -16,7 +16,7 @@ Vier Reiter unten – welche davon dort stehen, wählt man unter Einstellungen �
 
 | Reiter | Inhalt |
 | --- | --- |
-| **Programm** | Drei Ansichten, der gewählte Tag gilt in allen; blättern mit ‹ ›, „Heute“ oder Wischen. **Tag** (Vorgabe) – oben die Tagesleiste (die sieben Tage der Woche mit der Zahl der Termine und Punkten, wer Bock hat; ein Tipp wählt den Tag), dann Wetter, Feiertag, Tipp und 21:30-Hinweis, „Deine Zeit“ (Zeitstreifen 7–24 Uhr: belegt schraffiert, Haken als Marker), Eingeplantes und alle Termine nach Tageszeit (Den ganzen Tag, Vormittag, Nachmittag, Abend), zuletzt „Läuft heute“; **Woche** – eine Karte je Tag mit Wetter, kleinem Zeitstreifen, Zahl der Termine, Haken, Eingeplantem und Konzerten der eigenen Künstler, dem Tipp; dazu „Diese Woche“ (Highlights, Gut zu wissen), „Läuft diese Woche“ und die Hinweise; **Monat** – das Blatt mit Zahlen, Bock-Punkten, ♫ und Feiertagen, ein Tipp wählt den Tag (darunter seine Karte), ein zweiter öffnet ihn; dazu die Konzerte der eigenen Künstler im Monat. Vergangenes steht nirgends: Es geht ab heute los, und heute fehlt, was schon zu Ende ist. Nach dem Ende des Programms nur noch Konzerte der eigenen Künstler und Eingeplantes. Ganz unten, in allen drei Ansichten: **Was immer geht** – alles ohne Termin: Eingeplantes, „Wollen wir mal“ (Ideen mit Bock), „Tut dir gut“, eigene Ideen, der Katalog nach Kategorien; mit eigenem Filter (Wirkung, Rahmen) |
+| **Programm** | Drei Ansichten, der gewählte Tag gilt in allen; blättern mit ‹ ›, „Heute“ oder Wischen. **Tag** (Vorgabe) – oben die Tagesleiste (die sieben Tage der Woche mit der Zahl der Termine und Punkten, wer Bock hat; ein Tipp wählt den Tag), dann Wetter, Feiertag, Tipp und 21:30-Hinweis, „Deine Zeit“ (Zeitstreifen 7–24 Uhr: belegt schraffiert, Haken als Marker), Eingeplantes und alle Termine nach Tageszeit (Den ganzen Tag, Vormittag, Nachmittag, Abend), zuletzt „Läuft heute“; **Woche** – eine Karte je Tag mit Wetter, kleinem Zeitstreifen, Zahl der Termine, Haken, Eingeplantem und Konzerten der eigenen Künstler, dem Tipp; dazu „Diese Woche“ (Highlights, Gut zu wissen), „Läuft diese Woche“ und die Hinweise; **Monat** – das Blatt mit Zahlen, Bock-Punkten, ♫ und Feiertagen, ein Tipp wählt den Tag (darunter seine Karte), ein zweiter öffnet ihn; dazu die Konzerte der eigenen Künstler im Monat. Vergangenes steht nirgends: Es geht ab heute los, und heute fehlt, was schon zu Ende ist. Nach dem Ende des Programms nur noch Konzerte der eigenen Künstler und Eingeplantes. Ganz unten, in allen drei Ansichten: **Was immer geht** – alles ohne Termin: Eingeplantes, „Wollen wir mal“ (Ideen mit Bock), „Tut dir gut“, eigene Ideen, der Katalog nach Kategorien, jede Idee zum Abhaken („Gemacht“); mit eigenem Filter (Wirkung, Rahmen, nur Neues) |
 | **Karte** | OpenStreetMap, ein Marker je Ort (nahe zu Haufen zusammengefasst), oben der Zeitraum (Heute bis Alles) und derselbe Filter wie im Programm, dazu „Nur mit Bock“ und „Orte aus Ideen zeigen“. Beim Gastgeber auch, wer ihm seinen Standort teilt |
 | **Wir** | Der gemeinsame Plan: oben die Leute, eine Zeile Stand und – beim Gastgeber – „Einladen“. Beim Gastgeber „Wo sie sind“ (nur, wer seinen Standort teilt) und der Überblick: Zusammen, Wollen mit dir, Ohne dich, Pro Person, Deine Haken. Bei den Eingeladenen: Du und Tobi, Tobi hat Bock auf, Deine Haken. Leere Abschnitte stehen nicht da. Ohne Plan die eigene Bock-Liste und der Weg in einen Plan |
 | **Einstellungen** | Der Reiter ganz rechts, immer da (Adresse `#einstellungen`): **Reiter unten** (Programm, Karte, Wir je an oder aus), **Darstellung** (Automatisch, Hell, Dunkel – für dieses Gerät), **Mein Standort**, **Standort teilen** (nur Eingeladene), **Mitteilungen** (nur der Gastgeber), **Gemeinsamer Plan** (Abgleich, Name ändern, Weiteres Gerät, So geht's, Verlassen bzw. Auflösen), **Bildschirmzeit** (nur, wenn Tobis Widget verbunden ist – siehe „Bildschirmzeit fürs Widget“), **App** (Installieren, Stand des Programms und des Katalogs, Hinweise zu den Daten) |
@@ -29,7 +29,7 @@ Vier Reiter unten – welche davon dort stehen, wählt man unter Einstellungen �
 | --- | --- |
 | filtern (Art, Regionen – auch mehrere zugleich –, Umkreis, Kategorie, kostenlos, Mo–Fr ab 15:30, Bis 21:30 …) | Knopf **Filter** oben im Programm und auf der Karte – das Blatt von unten; was gewählt ist, steht als Chip daneben (✕ nimmt es weg, ab zwei Chips „Alle zeigen“). „Was immer geht“ hat seinen eigenen Filter-Knopf |
 | zwischen Tag, Woche und Monat wechseln, blättern | oben im Programm: **Tag · Woche · Monat** und daneben **Heute** (immer an derselben Stelle, ausgegraut, wenn man schon bei heute ist), darunter ‹ › – oder nach links/rechts wischen. Neben den Pfeilen taucht nichts auf, damit man beim schnellen Weitertippen nicht aus Versehen zurückspringt |
-| Ideen ohne Termin, eigene Ideen, „Tut dir gut“ | im Programm ganz unten: **Was immer geht** |
+| Ideen ohne Termin, abhaken, was man schon gemacht hat, eigene Ideen, „Tut dir gut“ | im Programm ganz unten: **Was immer geht** |
 | etwas, das über Wochen läuft (Winterzauber, Ausstellung), für einen Tag einplanen | im Programm „Läuft heute“ bzw. „Läuft diese Woche“: Karte aufklappen → **Einplanen** |
 | nur Online & TV sehen – oder gerade nicht | Filter → **Art**: Alles · Vor Ort · Online & TV |
 | auch sehen, was erst nach 21:30 endet | Filter → **Wann** → „Bis 21:30“ aus – oder beim Tag in der Zeile „21:30“ auf **Zeigen** |
@@ -161,8 +161,8 @@ Kategorie, eine **Wirkung** und einen Rahmen:
 - Rahmen: Zuhause / Hamburg / Ausflug, drinnen / draußen, Dauer, mit wem,
   kostenlos, Saison (außerhalb der Saison erst auf Wunsch sichtbar).
 
-Gefiltert wird mit dem eigenen Filter-Knopf von „Was immer geht“ (Wirkung, Wo, Rahmen, „auch außerhalb der
-Saison“); mehrere Wirkungen müssen alle zutreffen. Diese Filter wirken nur
+Gefiltert wird mit dem eigenen Filter-Knopf von „Was immer geht“ (Wirkung, Wo, Rahmen, „Nur Neues“, „auch
+außerhalb der Saison“); mehrere Wirkungen müssen alle zutreffen. Diese Filter wirken nur
 auf die Ideen, die der Termine nur auf die Termine. Bei
 Ideen mit Ort stehen die Orte mit Link, Preis und Zeiten dabei, auf der
 Karte als gestrichelte Marker.
@@ -200,11 +200,22 @@ Beschreibung des Plans. Im gemeinsamen Plan sieht ihn, wer
 die Haken des anderen sieht; plant ein Eingeladener „allein/mit anderen“,
 steht es beim Gastgeber nur in „Wir“ unter „Ohne dich“, nicht in seinem
 Programm.
-**Gemacht** fragt „Wie war's?“ (😐 naja, 🙂 gut, 😄 super) und ob die Zeit
-verflogen ist; nach einem eingeplanten Tag fragt die App von selbst. Daraus
-wird **„Tut dir gut“** – vorn, was im Schnitt am besten war und öfter Flow
-brachte. Dieser Verlauf bleibt nur auf dem Gerät (`verlauf` im
-localStorage), er geht an keinen Server.
+**Gemacht** hakt eine Idee mit einem Tipp ab, ein zweiter nimmt den Haken
+wieder weg (seit v54, Tobi: „dass man abhaken kann was man schon gemacht
+hat“). Abgehaktes steht in seiner Kategorie ganz hinten; oben im Abschnitt
+steht, wie viele Ideen man schon gemacht hat, und „Nur Neues zeigen“ blendet
+sie aus (zurück mit dem ✕ am Chip „nur Neues“). Umsortiert und ausgeblendet
+wird erst beim nächsten Wechsel von Seite, Tag oder Filter: Was man eben
+abhakt, bleibt stehen, damit unter dem Finger nichts wegspringt. Ein Link zu
+einer abgehakten Idee zeigt sie immer.
+
+An einer abgehakten Idee steht aufgeklappt **„Wie war's?“** (😐 naja, 🙂 gut,
+😄 super, und ob die Zeit verflogen ist); nach einem eingeplanten Tag fragt die
+App von selbst, die Antwort hakt die Idee mit ab. Daraus wird **„Tut dir
+gut“** – vorn, was im Schnitt am besten war und öfter Flow brachte. Haken und
+Verlauf bleiben nur auf dem Gerät (`abgehakt` und `verlauf` im localStorage),
+sie gehen an keinen Server. Ein Stand von vor v54 kennt keine Haken: Dort gilt
+als gemacht, was im Verlauf steht.
 
 **Eigene Ideen** legt man mit „+ Eigene Idee“ an. Wie Eingeplantes sind sie
 Bock-Haken mit Schnappschuss – im gemeinsamen Plan sieht sie, wer die Haken
@@ -892,7 +903,7 @@ Widget“), und der Worker räumt nur seine eigenen Vorräte weg.
 | `js/darstellung.js` | Darstellung Automatisch/Hell/Dunkel: merken, `html[data-schema]` und die Farbe der Browserleiste setzen |
 | `schrift/` | Archivo (woff2, Latin und Latin Extended) mit Lizenz |
 | `js/bilder.js` | Bild an der Karte: Foto des Orts (daten/ortsbilder.json, bilder/orte/) oder Motiv der Kategorie (Symbole in index.html), Nachweise |
-| `js/speicher.js` | Filter, eigene Haken mit Schnappschuss, Warteschlange, Verlauf „Wie war's?“ |
+| `js/speicher.js` | Filter, eigene Haken mit Schnappschuss, Warteschlange, abgehakte Ideen („Gemacht“), Verlauf „Wie war's?“ |
 | `js/gemeinsam.js` | der gemeinsame Plan: Code, Schlüssel, Beitreten, weiteres Gerät, Abgleich mit Supabase, Rollen und Treffer |
 | `js/zeiten.js` | die belegten Zeiten des Gastgebers: lesen, prüfen, die Zeile an der Karte |
 | `js/zeiten-rechnen.js` | aus Kalenderterminen belegte Blöcke je Woche (Browser und Node) |
@@ -985,9 +996,9 @@ nimmt `FREIZEIT_CHROMIUM=<Pfad zum Browser>` dieses statt Playwrights eigenem.
 | `test-bilder.mjs` | Bilder an den Karten: Foto klein und groß mit Nachweis, Motiv ohne Foto, Ersatz bei kaputtem Bild, fremder Inhalt in ortsbilder.json, Nachweise in den Einstellungen, ohne Datei nur Motive |
 | `test-link.mjs` | Geteilte Links: die WhatsApp-Nachricht verlinkt die App; ein Link öffnet Termin, eingeplantes Laufendes, Idee und Film aufgeklappt im Blick – auch zum ersten Mal und in der offenen App; Hinweise bei Vergangenem, nicht mehr im Programm, 21:30 und Filter |
 | `test-laufend.mjs` | Laufendes für einen Tag einplanen: „Einplanen“ erst aufgeklappt, Vorschlag (angesehener Tag, in der Woche ihr Samstag), nur solange es läuft, Sprung zum Tag mit Meldung, „Eingeplant“ mit Uhrzeit, Zeiten in der Beschreibung, Kalender, Rückgängig |
-| `test-ideen.mjs` | „Was immer geht“: Katalog, eigener Filter nach Wirkung, Saison, Bock, Einplanen (Tag, Monat), Wie war's? und „Tut dir gut“, eigene Ideen im Plan, Einplanen mit/ohne Gastgeber, fremder Text, Ideen auf der Karte und der Sprung zurück |
+| `test-ideen.mjs` | „Was immer geht“: Katalog, eigener Filter nach Wirkung, Saison, Bock (der Knopf bleibt unter dem Finger), Einplanen (Tag, Monat), Abhaken mit „Gemacht“ und „Nur Neues“, auch mit einem Stand von vorher, Wie war's? und „Tut dir gut“, eigene Ideen im Plan, Einplanen mit/ohne Gastgeber, fremder Text, Ideen auf der Karte und der Sprung zurück |
 | `test-teilen.mjs` | WhatsApp, Google Kalender, .ics – auch für Eingeplantes |
-| `test-offline.mjs` | Offline-Vorrat, App ohne Netz – auch der Link aus einer Mitteilung |
+| `test-offline.mjs` | Offline-Vorrat, App ohne Netz – auch der Link aus einer Mitteilung und eine Idee abhaken |
 | `test-update.mjs` | Updates mit echtem Service Worker: von einem alter Bauart, auf die nächste Fassung, eine halbe Auslieferung, ein weggeräumter Vorrat, ohne Netz, eine Fassung, die nicht anläuft; das Programm zieht mit um. Der gemeinsame Teil `update-probe.mjs` ist in Meine Apps, Workout, Boxenstopp, Freizeit und Body Check dieselbe Datei |
 | `test-daten.mjs` | `daten/programm.json` (auch Online & TV: `online` mit `ONL`, ohne `geo`), `daten/ideen.json`, `daten/filme.json` und `daten/orte.json` – mit `FREIZEIT_DATEN=<ordner>` einen anderen Ordner, etwa einen zusammengeführten Lauf vor dem Kopieren |
 | `test-zeiten.mjs` | Zeiten des Gastgebers: an den Karten (frei/verplant – nach dem echten Ende, auch bei langen Terminen), in Woche und Tag als schraffierte Blöcke mit Satz, nirgends als Eintrag |

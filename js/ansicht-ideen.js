@@ -3,8 +3,12 @@
  * alles ohne festen Termin, zum Stöbern, Bock-Haken, Einplanen und Abhaken.
  * (Bis v18 war das der eigene Reiter „Ideen“.)
  *
- * Oben die eigene Filterleiste (Wirkung, wo, Rahmen, Saison – im Blatt, wie
- * im Programm) und „+ Eigene Idee“. Dann, was gerade zählt: Eingeplantes (mit
+ * „Gemacht“ hakt eine Idee mit einem Tipp ab. Abgehaktes steht in seiner
+ * Kategorie hinten, mit dem Filter „Nur Neues“ gar nicht; aufgeklappt fragt es
+ * „Wie war's?“.
+ *
+ * Oben die eigene Filterleiste (Wirkung, wo, Rahmen, nur Neues, Saison – im
+ * Blatt, wie im Programm) und „+ Eigene Idee“. Dann, was gerade zählt: Eingeplantes (mit
  * „Wie war's?“, sobald der Tag vorbei ist), Ideen mit Bock („Wollen wir
  * mal“) und „Tut dir gut“ – was du nach dem Machen am besten bewertet hast
  * und wobei die Zeit verflog. Darunter der Katalog nach Kategorien,
@@ -28,7 +32,7 @@ import {
 import {
   bildchen, ortsfoto, motivHtml, motivZu,
 } from './bilder.js';
-import { meinBock, aktuell } from './speicher.js';
+import { meinBock, aktuell, istAbgehakt } from './speicher.js';
 import { treffer, rolle, gastgeberName } from './gemeinsam.js';
 import { bezugVon, entfernung, entfernungText } from './standort.js';
 import { filterLeiste, chipsIdeen } from './ansicht-filter.js';
@@ -117,11 +121,15 @@ function bewertenForm(ideeSchluessel, heute, plan = '') {
 
 const marke = (t, art) => `<span class="marke ${art}">${esc(t)}</span>`;
 
+/** Der Kreis am Knopf „Gemacht“: leer, abgehakt gefüllt – gleich breit, damit beim Abhaken nichts springt. */
+const HAKEN = '<svg class="haken" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m7.9 12.4 2.8 2.8 5.4-5.7"/></svg>';
+
 /** Eine Idee als Karte. `bereich` sagt, in welchem Abschnitt sie steht. */
 export function ideeKarte(x, ctx, bereich) {
   merkeEintrag(x);
   const { heute, ui, bil } = ctx;
   const b = bil.get(x.schluessel);
+  const gemacht = istAbgehakt(x.schluessel);
   const wer = werZeile(x);
   const hier = `${bereich}|${x.schluessel}`;
   // Mit Bezugspunkt: wie weit es bis zum nächsten der Orte ist („ab“, wenn es mehrere gibt).
@@ -150,11 +158,11 @@ export function ideeKarte(x, ctx, bereich) {
       ${o.link ? `<a href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.name)}</a>` : `<span class="ort-name">${esc(o.name)}</span>`}${o.teil ? ` <span class="teil">${esc(o.teil)}</span>` : ''}${weiten[i] !== null ? ` <span class="teil">· ${entfernungText(weiten[i])}</span>` : ''}
       ${o.info ? `<div class="ort-info">${esc(o.info)}</div>` : ''}</li>`).join('')}</ul>` : '';
   const schnitt = b && b.bewertet ? BEWERTUNG[Math.round(b.summe / b.bewertet)][0] : '';
-  const verlauf = b ? `<div class="verlauf">✓ ${b.n}× gemacht · zuletzt ${esc(vorZeit(b.zuletzt, heute))}${schnitt ? ` · ${schnitt}` : ''}${b.flow ? ` · ⚡ ${b.flow}× Flow` : ''}</div>` : '';
+  const verlauf = b ? `<div class="verlauf">${b.n}× gemacht · zuletzt ${esc(vorZeit(b.zuletzt, heute))}${schnitt ? ` · ${schnitt}` : ''}${b.flow ? ` · ⚡ ${b.flow}× Flow` : ''}</div>` : '';
   // Ein offenes Formular klappt die Karte mit auf.
   const auf = istAuf(x.schluessel) || ui.planen === hier || ui.bewerten === hier;
   const foto = ortsfoto(x);
-  const klassen = ['karte', 'ohne-zeit', 'idee', auf ? 'auf' : '', wer.treffer ? 'treffer' : '', x.wirkung.includes('flow') ? 'flow' : '', foto ? 'mit-foto' : ''].filter(Boolean).join(' ');
+  const klassen = ['karte', 'ohne-zeit', 'idee', auf ? 'auf' : '', wer.treffer ? 'treffer' : '', x.wirkung.includes('flow') ? 'flow' : '', gemacht ? 'abgehakt' : '', foto ? 'mit-foto' : ''].filter(Boolean).join(' ');
   return `<article class="${klassen}"${bereich === 'kat' || bereich === 'eigene' ? ` id="${ideeAnker(x.schluessel)}"` : ''}><div class="inhalt">
     ${bildchen(x)}
     ${kopfzeile(x)}
@@ -175,7 +183,8 @@ export function ideeKarte(x, ctx, bereich) {
     <div class="aktionen">
       ${bockKnopf(x)}
       <button type="button" class="knopf" data-aktion="planen" data-idee="${esc(x.schluessel)}" data-bereich="${bereich}" aria-expanded="${ui.planen === hier}">Einplanen</button>
-      <button type="button" class="knopf" data-aktion="gemacht" data-idee="${esc(x.schluessel)}" data-bereich="${bereich}" aria-expanded="${ui.bewerten === hier}">Gemacht</button>
+      <button type="button" class="knopf gemacht" data-aktion="abhaken" data-idee="${esc(x.schluessel)}" data-bereich="${bereich}" aria-pressed="${gemacht}">${HAKEN}<span>Gemacht</span></button>
+      ${gemacht ? `<button type="button" class="knopf mehr" data-aktion="gemacht" data-idee="${esc(x.schluessel)}" data-bereich="${bereich}" aria-expanded="${ui.bewerten === hier}">Wie war's?</button>` : ''}
       ${x.link ? `<a class="quelle mehr" href="${esc(x.link)}" target="_blank" rel="noopener">Info</a>` : ''}
     </div>
     ${ui.planen === hier ? planenForm(x, bereich, heute) : ''}
@@ -221,13 +230,33 @@ function neuForm(st, ui) {
   </div>`;
 }
 
-/** Was der Katalog nach den Filtern zeigt: Ideen in Saison (oder alle), eigene, und wie viele die Saison ausblendet. */
+/**
+ * Was der Katalog nach den Filtern zeigt: Ideen in Saison (oder alle) und
+ * eigene, dazu, wie viele die Saison ausblendet (saisonWeg), wie viele davon
+ * man schon gemacht hat und wie viele deshalb fehlen (gemachtWeg).
+ *
+ * Abgehaktes steht hinten, mit „Nur Neues“ fehlt es. Es zählt der Stand vom
+ * letzten Wechsel (ui.vorher, app.js zeichnen): Was man eben abhakt, bleibt an
+ * seinem Platz – so springt unter dem Finger nichts weg, und ein Fehltipp ist
+ * mit einem zweiten Tipp zurückgenommen.
+ */
 function katalog(alle, st, heute, ui) {
   const f = st.ideenFilter;
+  const vorher = ui.vorher || new Set(Object.keys(st.abgehakt));
+  const neu = (x) => !vorher.has(x.schluessel);
+  const ordnen = (liste) => [...liste.filter(neu), ...(f.neues ? [] : liste.filter((x) => !neu(x)))];
   const passend = alle.filter((x) => passtIdee(x, f));
-  const zeigen = ui.saisonAlle ? passend : passend.filter((x) => inSaison(x, Number(heute.slice(5, 7))));
-  const eigene = eigeneIdeen(st).filter((x) => passtIdee(x, f));
-  return { zeigen, eigene, saisonWeg: passend.length - zeigen.length };
+  const jetzt = ui.saisonAlle ? passend : passend.filter((x) => inSaison(x, Number(heute.slice(5, 7))));
+  const meine = eigeneIdeen(st).filter((x) => passtIdee(x, f));
+  const zeigen = ordnen(jetzt);
+  const eigene = ordnen(meine);
+  return {
+    zeigen,
+    eigene,
+    saisonWeg: passend.length - jetzt.length,
+    gemacht: [...jetzt, ...meine].filter((x) => istAbgehakt(x.schluessel)).length,
+    gemachtWeg: jetzt.length + meine.length - zeigen.length - eigene.length,
+  };
 }
 
 /** Wie viele Ideen der Katalog zeigt – für den Knopf unten im Filter-Blatt. */
@@ -243,7 +272,7 @@ export const meldungBox = (m) => `<div class="meldung" role="status"><span>${esc
  * Der Abschnitt „Was immer geht“.
  * @param {object[]} alle       Ideen aus dem Katalog (und Ausflugsziele aus dem Programm)
  * @param {boolean} geladen     ob der Katalog geladen werden konnte
- * @param {object} ui           neu, planen, bewerten, offen (Set), saisonAlle, meldung, fehler
+ * @param {object} ui           neu, planen, bewerten, offen (Set), saisonAlle, vorher (Set, siehe katalog), meldung, fehler
  * @param {string} tuer         die Tür zur IMDb Top 250 (ansicht-filme.js), steht vor den Kategorien
  */
 export function wasImmerGeht(alle, geladen, st, heute, ui, tuer = '') {
@@ -251,7 +280,9 @@ export function wasImmerGeht(alle, geladen, st, heute, ui, tuer = '') {
   const ctx = { heute, ui, bil: bilanz(st.verlauf) };
   const eigene = eigeneIdeen(st);
   const filterAktiv = ideenFilterAn(f);
-  const { zeigen, eigene: eigeneZeigen, saisonWeg } = katalog(alle, st, heute, ui);
+  const {
+    zeigen, eigene: eigeneZeigen, saisonWeg, gemacht, gemachtWeg,
+  } = katalog(alle, st, heute, ui);
   const zahl = (n) => `<span class="tt-zahl">${n}</span>`;
   const unter = (id, titel, n, inhalt, notiz = '') => `<section class="immer-teil" id="${id}">
     <h3 class="tagesteil"><span>${titel}</span>${n === '' ? '' : zahl(n)}</h3>
@@ -261,14 +292,20 @@ export function wasImmerGeht(alle, geladen, st, heute, ui, tuer = '') {
 
   // Eine Meldung aus dem Programm (Laufendes eingeplant) steht dort am Tag, nicht hier.
   const meldung = ui.meldung && ui.meldung.ort !== 'programm' ? meldungBox(ui.meldung) : '';
+  // Wie viel man schon gemacht hat – und der kurze Weg zu „Nur Neues“ (weg geht es mit dem ✕ am Chip).
+  const gemachtText = f.neues
+    ? (gemachtWeg ? `${anzahl(gemachtWeg, 'Idee', 'Ideen')} schon gemacht und ausgeblendet` : '')
+    : (gemacht ? `${anzahl(gemacht, 'Idee', 'Ideen')} schon gemacht · <button type="button" class="textknopf" data-ifilter="x:neues">Nur Neues zeigen</button>` : '');
+  const gemachtZeile = gemachtText ? `<p class="zaehler" id="ideen-gemacht">${gemachtText}</p>` : '';
   const neuKnopf = `<button type="button" class="knopf" data-aktion="idee-neu" aria-expanded="${Boolean(ui.neu)}">+ Eigene Idee</button>`;
   const kopf = `<header class="immer-kopf">
     <h2 class="immer-titel" id="was-immer-geht-titel">Was immer geht<span class="abschnitt-zahl" id="ideen-zahl">${zeigen.length + eigeneZeigen.length}</span></h2>
-    <p class="fein">Ohne festen Termin – stöbern, Bock sagen, einen Tag einplanen.</p>
+    <p class="fein">Ohne Termin – stöbern, Bock sagen, einplanen, abhaken.</p>
     ${filterLeiste(chipsIdeen(f, ui.saisonAlle), {
     rechts: neuKnopf, weg: 'ideen-filter-weg', auf: 'ideen-filter-auf', chipAktion: 'ichip-weg',
   })}
     ${saisonWeg ? `<p class="zaehler" id="ideen-zaehler">${anzahl(saisonWeg, 'Idee', 'Ideen')} außerhalb der Saison ausgeblendet</p>` : ''}
+    ${gemachtZeile}
     ${ui.neu ? neuForm(st, ui) : ''}
     ${meldung}
     ${geladen ? '' : '<div class="banner">Der Ideen-Katalog ließ sich nicht laden – eigene und eingeplante Ideen stehen trotzdem hier.</div>'}
@@ -297,7 +334,7 @@ export function wasImmerGeht(alle, geladen, st, heute, ui, tuer = '') {
   const gut = tutGut(st.verlauf).map((b) => nachSchluessel.get(b.schluessel)).filter(Boolean);
   const flowZahl = st.verlauf.filter((v) => v.flow).length;
   const gutHtml = st.verlauf.length
-    ? unter('abschnitt-gut', 'Tut dir gut', '', `<p class="fein bilanz">Bisher ${st.verlauf.length}× etwas gemacht, ${flowZahl}× davon mit Flow.${gut.length ? ' Am besten fandest du:' : ' Sobald du etwas mit 🙂 oder 😄 bewertest, steht es hier.'}</p>
+    ? unter('abschnitt-gut', 'Tut dir gut', '', `<p class="fein bilanz">Bisher ${st.verlauf.length}× festgehalten, wie es war, ${flowZahl}× davon mit Flow.${gut.length ? ' Am besten fandest du:' : ' Sobald du etwas mit 🙂 oder 😄 bewertest, steht es hier.'}</p>
       ${gut.map((x) => ideeKarte(x, ctx, 'gut')).join('')}`)
     : '';
 

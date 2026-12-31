@@ -88,6 +88,9 @@ größeren Änderungen den passenden Abschnitt lesen.
   lassen, was nur er tun kann oder entscheidet.
 - Geschmacksfragen und alles, was alle Nutzer trifft (Adresse der App,
   Neuinstallation, Mitteilungen), entscheidet er.
+- Fragt er nach einem Ausflug: etwas Neues (31.12.2026: „ich will mal was
+  neues“; Höltigbaum und Elbstrand mit Fähre 62 kennt er gut) und möglichst
+  ohne Auto. Was er in der App abgehakt hat, steht nur auf seinem Handy.
 
 ## Befehle
 - Alle Tests: `node tests/lauf.mjs` – startet selbst einen Server auf Port

@@ -122,8 +122,8 @@ await page.click('.karte-kopf .filterchip[data-chip="kostenlos"]');
 await A.reiter('programm');
 await page.click('#ansicht [data-aktion="ideen-filter-auf"]');
 await page.locator('#blatt.offen').waitFor();
-check(JSON.stringify(await page.$$eval('#blatt .fgruppe h3', (hs) => hs.map((h) => h.textContent))) === JSON.stringify(['Wirkung', 'Wo', 'Rahmen', 'Saison'])
-  && /^\d+ Ideen zeigen$/.test(await fuss()), '„Was immer geht“: Wirkung, Wo, Rahmen, Saison – unten „… Ideen zeigen“');
+check(JSON.stringify(await page.$$eval('#blatt .fgruppe h3', (hs) => hs.map((h) => h.textContent))) === JSON.stringify(['Wirkung', 'Wo', 'Rahmen', 'Schon gemacht', 'Saison'])
+  && /^\d+ Ideen zeigen$/.test(await fuss()), '„Was immer geht“: Wirkung, Wo, Rahmen, Schon gemacht, Saison – unten „… Ideen zeigen“');
 await page.click('#blatt [data-ifilter="w:flow"]');
 check(await fuss() === '4 Ideen zeigen', 'Flow: unten „4 Ideen zeigen“');
 await page.keyboard.press('Escape');

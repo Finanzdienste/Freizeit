@@ -51,11 +51,12 @@ export function chipsProgramm(st, { karte = false } = {}) {
   return c;
 }
 
-/** Ideen: Wirkung, wo, Rahmen – und ob auch zählt, was gerade keine Saison hat. */
+/** Ideen: Wirkung, wo, Rahmen, nur Neues – und ob auch zählt, was gerade keine Saison hat. */
 export function chipsIdeen(f, saisonAlle) {
   const c = f.wirkung.filter((w) => WIRKUNG[w]).map((w) => [`w:${w}`, WIRKUNG[w]]);
   if (f.wo && WO[f.wo]) c.push([`wo:${f.wo}`, WO[f.wo]]);
   for (const [k, t] of EXTRA) if (f[k]) c.push([`x:${k}`, t]);
+  if (f.neues) c.push(['x:neues', 'nur Neues']);
   if (saisonAlle) c.push(['saison', 'auch außerhalb der Saison']);
   return c;
 }
@@ -152,11 +153,13 @@ export function ideenBlatt(f, saisonAlle, zahlText) {
     '⚡ Flow: fordert dich genau richtig, mit klarem Ziel – die Zeit verfliegt. Mehrere Wirkungen müssen alle passen.');
   const wo = gruppe('Wo', segmente('Wo', [['', 'Überall'], ...Object.entries(WO)], f.wo, (k) => `data-ifilter="wo:${k}"`));
   const extras = gruppe('Rahmen', schalter('Rahmen', EXTRA, (k) => f[k], (k) => `data-ifilter="x:${k}"`));
+  const gemacht = gruppe('Schon gemacht', schalter('Gemacht', [['neues', 'Nur Neues']], (k) => f[k], (k) => `data-ifilter="x:${k}"`),
+    'Blendet aus, was du mit „Gemacht“ abgehakt hast – sonst steht es in seiner Kategorie ganz hinten. Die Haken bleiben auf diesem Gerät.');
   const saison = gruppe('Saison', schalter('Saison', [['saison', 'auch außerhalb der Saison']], () => saisonAlle, () => 'data-aktion="saison-alle"'),
     'Sonst stehen nur Ideen, die jetzt Saison haben – kein Tretboot im November.');
   return {
     titel: 'Filter',
-    inhalt: wirkung + wo + extras + saison,
+    inhalt: wirkung + wo + extras + gemacht + saison,
     fuss: fuss(chipsIdeen(f, saisonAlle).length > 0, zahlText),
   };
 }

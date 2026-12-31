@@ -1,8 +1,8 @@
 /*
  * „Was immer geht“ – die Ideen unten im Programm (bis v18 der Reiter „Ideen“):
  * Katalog nach Kategorien, eigener Filter nach Wirkung, Saison, Bock,
- * Einplanen (steht dann am Tag, in Woche und Monat), „Gemacht“ mit „Wie
- * war's?“ und „Tut dir gut“, eigene Ideen – allein und im gemeinsamen Plan,
+ * Einplanen (steht dann am Tag, in Woche und Monat), Abhaken mit „Gemacht“ und
+ * „Nur Neues“, „Wie war's?“ und „Tut dir gut“, eigene Ideen – allein und im gemeinsamen Plan,
  * wo Eingeladene „mit Tobi“ oder ohne ihn einplanen –, fremder Text, und die
  * Ideen auf der Karte.
  *
@@ -65,8 +65,18 @@ check((await kat('sport').locator('.kat-zahl').innerText()) === '1', 'und wieder
 // --- Bock
 const tt = karteIn(page, 'details[data-kat="sport"]', 'Tischtennis');
 check((await tt.locator('.ziel').innerText()).startsWith('⚡ Flow-Ziel:') && await tt.locator('.orte li').count() === 2, 'die Karte zeigt Flow-Ziel und Orte');
-await tt.locator('[data-bock]').click();
+/** Den Knopf in die Mitte holen und antippen – zurück kommt, um wie viele Pixel er dabei weggerutscht ist. */
+const rutscht = async (l) => {
+  const hoehe = () => l.evaluate((e) => e.getBoundingClientRect().top);
+  await l.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const vorher = await hoehe();
+  await l.click();
+  return Math.abs(await hoehe() - vorher);
+};
+const bockRutsch = await rutscht(tt.locator('[data-bock]'));
 check(await karteIn(page, '#abschnitt-wollen', 'Tischtennis').count() === 1, 'Bock: die Idee steht unter „Wollen wir mal“');
+check(bockRutsch <= 1 && await tt.locator('[data-bock]').evaluate((e) => e === document.activeElement),
+  '… der getippte Knopf bleibt dabei unter dem Finger, mit Fokus – obwohl darüber eine Karte dazukam');
 check(await kat('sport').getAttribute('open') !== null, 'die aufgeklappte Kategorie bleibt dabei offen');
 await page.reload({ waitUntil: 'networkidle' });
 check(await karteIn(page, '#abschnitt-wollen', 'Tischtennis').count() === 1, 'nach dem Neuladen noch da');
@@ -97,10 +107,60 @@ check(await page.locator(`.feld[data-waehle="${SA}"] .pkt.ich`).count() === 1, '
 check(await page.locator(`.feld[data-waehle="${SA}"]`).getAttribute('aria-pressed') === 'true'
   && await page.locator('.monat-vorschau .wt-eintrag', { hasText: 'Tischtennis' }).count() === 1, '… der Samstag ist noch gewählt, darunter in seiner Karte der Plan');
 
-// --- Gemacht, Wie war's?, Tut dir gut
+// --- Abhaken: ein Tipp auf „Gemacht“; hinten einsortiert, mit „Nur Neues“ weg
 await reiter('programm');
 await kat('kreativ').locator('summary').click();
 const perlen = karteIn(page, 'details[data-kat="kreativ"]', 'Bügelperlen');
+const haken = (k) => k.locator('[data-aktion="abhaken"]');
+const abgehakt = async (k) => (await haken(k).getAttribute('aria-pressed')) === 'true';
+check(!(await abgehakt(perlen)) && await perlen.locator('[data-aktion="gemacht"]').count() === 0 && await page.locator('#ideen-gemacht').count() === 0,
+  'vorher ist „Gemacht“ leer, und nichts fragt „Wie war\'s?“');
+const hakenRutsch = await rutscht(haken(perlen));
+let st = await gespeichert();
+check(await abgehakt(perlen) && st.abgehakt['i:buegelperlen'] === MO && st.verlauf.length === 0 && await page.locator('.formular, #abschnitt-gut').count() === 0,
+  'ein Tipp auf „Gemacht“ hakt die Idee ab – ohne Formular, gespeichert auf dem Gerät');
+check(hakenRutsch <= 1 && (await page.locator('#ideen-gemacht').innerText()).startsWith('1 Idee schon gemacht'),
+  'oben steht jetzt „1 Idee schon gemacht“, der Knopf bleibt unter dem Finger');
+await page.click('#ideen-gemacht [data-ifilter="x:neues"]');
+check(await kat('kreativ').count() === 0 && await page.locator('#ideen-zahl').innerText() === '6' && await page.locator('details.kategorie[open]').count() <= 1
+  && (await page.locator('#ideen-gemacht').innerText()) === '1 Idee schon gemacht und ausgeblendet',
+'„Nur Neues zeigen“: die Bügelperlen sind weg, sechs Ideen bleiben, die Kategorien klappen nicht alle auf');
+check(await page.evaluate(() => document.activeElement?.dataset.chip) === 'x:neues' && (await gespeichert()).ideenFilter.neues === true, '… als Chip „nur Neues“ mit dem Fokus, gespeichert');
+await kat('entspannen').locator('summary').click();
+const saunaKarte = karteIn(page, 'details[data-kat="entspannen"]', 'Sauna');
+await haken(saunaKarte).click();
+check(await saunaKarte.count() === 1 && await abgehakt(saunaKarte), 'was man jetzt abhakt, bleibt erst einmal stehen – ein Fehltipp ist mit einem zweiten Tipp zurückgenommen');
+await reiter('karte');
+await reiter('programm');
+check(await kat('entspannen').count() === 0 && await page.locator('#ideen-zahl').innerText() === '5', '… und ist weg, wenn man wiederkommt');
+await page.evaluate(() => { location.hash = '#eintrag=i:buegelperlen'; });
+await page.locator('#idee-i-buegelperlen').waitFor({ timeout: 4000 }).catch(() => {});
+check(await perlen.isVisible() && await kat('entspannen').count() === 0, 'ein Link zu einer abgehakten Idee zeigt sie trotz „Nur Neues“');
+await page.click('.immer-kopf .filterchip[data-chip="x:neues"]');
+check(await page.locator('#ideen-zahl').innerText() === '7' && (await page.locator('#ideen-gemacht').innerText()).startsWith('2 Ideen schon gemacht'), '✕ am Chip: alle sieben sind wieder da');
+await imFilter(() => page.click('#blatt [data-aktion="saison-alle"]'), { ideen: true });
+const sport = () => kat('sport').locator('.karte h3').allTextContents();
+if (await kat('sport').getAttribute('open') === null) await kat('sport').locator('summary').click();
+await haken(tt).click();
+check(gleich(await sport(), ['Tischtennis im Park', 'Tretboot']), 'eben abgehakt: Tischtennis steht noch vorn …');
+await imFilter(() => page.click('#blatt [data-ifilter="x:kostenlos"]'), { ideen: true });
+await page.click('.immer-kopf .filterchip[data-chip="x:kostenlos"]');
+check(gleich(await sport(), ['Tretboot', 'Tischtennis im Park']) && (await kat('sport').locator('.kat-vorschau').innerText()).startsWith('Tretboot'),
+  '… nach der nächsten Filterwahl hinter dem, was noch neu ist');
+await page.click('.filterchip[data-chip="saison"]');
+await page.reload({ waitUntil: 'networkidle' });
+await kat('entspannen').locator('summary').click();
+await kat('sport').locator('summary').click();
+check(await abgehakt(saunaKarte) && await abgehakt(tt), 'nach dem Neuladen sind die Haken noch da');
+await haken(saunaKarte).click();
+await haken(tt).click();
+st = await gespeichert();
+check(!(await abgehakt(saunaKarte)) && gleich(Object.keys(st.abgehakt), ['i:buegelperlen']), 'ein zweiter Tipp nimmt den Haken weg');
+
+// --- Wie war's?, Tut dir gut
+await kat('kreativ').locator('summary').click();
+check(!(await perlen.locator('[data-aktion="gemacht"]').isVisible()), 'zugeklappt bleibt die abgehakte Karte so kurz wie die anderen');
+await perlen.locator('.kopfzeile').click();
 await perlen.locator('[data-aktion="gemacht"]').click();
 await perlen.locator('.gesicht').nth(2).click();
 await perlen.locator('.gemacht-flow').check();
@@ -108,16 +168,16 @@ await perlen.locator('[data-aktion="gemacht-speichern"]').click();
 check((await page.locator('.meldung').innerText()).includes('Gemacht: Bügelperlen 😄 ⚡'), 'gespeichert mit 😄 und Flow');
 check(await karteIn(page, '#abschnitt-gut', 'Bügelperlen').count() === 1, '„Tut dir gut“: die Bügelperlen');
 check((await perlen.locator('.verlauf').innerText()).includes('1× gemacht · zuletzt heute · 😄 · ⚡ 1× Flow'), 'die Karte nennt, wann und wie es war');
-let st = await gespeichert();
+st = await gespeichert();
 check(st.verlauf.length === 1 && st.verlauf[0].schluessel === 'i:buegelperlen' && st.verlauf[0].bewertung === 3 && st.verlauf[0].flow === true,
   'der Verlauf liegt auf dem Gerät');
 await page.click('[data-aktion="rueckgaengig"]');
 st = await gespeichert();
-check(st.verlauf.length === 0 && await page.locator('#abschnitt-gut').count() === 0, '„Rückgängig“ nimmt es wieder heraus');
+check(st.verlauf.length === 0 && await page.locator('#abschnitt-gut').count() === 0 && await abgehakt(perlen), '„Rückgängig“ nimmt es wieder heraus – der Haken von vorhin bleibt');
 await perlen.locator('[data-aktion="gemacht"]').click();
 await perlen.locator('.gesicht').nth(0).click();
 await perlen.locator('[data-aktion="gemacht-speichern"]').click();
-check(await page.locator('#abschnitt-gut .karte').count() === 0 && (await page.locator('#abschnitt-gut .bilanz').innerText()).includes('1× etwas gemacht'),
+check(await page.locator('#abschnitt-gut .karte').count() === 0 && (await page.locator('#abschnitt-gut .bilanz').innerText()).includes('Bisher 1× festgehalten'),
   '„naja“ zählt mit, steht aber nicht unter „Tut dir gut“');
 
 // --- Nach dem Tag: Wie war's?
@@ -125,10 +185,16 @@ await uhr(SO2);
 check(await page.locator('[data-reiter="programm"]').getAttribute('aria-current') === 'page', 'nach dem Neuladen wieder im Programm');
 const frage = page.locator('#abschnitt-geplant .frage-karte', { hasText: 'Tischtennis' });
 check(await frage.count() === 1, 'nach dem Tag fragt die App: Wie war\'s?');
-await frage.locator('[data-aktion="gemacht"]').click();
-await frage.locator('.gesicht').nth(2).click();
-await frage.locator('[data-aktion="gemacht-speichern"]').click();
-check(await page.locator('.frage-karte').count() === 0, 'danach ist die Frage weg');
+const antworten = async () => {
+  await frage.locator('[data-aktion="gemacht"]').click();
+  await frage.locator('.gesicht').nth(2).click();
+  await frage.locator('[data-aktion="gemacht-speichern"]').click();
+};
+await antworten();
+check(await page.locator('.frage-karte').count() === 0 && (await gespeichert()).abgehakt['i:tischtennis'] === SA, 'danach ist die Frage weg und die Idee abgehakt');
+await page.click('[data-aktion="rueckgaengig"]');
+check(await frage.count() === 1 && !(await gespeichert()).abgehakt['i:tischtennis'], '„Rückgängig“: die Frage ist wieder da, der Haken wieder weg');
+await antworten();
 check(await karteIn(page, '#abschnitt-gut', 'Tischtennis').count() === 1, '… und Tischtennis steht unter „Tut dir gut“');
 st = await gespeichert();
 check(st.verlauf.some((v) => v.schluessel === 'i:tischtennis' && v.datum === SA && v.plan === `p:${SA}:i:tischtennis`), 'der Verlauf kennt Tag und Plan');
@@ -263,6 +329,18 @@ await page.waitForFunction(() => {
 }, null, { timeout: 4000 }).catch(() => {});
 check(await page.locator('#idee-i-tischtennis').isVisible() && await page.evaluate(() => document.querySelector('#idee-i-tischtennis').getBoundingClientRect().top < 400),
   '… zur Idee: ihre Kategorie ist aufgeklappt, sie steht oben auf dem Schirm');
+
+// --- Ein Stand von vor v54 kennt keine Haken: Abgehakt ist, was schon im Verlauf steht
+const alt = await oeffne({
+  tag: MO, browser: A.browser, stand: { version: 2, verlauf: [{ schluessel: 'i:sauna', titel: 'Sauna-Abend', datum: '2026-10-20', bewertung: 3, flow: false }] },
+});
+await alt.page.locator('details.kategorie[data-kat="entspannen"] summary').click();
+const altSauna = karteIn(alt.page, 'details[data-kat="entspannen"]', 'Sauna');
+check(await abgehakt(altSauna) && (await alt.page.locator('#ideen-gemacht').innerText()).startsWith('1 Idee schon gemacht'), 'was vor v54 bewertet wurde, gilt als gemacht');
+await haken(altSauna).click();
+await alt.page.reload({ waitUntil: 'networkidle' });
+check(await alt.page.locator('#ideen-gemacht').count() === 0 && (await alt.gespeichert()).verlauf.length === 1, '… bis man den Haken wegnimmt: der Verlauf bleibt, abgehakt ist nichts mehr');
+check(alt.fehler.length === 0, 'der alte Stand macht keine Fehler');
 
 check(B.fehler.length === 0, `Kim: keine Fehler in der Konsole${B.fehler.length ? `: ${B.fehler.slice(0, 2).join(' | ')}` : ''}`);
 await A.ende();

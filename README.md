@@ -17,9 +17,9 @@ Vier Reiter unten – welche davon dort stehen, wählt man unter Einstellungen �
 | Reiter | Inhalt |
 | --- | --- |
 | **Programm** | Drei Ansichten, der gewählte Tag gilt in allen; blättern mit ‹ ›, „Heute“ oder Wischen. **Tag** (Vorgabe) – oben die Tagesleiste (die sieben Tage der Woche mit der Zahl der Termine und Punkten, wer Bock hat; ein Tipp wählt den Tag), dann Wetter, Feiertag, Tipp und 21:30-Hinweis, „Deine Zeit“ (Zeitstreifen 7–24 Uhr: belegt schraffiert, Haken als Marker), Eingeplantes und alle Termine nach Tageszeit (Den ganzen Tag, Vormittag, Nachmittag, Abend), zuletzt „Läuft heute“; **Woche** – eine Karte je Tag mit Wetter, kleinem Zeitstreifen, Zahl der Termine, Haken, Eingeplantem und Konzerten der eigenen Künstler, dem Tipp; dazu „Diese Woche“ (Highlights, Gut zu wissen), „Läuft diese Woche“ und die Hinweise; **Monat** – das Blatt mit Zahlen, Bock-Punkten, ♫ und Feiertagen, ein Tipp wählt den Tag (darunter seine Karte), ein zweiter öffnet ihn; dazu die Konzerte der eigenen Künstler im Monat. Vergangenes steht nirgends: Es geht ab heute los, und heute fehlt, was schon zu Ende ist. Nach dem Ende des Programms nur noch Konzerte der eigenen Künstler und Eingeplantes. Ganz unten, in allen drei Ansichten: **Was immer geht** – alles ohne Termin: Eingeplantes, „Wollen wir mal“ (Ideen mit Bock), „Tut dir gut“, eigene Ideen, der Katalog nach Kategorien; mit eigenem Filter (Wirkung, Rahmen) |
-| **Karte** | OpenStreetMap, ein Marker je Ort (nahe zu Haufen zusammengefasst), oben der Zeitraum (Heute bis Alles) und derselbe Filter wie im Programm, dazu „Nur mit Bock“ und „Orte aus Ideen zeigen“ |
-| **Wir** | Der gemeinsame Plan: oben die Leute, eine Zeile Stand und – beim Gastgeber – „Einladen“. Beim Gastgeber der Überblick: Zusammen, Wollen mit dir, Ohne dich, Pro Person, Deine Haken. Bei den Eingeladenen: Du und Tobi, Tobi hat Bock auf, Deine Haken. Leere Abschnitte stehen nicht da. Ohne Plan die eigene Bock-Liste und der Weg in einen Plan |
-| **Einstellungen** | Der Reiter ganz rechts, immer da (Adresse `#einstellungen`): **Reiter unten** (Programm, Karte, Wir je an oder aus), **Darstellung** (Automatisch, Hell, Dunkel – für dieses Gerät), **Mein Standort**, **Mitteilungen** (nur der Gastgeber), **Gemeinsamer Plan** (Abgleich, Name ändern, Weiteres Gerät, So geht's, Verlassen bzw. Auflösen), **Bildschirmzeit** (nur, wenn Tobis Widget verbunden ist – siehe „Bildschirmzeit fürs Widget“), **App** (Installieren, Stand des Programms und des Katalogs, Hinweise zu den Daten) |
+| **Karte** | OpenStreetMap, ein Marker je Ort (nahe zu Haufen zusammengefasst), oben der Zeitraum (Heute bis Alles) und derselbe Filter wie im Programm, dazu „Nur mit Bock“ und „Orte aus Ideen zeigen“. Beim Gastgeber auch, wer ihm seinen Standort teilt |
+| **Wir** | Der gemeinsame Plan: oben die Leute, eine Zeile Stand und – beim Gastgeber – „Einladen“. Beim Gastgeber „Wo sie sind“ (nur, wer seinen Standort teilt) und der Überblick: Zusammen, Wollen mit dir, Ohne dich, Pro Person, Deine Haken. Bei den Eingeladenen: Du und Tobi, Tobi hat Bock auf, Deine Haken. Leere Abschnitte stehen nicht da. Ohne Plan die eigene Bock-Liste und der Weg in einen Plan |
+| **Einstellungen** | Der Reiter ganz rechts, immer da (Adresse `#einstellungen`): **Reiter unten** (Programm, Karte, Wir je an oder aus), **Darstellung** (Automatisch, Hell, Dunkel – für dieses Gerät), **Mein Standort**, **Standort teilen** (nur Eingeladene), **Mitteilungen** (nur der Gastgeber), **Gemeinsamer Plan** (Abgleich, Name ändern, Weiteres Gerät, So geht's, Verlassen bzw. Auflösen), **Bildschirmzeit** (nur, wenn Tobis Widget verbunden ist – siehe „Bildschirmzeit fürs Widget“), **App** (Installieren, Stand des Programms und des Katalogs, Hinweise zu den Daten) |
 
 **Reiter unten:** Programm, Karte und Wir lassen sich einzeln ausblenden; Einstellungen bleibt immer, und einer der drei bleibt an (sein Schalter sagt dann „Einer bleibt immer an“). Die Wahl bleibt auf dem Gerät (ein Stand von vorher: alle an; ein ausgeblendeter Reiter „Ideen“ aus v18 und früher ist ohne Wirkung). Die App öffnet mit dem ersten Reiter, der an ist – der hat als einziger keine `#`-Adresse. Ausgeblendetes bleibt erreichbar: über `#programm`, `#karte`, `#wir`, einen Einladungs- oder Gerätelink, eine Mitteilung oder einen Sprung aus einer Karte; unten ist dann kein Reiter markiert. `#ideen` (alte Lesezeichen) öffnet das Programm bei „Was immer geht“. Der Punkt für neue Haken gehört zu „Wir“ – ist der Reiter aus, gibt es ihn nicht. Jeder Reiter ist mindestens so breit wie seine Beschriftung – auch mit einer breiten Systemschrift steht „Einstellungen“ ganz da.
 
@@ -36,6 +36,8 @@ Vier Reiter unten – welche davon dort stehen, wählt man unter Einstellungen �
 | auswählen, welche Reiter unten stehen | Einstellungen → **Reiter unten** |
 | hell oder dunkel – fest statt wie das Gerät | Einstellungen → **Darstellung** |
 | meinen Standort oder eine Adresse festlegen | Einstellungen → **Mein Standort** (im Filter: „Standort festlegen“ springt dorthin) |
+| dem Gastgeber zeigen, wo ich bin – oder damit aufhören | Einstellungen → **Standort teilen** (nur Eingeladene; „Wir“ führt dorthin und hat auch „Beenden“) |
+| sehen, wo meine Leute sind | **Wir** → **Wo sie sind**, ein Tipp zeigt sie auf der **Karte** (Gastgeber; nur, wer teilt) |
 | Reihenfolge am Tag: das Beste zuerst, nach Uhrzeit oder nach Entfernung | Filter → **Reihenfolge am Tag** (Entfernung erst mit Standort) |
 | Umkreis | Filter → **Wo** (erst mit Standort) |
 | Leute einladen | **Wir** → Einladen |
@@ -140,7 +142,9 @@ Entfernungen sind Luftlinie. Der Bezugspunkt liegt nur im Speicher des Geräts
 gemeinsamen Plans; zu OpenStreetMap geht nur eine eingetippte Adresse.
 „Löschen“ (in den Einstellungen) nimmt Bezugspunkt, Umkreis und Reihenfolge
 zurück. Rechnen und
-Suchen tut `js/standort.js`, geprüft in `tests/test-standort.mjs`.
+Suchen tut `js/standort.js`, geprüft in `tests/test-standort.mjs`. Mit dem
+geteilten Standort (unter „Gemeinsam planen“) hat der Bezugspunkt nichts zu
+tun: Den einen sieht niemand, den anderen der Gastgeber.
 
 ## Was immer geht (Ideen)
 
@@ -279,7 +283,7 @@ Link öffnet, sieht „Tobi lädt dich ein“, gibt seinen Namen ein und ist dri
 
 | | sieht |
 | --- | --- |
-| Gastgeber | alle im Plan mit allen Haken – ob jemand etwas mit ihm machen will oder allein/mit anderen, und wann jeder zuletzt in der App war |
+| Gastgeber | alle im Plan mit allen Haken – ob jemand etwas mit ihm machen will oder allein/mit anderen, und wann jeder zuletzt in der App war; dazu den letzten Standort von allen, die ihn teilen |
 | Eingeladene | den Gastgeber und sich selbst, mit den Haken der beiden; von den anderen Eingeladenen nichts |
 
 Eingeladene haben statt „Bock“ zwei Knöpfe: **Mit Tobi** und **Allein/mit
@@ -409,6 +413,42 @@ der Einladung, in „So funktioniert's“ und oben in „Wir“ („Tobi sieht d
 Haken und wann du zuletzt in der App warst.“). Kennt der Server
 `freizeit_offen` noch nicht, liest die App wie bisher.
 
+**Standort teilen** (seit 31.12.2026, Tobi: „Lass einbauen dass meine
+Kumpels wenn sie wollen ihren Standort auch dauerhaft mit mir teilen
+können“): Wer eingeladen ist, schaltet es selbst ein (Einstellungen →
+**Standort teilen**), der Browser fragt dazu noch einmal, und es bleibt an,
+bis man es ausschaltet. Von selbst passiert nichts, der Gastgeber kann es
+nicht verlangen. Dann gilt:
+
+- **Sehen** kann ihn nur der Gastgeber: in „Wir“ unter „Wo sie sind“ (wie
+  lange es her ist, mit Bezugspunkt auch wie weit) und auf der Karte als
+  Schild in der Farbe der Person – blasser nach drei Stunden, mit Kreis, wenn
+  der Standort nur auf über 100 m stimmt. Wer teilt, sieht in „Wir“ und in den
+  Einstellungen, dass es an ist und was zuletzt ankam.
+- **Aufgefrischt** wird er nur, solange die App offen und zu sehen ist: beim
+  Öffnen, beim Zurückkommen und danach etwa alle fünf Minuten, bei Bewegung
+  alle zwei. Bei geschlossener App darf eine Web-App den Standort weder auf
+  Android noch auf dem iPhone abfragen – rund um die Uhr geht es nur mit einer
+  App wie Google Maps („Standortfreigabe“).
+- **iPhone:** Der Browser fragt meist nach jedem Öffnen neu. Die App fragt
+  nie von selbst; ist der letzte Standort über eine halbe Stunde alt, steht im
+  Programm eine Zeile mit „Auffrischen“ und „Beenden“.
+- **Aufgehoben** wird nur der letzte, kein Verlauf; nach sieben Tagen löscht
+  der Server auch den. Ausschalten, Verlassen, Herausnehmen und Auflösen
+  löschen ihn sofort. Auf einem anderen Gerät ausgeschaltet, hört dieses beim
+  nächsten Abgleich auf; wer wieder beitritt, fängt ohne an.
+- **Ohne Netz** merkt sich das Gerät den letzten Punkt und schickt ihn mit
+  seinem Alter nach; auch das Ausschalten wartet und steht so lange da.
+
+Technisch: `js/standort-teilen.js` misst und entscheidet, was sich zu
+schicken lohnt, der Abgleich (`js/gemeinsam.js`) ruft `freizeit_standort`,
+`js/ansicht-teilen.js` zeigt es. Die Funktion nimmt nur Eingeladene eines
+Plans, dessen Gastgeber seinen Schlüssel hinterlegt hat, und legt nur beim
+Einschalten (`p_neu`) eine Zeile an; `freizeit_stand` gibt den Standort nur
+dem Gastgeber und der Person selbst. Kennt der Server die Funktion noch
+nicht, bleibt der Standort liegen. Geprüft: `tests/test-standort-teilen.mjs`
+und `tests/test-sql.mjs`.
+
 **iPhone:** Die App auf dem Home-Bildschirm hat einen eigenen Speicher,
 getrennt von Safari – sie kennt den Link nicht. Deshalb zeigt die Einladung
 in Safari den Weg zum Home-Bildschirm und den Code; in der App fügt man ihn
@@ -421,9 +461,9 @@ wieder ein. „Wieder beitreten“ oder „Plan vergessen“ entscheidet man sel
 
 **Server:** das Supabase-Projekt der Workout-App (`js/config.js`). Die
 Tabellen sind für den öffentlichen Schlüssel gesperrt; erreichbar sind nur
-sechs Funktionen (vier für den Plan, `freizeit_push` für die Mitteilungen,
-`freizeit_offen` für „zuletzt in der App“), und die entscheiden selbst, wer
-was zu sehen bekommt.
+sieben Funktionen (vier für den Plan, `freizeit_push` für die Mitteilungen,
+`freizeit_offen` für „zuletzt in der App“, `freizeit_standort` fürs Teilen
+des Standorts), und die entscheiden selbst, wer was zu sehen bekommt.
 Einrichten: den Block aus [`supabase/gemeinsam.sql`](supabase/gemeinsam.sql)
 in *Supabase → SQL Editor* einfügen und ausführen. Der Block ist wiederholbar
 und läuft auch über der ersten Fassung (zwei Tabellen, jeder sah alles):
@@ -863,6 +903,7 @@ Widget“), und der Worker räumt nur seine eigenen Vorräte weg.
 | `js/push.js` | Push-Mitteilungen für den Gastgeber: Abo holen, beim Server an- und abmelden |
 | `js/bildschirmzeit.js` | Bildschirmzeit fürs Widget: Link nehmen, sichtbare Zeit zählen, an Supabase melden, trennen – wortgleiche Kopie aus dem Repo Finanzdienste/Bildschirmzeit (`web/bildschirmzeit.js`), hier nie ändern |
 | `js/standort.js` | Bezugspunkt für Entfernungen: Gerätestandort, Adresssuche (Nominatim), Luftlinie, „3,2 km“ |
+| `js/standort-teilen.js` | Eingeladene teilen dem Gastgeber ihren Standort: ein- und ausschalten, messen bei offener App, was sich zu schicken lohnt |
 | `supabase/functions/freizeit-push/` | die Edge Function: offene Nachrichten holen, verschlüsseln, an die Push-Dienste schicken; einmal am Tag die Highlights (`highlights.js`) |
 | `werkzeug/push-buendeln.mjs` | die Function als eine Datei fürs Dashboard |
 | `js/config.js` | Adresse und öffentlicher Schlüssel des Servers |
@@ -952,8 +993,9 @@ nimmt `FREIZEIT_CHROMIUM=<Pfad zum Browser>` dieses statt Playwrights eigenem.
 | `test-zeiten.mjs` | Zeiten des Gastgebers: an den Karten (frei/verplant – nach dem echten Ende, auch bei langen Terminen), in Woche und Tag als schraffierte Blöcke mit Satz, nirgends als Eintrag |
 | `test-zeiten-rechnen.mjs` | Blöcke je Woche: Zeitzone, Mitternacht, Wochenwechsel, Zeitumstellung |
 | `test-zeiten-senden.mjs` | das Werkzeug gegen einen nachgebauten Server |
-| `test-sql.mjs` | `supabase/gemeinsam.sql` in PGlite: über der ersten Fassung, Rollen und was wer sieht, Schlüssel, Funktionen, Rechte, Grenzen, Push (Abos, was gemeldet wird, Abholen, VAPID-Paar, Highlights), zuletzt geöffnet (wer es sieht, höchstens eine Mitteilung je Stunde) |
+| `test-sql.mjs` | `supabase/gemeinsam.sql` in PGlite: über der ersten Fassung, Rollen und was wer sieht, Schlüssel, Funktionen, Rechte, Grenzen, Push (Abos, was gemeldet wird, Abholen, VAPID-Paar, Highlights), zuletzt geöffnet (wer es sieht, höchstens eine Mitteilung je Stunde), geteilter Standort (nur Eingeladene, wer ihn sieht, sieben Tage) |
 | `test-push.mjs` | Push in der App (Einstellungen → Mitteilungen): anschalten, was der Server sammelt (auch „App geöffnet“), ausschalten, ohne Erlaubnis, iPhone im Browser |
+| `test-standort-teilen.mjs` | Standort teilen: nichts von selbst, abgelehnt, eingeschaltet, was Tobi sieht (Wir, Karte) und Jo nicht, auffrischen, ohne Netz, beenden, zweites Gerät, ein Browser, der jedes Mal fragt, Herausnehmen |
 | `test-standort.mjs` | Standort und Adresse als Bezugspunkt (Einstellungen): Entfernung an den Karten, Umkreis und Reihenfolge im Filter für alle Ansichten und die Karte, Ideen, Löschen, Neuladen, nichts davon zum Server |
 | `test-push-senden.mjs` | die Edge Function in Node: VAPID-Token, Verschlüsselung (ein nachgebautes Gerät liest sie), Texte, ein Durchlauf; Highlights (was dran ist, die Mitteilung, ihr Durchlauf) |
 | `test-bildschirmzeit.mjs` | Bildschirmzeit fürs Widget: ohne Link nichts (keine Anfrage, kein Speicher, kein Wort); der Link öffnet den Start-Reiter (auch ohne Programm) und verschwindet aus der Adresse, Meldung mit heute = 0 und nur `apikey`; Zeit nur sichtbar, Wegschalten mit keepalive; der Abschnitt in den Einstellungen mit Fehler; Antwort false trennt, „Trennen“; verbunden und ganz normal geöffnet (ohne #): Meldung beim Start, Wegschalten, Zurückkommen; ein Link in der offenen App behält Reiter und Adresse (`#einstellungen`, `#karte`, `#filme`); `#wir`, `#karte`, `#filme`, `#eintrag=…`, `#ideen` wie vorher; Plan, Einladung, Weiteres Gerät und WhatsApp ohne die Kennung |

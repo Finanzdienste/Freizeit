@@ -11,6 +11,11 @@
  * Mit Bezugspunkt (standort.js) steht er als eigener Punkt darauf, mit dem
  * Umkreis aus dem Filter als Kreis.
  *
+ * Beim Gastgeber stehen dazu die, die ihm ihren Standort teilen
+ * (standort-teilen.js): ein Schild mit Namen und „vor 25 Min.“ in der Farbe
+ * der Person, blasser, wenn es länger her ist; ein Kreis, wenn er nur
+ * ungefähr stimmt. Zeitraum und Filter gelten für sie nicht.
+ *
  * Oben der Zeitraum (eine Auswahl) und dieselbe Filterleiste wie im
  * Programm; das Blatt hat dazu die Gruppe „Karte“: nur, worauf jemand Bock
  * hat, und die Orte aus den Ideen. Online & TV hat keinen Ort – die Zeile
@@ -25,13 +30,18 @@
  * stehen bleibt.
  */
 import { esc, anzahl, istOnline } from './text.js';
-import { plusTage, montag, schonVorbei } from './zeit.js';
+import {
+  plusTage, montag, schonVorbei, zuletztText,
+} from './zeit.js';
 import { termineAm, laufendZwischen, letzterTag, filterFuer, umkreisAn } from './filter.js';
 import { filterLeiste, chipsProgramm } from './ansicht-filter.js';
-import { knopfName } from './standort.js';
+import { knopfName, genauText } from './standort.js';
 import { eintragTermin, eintragLaufend, merkeEintrag, bockKnopf, wannKurz } from './karte.js';
 import { meinBock } from './speicher.js';
-import { andere, treffer, kuenstlerMarke } from './gemeinsam.js';
+import {
+  andere, treffer, kuenstlerMarke, standorte,
+} from './gemeinsam.js';
+import { wieWeit } from './ansicht-teilen.js';
 import { geplante } from './ideen.js';
 
 export const ZEITRAEUME = [
@@ -185,8 +195,11 @@ export function landkarteGeruest(st, raum) {
 let karteL = null;
 let ebene = null;
 let bezugEbene = null; // Bezugspunkt und Umkreis – nicht in den Haufen
+let leuteEbene = null; // wer dem Gastgeber seinen Standort teilt – auch nicht in den Haufen
 let letzterRahmen = ''; // Zeitraum, Bezugspunkt und Umkreis, für die der Ausschnitt zuletzt gewählt wurde
+let zurPerson = ''; // nach dem Zeichnen dorthin (aus „Wir“, „Wo sie sind“)
 const marker = [];
+const leute = new Map(); // Kennung → { m, kreis, html } auf der leuteEbene
 
 const pinIcon = (L, gruppe) => L.divIcon({
   className: 'pin-huelle',
@@ -195,6 +208,58 @@ const pinIcon = (L, gruppe) => L.divIcon({
   iconAnchor: [14, 14],
   popupAnchor: [0, -12],
 });
+
+/** Ab wann ein geteilter Standort blasser wird. */
+const LANGE_HER = 3 * 60 * 60 * 1000;
+
+/** Eine Person auf der Karte: ein Punkt mit Schild in ihrer Farbe – Name und wie lange es her ist. */
+function leuteHtml(p) {
+  const alt = Date.now() - Date.parse(p.zeit) > LANGE_HER;
+  return `<span class="leute-pin p${p.nr % 4}${alt ? ' lange-her' : ''}"><span class="leute-punkt"></span><span class="leute-schild"><b>${esc(knopfName(p.name, 16))}</b> ${esc(zuletztText(p.zeit))}</span></span>`;
+}
+
+function leutePopup(id, st) {
+  const p = standorte().find((x) => x.id === id);
+  if (!p || !p.geo) return '';
+  const weit = wieWeit(st, p.geo);
+  return `<div class="pop">
+    <div class="pop-ort">${esc(p.name)}</div>
+    <div>${esc(zuletztText(p.zeit))}, ${esc(genauText(p.genau))}</div>
+    ${weit ? `<div>${esc(weit)}</div>` : ''}
+    <div class="pop-aktionen"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=${p.geo[0]},${p.geo[1]}" target="_blank" rel="noopener">Route in Google Maps</a></div>
+  </div>`;
+}
+
+/** Wer seinen Standort teilt: an Ort und Stelle nachziehen, damit ein offenes Schild offen bleibt. */
+function leuteZeichnen(L, st) {
+  const sie = standorte().filter((p) => p.geo);
+  for (const [id, x] of leute) {
+    if (sie.some((p) => p.id === id)) continue;
+    x.m.remove();
+    if (x.kreis) x.kreis.remove();
+    leute.delete(id);
+  }
+  for (const p of sie) {
+    const html = leuteHtml(p);
+    const icon = () => L.divIcon({ className: 'bezug-huelle', html, iconSize: [18, 18], iconAnchor: [9, 9], popupAnchor: [0, -30] });
+    let x = leute.get(p.id);
+    if (!x) {
+      const m = L.marker(p.geo, { icon: icon(), title: p.name, zIndexOffset: 900 })
+        .bindPopup(() => leutePopup(p.id, st), { maxWidth: 280, autoPanPadding: [12, 12], keepInView: true }).addTo(leuteEbene);
+      x = { m, kreis: null, html };
+      leute.set(p.id, x);
+    } else {
+      x.m.setLatLng(p.geo);
+      if (x.html !== html) { x.m.setIcon(icon()); x.html = html; }
+      if (x.m.isPopupOpen()) x.m.getPopup().update();
+    }
+    if (x.kreis) { x.kreis.remove(); x.kreis = null; }
+    if (p.genau > 100) x.kreis = L.circle(p.geo, { radius: p.genau, className: `ungefaehr p${p.nr % 4}`, weight: 1, fillOpacity: 0.1, interactive: false }).addTo(leuteEbene);
+  }
+}
+
+/** Beim nächsten Zeichnen auf diese Person zoomen und ihr Schild öffnen. */
+export const personAufKarte = (id) => { zurPerson = id; };
 
 /** Marker setzen (und die Karte anlegen, falls ihr Element neu ist). */
 export async function landkarteZeichnen(p, st, heute, raum, ideen = []) {
@@ -205,6 +270,7 @@ export async function landkarteZeichnen(p, st, heute, raum, ideen = []) {
     L = await leafletLaden();
   } catch (e) {
     el.innerHTML = `<div class="leer">${esc(e.message)} Ohne Netz geht das beim ersten Mal nicht.</div>`;
+    zurPerson = '';
     return;
   }
   if (!document.body.contains(el)) return; // Reiter inzwischen gewechselt
@@ -235,6 +301,8 @@ export async function landkarteZeichnen(p, st, heute, raum, ideen = []) {
       },
     }).addTo(karteL);
     bezugEbene = L.layerGroup().addTo(karteL);
+    leuteEbene = L.layerGroup().addTo(karteL);
+    leute.clear();
     karteL.setView([53.55, 10.0], 10);
     letzterRahmen = '';
   }
@@ -277,6 +345,16 @@ export async function landkarteZeichnen(p, st, heute, raum, ideen = []) {
     else if (rahmen.length) karteL.fitBounds(L.latLngBounds(rahmen), { padding: [24, 24], maxZoom: 14, animate: false });
     letzterRahmen = rahmenSchluessel;
   }
+  leuteZeichnen(L, st);
+  if (zurPerson) {
+    const x = leute.get(zurPerson);
+    zurPerson = '';
+    if (x) {
+      if (x.kreis) karteL.fitBounds(x.kreis.getBounds(), { padding: [16, 16], maxZoom: 15, animate: false });
+      else karteL.setView(x.m.getLatLng(), 15, { animate: false });
+      x.m.openPopup();
+    }
+  }
   const online = eintraege.filter((x) => istOnline(x)).length;
   const ohne = eintraege.filter((x) => !x.geo && !istOnline(x)).length;
   const ideenOrte = eintraege.filter((x) => x.quelle === 'idee').length;
@@ -287,9 +365,10 @@ export async function landkarteZeichnen(p, st, heute, raum, ideen = []) {
   setTimeout(() => karteL && karteL.invalidateSize(), 0);
 }
 
-/** Nach einem Bock-Haken: nur die Farben der Marker und Haufen, die offene Liste bleibt. */
-export function landkarteAuffrischen() {
+/** Nach einem Bock-Haken oder Abgleich: nur die Farben der Marker und Haufen und wer wo ist, die offene Liste bleibt. */
+export function landkarteAuffrischen(st) {
   if (!karteL || !window.L) return;
+  leuteZeichnen(window.L, st);
   for (const { m, g } of marker) {
     const neu = markerKlasse([g]);
     const el = m.getElement() && m.getElement().querySelector('.pin');

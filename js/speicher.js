@@ -68,7 +68,9 @@ const LEER = () => ({
   // Der gemeinsame Plan (gemeinsam.js) oder null: { code, ich: { id, name },
   // rolle: 'gastgeber' | 'mitglied', schluessel (nur der Gastgeber),
   // stand: { rolle, personen: [], bock: [] }, gastgeber (Name), abgeholt,
-  // raus: '' | 'weg' | 'aufgeloest' | 'schluessel' }
+  // raus: '' | 'weg' | 'aufgeloest' | 'schluessel', teilt: der eigene
+  // Standort für den Gastgeber (standort-teilen.js) – fehlt, wenn dieses
+  // Gerät nichts teilt }
   gemeinsam: null,
   // Was noch zum Server muss: [{ eintrag, bock, daten }], in dieser Reihenfolge
   warteschlange: [],

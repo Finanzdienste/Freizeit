@@ -1,7 +1,9 @@
 -- Die gemeinsamen Häkchen – wer hat wozu Bock? Drei Tabellen, vier Funktionen –
 -- und, damit der Gastgeber Bescheid bekommt, drei Tabellen und eine fünfte
 -- Funktion für Push-Nachrichten (unten, PUSH), dazu eine sechste, die sich
--- merkt, wann jemand die App geöffnet hat (unten, ZULETZT GEÖFFNET).
+-- merkt, wann jemand die App geöffnet hat (unten, ZULETZT GEÖFFNET), und eine
+-- siebte mit eigener Tabelle, über die man dem Gastgeber seinen Standort teilt,
+-- wenn man will (unten, STANDORT).
 --
 --   Wo:  Supabase → SQL Editor → einfügen → Run
 --   Wer: der Betreiber. Der Block ist wiederholbar – ein weiterer Lauf legt
@@ -23,9 +25,11 @@
 --
 -- Wer was sieht:
 --
---   der Gastgeber       alle im Raum und alle Häkchen
+--   der Gastgeber       alle im Raum und alle Häkchen – und den Standort
+--                       derer, die ihn teilen
 --   jeder andere        den Gastgeber und sich selbst, mit den Häkchen der
---                       beiden – von den übrigen nichts, nicht einmal, dass
+--                       beiden (und dem eigenen Standort, wenn man ihn
+--                       teilt) – von den übrigen nichts, nicht einmal, dass
 --                       es sie gibt
 --   wer nicht drin ist  nur den Namen des Gastgebers (für die Einladung)
 --
@@ -71,6 +75,11 @@
 --   schluessel SHA-256 über "freizeit-gast:" + Schlüssel des Gastgebers, als
 --              Hex. Der Schlüssel selbst steht nirgends.
 --   angelegt, geaendert   wann
+--   breite, laenge, genau, zeit   nur von denen, die ihren Standort teilen:
+--              der letzte, auf wie viele Meter er stimmt, und von wann er
+--              ist. Immer nur einer je Person, nie ein Verlauf; er
+--              verschwindet, wenn man das Teilen beendet, geht oder
+--              herausgenommen wird
 --
 -- Anders als die Sicherung der Workout-App ist hier nichts verschlüsselt:
 -- Namen und Häkchen liegen lesbar in der Datenbank. Sehen kann sie, wer das
@@ -94,8 +103,9 @@
 -- gemessen: 30000 Häkchen mit 200 Byte Eintrag und 2000 Byte daten
 -- brauchen samt Index rund 105 MB. Gezählt wird in Bytes (octet_length),
 -- nicht in Zeichen – sonst kämen mit Zeichen, die in UTF-8 vier Byte lang
--- sind (etwa Emoji), rund 320 MB zusammen. Die höchstens 3000 Personen und
--- 100 Gastgeber fallen daneben nicht ins Gewicht. Der kostenlose Tarif hat
+-- sind (etwa Emoji), rund 320 MB zusammen. Die höchstens 3000 Personen (mit
+-- höchstens je einem Standort) und 100 Gastgeber fallen daneben nicht ins
+-- Gewicht. Der kostenlose Tarif hat
 -- 500 MB, und die teilt sich das hier mit der Sicherung der Workout-App, die
 -- bis 200 MB wachsen darf: Auch ganz ausgereizt bleibt Luft.
 --
@@ -103,7 +113,7 @@
 --
 -- Wie bei der Sicherung der Workout-App: Auf die Tabellen hat der öffentliche
 -- Schlüssel kein Recht, und Row Level Security ist an, ohne eine einzige
--- Regel. Gelesen und geschrieben wird nur über die sechs Funktionen, die mit
+-- Regel. Gelesen und geschrieben wird nur über die sieben Funktionen, die mit
 -- den Rechten ihres Besitzers laufen und selbst prüfen, was sie annehmen.
 --
 --   freizeit_lesen(p_code, p_person, p_schluessel)       nur lesen
@@ -117,13 +127,18 @@
 --   freizeit_offen(p_code, p_person, p_schluessel)       die App ist offen: lesen
 --                                                        und es sich merken
 --                                                        (siehe ZULETZT GEÖFFNET)
+--   freizeit_standort(p_code, p_person, p_standort, p_neu, p_schluessel)
+--                                                        dem Gastgeber den Standort
+--                                                        teilen oder damit aufhören
+--                                                        (siehe STANDORT)
 --
 -- p_schluessel braucht nur der Gastgeber, p_person nicht, wer nur lesen will;
 -- was fehlt, ist null. Jede außer freizeit_push gibt zurück, was der Aufrufer
 -- sieht:
 --
 --   {"rolle": "gastgeber" | "mitglied" | "gast",
---    "personen": [{"id": "…", "name": "Tobi", "zuletzt": "…"}, …],
+--    "personen": [{"id": "…", "name": "Tobi", "zuletzt": "…",
+--                  "standort": {"geo": [53.55, 10.0], "genau": 35, "zeit": "…"}}, …],
 --    "bock": [{"person": "…", "eintrag": "…", "daten": {…},
 --              "geaendert": "2026-10-26T16:32:09.014Z"}, …]}
 --
@@ -134,7 +149,10 @@
 -- Sitzung hat. Wer nicht Gastgeber ist, sieht den Gastgeber mit der id
 -- 'gastgeber' und dessen Häkchen mit der person 'gastgeber'. zuletzt (wann
 -- die Person zuletzt die App geöffnet hat, ISO wie geaendert) sieht nur der
--- Gastgeber, und nur bei denen, die sie seitdem geöffnet haben.
+-- Gastgeber, und nur bei denen, die sie seitdem geöffnet haben. standort hat
+-- nur, wer ihn teilt, und nur der Gastgeber und die Person selbst sehen ihn;
+-- ist der letzte älter als sieben Tage, ist er leer ({}) – geteilt wird dann
+-- weiter, aber wo jemand vor einer Woche war, zeigt der Server nicht mehr.
 --
 -- Geht etwas nicht, bricht die Funktion mit einer kurzen Meldung ab (bei
 -- PostgREST im Feld message) und ändert nichts:
@@ -146,8 +164,13 @@
 --   ungültiger Eintrag            die Kennung des Termins nicht 1–200 Byte
 --   Eintrag zu groß               daten kein JSON-Objekt oder über 2000 Byte
 --   falscher Schlüssel            der Gastgeber ohne seinen Schlüssel
---   unbekannte Person             ein Häkchen für jemanden, der nicht im Raum ist
+--   ungültiger Standort           p_standort nicht in der Form unter STANDORT
+--   unbekannte Person             ein Häkchen oder Standort für jemanden, der nicht
+--                                 im Raum ist
 --   nur der Gastgeber             jemand anderen herausnehmen, ohne Gastgeber zu sein
+--   nur für Eingeladene           der Gastgeber teilt mit niemandem seinen Standort
+--                                 – und ohne hinterlegten Schlüssel gibt es keinen,
+--                                 mit dem man ihn teilen könnte
 --   Raum ist voll                 die 31. Person
 --   zu viele Häkchen              das 6001. Häkchen im Raum
 --   zu viele Räume                der 101. Raum
@@ -245,6 +268,23 @@ create table if not exists freizeit_highlight (
   primary key (raum, termin)
 );
 
+-- STANDORT: Wer eingeladen ist, kann dem Gastgeber seinen Standort teilen
+-- (freizeit_standort). Wer teilt, hat hier genau eine Zeile; der nächste
+-- Standort überschreibt den letzten. Ohne Zeile wird nichts geteilt – mit der
+-- Person geht sie (Fremdschlüssel). breite bis zeit sind leer, wenn der letzte
+-- älter als sieben Tage war (freizeit_offen räumt ihn weg).
+create table if not exists freizeit_standort (
+  raum     text not null,
+  person   text not null,
+  breite   double precision,
+  laenge   double precision,
+  genau    integer,
+  zeit     timestamptz,
+  angelegt timestamptz not null default now(),
+  primary key (raum, person),
+  foreign key (raum, person) references freizeit_person (raum, person) on delete cascade
+);
+
 alter table freizeit_person enable row level security;
 alter table freizeit_bock enable row level security;
 alter table freizeit_gastgeber enable row level security;
@@ -252,6 +292,7 @@ alter table freizeit_push enable row level security;
 alter table freizeit_nachricht enable row level security;
 alter table freizeit_einstellung enable row level security;
 alter table freizeit_highlight enable row level security;
+alter table freizeit_standort enable row level security;
 
 -- Erst weg, dann neu: Ändert sich eine Signatur oder ein Rückgabetyp,
 -- verweigert "create or replace" den Dienst. Die Funktionen der ersten
@@ -279,10 +320,11 @@ drop function if exists freizeit_push_fertig(bigint[], text[]);
 drop function if exists freizeit_push_schluessel();
 drop function if exists freizeit_push_schluessel_setzen(text, text);
 drop function if exists freizeit_offen(text, text, text);
+drop function if exists freizeit_standort(text, text, jsonb, boolean, text);
 
--- Sieben Helfer für die sechs Funktionen. Von außen lassen sie sich nicht
+-- Sieben Helfer für die sieben Funktionen. Von außen lassen sie sich nicht
 -- aufrufen (siehe unten), und sie laufen mit den Rechten dessen, der sie
--- aufruft – aus den sechs Funktionen heraus also mit denen des Besitzers.
+-- aufruft – aus den sieben Funktionen heraus also mit denen des Besitzers.
 
 -- Aus dem Code der Raum – oder 'ungültiger Code'.
 create or replace function freizeit_raum(p_code text)
@@ -361,8 +403,15 @@ language sql stable set search_path = public, pg_temp as $$
   -- Wen die Anfrage zu sehen bekommt, und unter welcher Kennung.
   sicht as (
     select p.person, p.name, p.angelegt, p.zuletzt_offen,
-           case when p_rolle <> 'gastgeber' and p.person = gast.id then 'gastgeber' else p.person end as kennung
+           case when p_rolle <> 'gastgeber' and p.person = gast.id then 'gastgeber' else p.person end as kennung,
+           -- Den Standort sehen nur der Gastgeber und wer ihn teilt – sonst null.
+           case when o.person is null or (p_rolle <> 'gastgeber' and p.person is distinct from p_person) then null
+                when o.zeit > now() - interval '7 days'
+                then jsonb_build_object('geo', jsonb_build_array(o.breite, o.laenge), 'genau', o.genau,
+                       'zeit', to_char(o.zeit at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'))
+                else '{}'::jsonb end as standort
       from freizeit_person p cross join gast
+      left join freizeit_standort o on o.raum = p.raum and o.person = p.person
      where p.raum = p_raum
        and (p_rolle = 'gastgeber' or p.person = gast.id or (p_rolle = 'mitglied' and p.person = p_person)))
   select jsonb_build_object(
@@ -372,6 +421,7 @@ language sql stable set search_path = public, pg_temp as $$
                || case when p_rolle = 'gastgeber' and s.zuletzt_offen is not null
                        then jsonb_build_object('zuletzt', to_char(s.zuletzt_offen at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'))
                        else '{}'::jsonb end
+               || case when s.standort is not null then jsonb_build_object('standort', s.standort) else '{}'::jsonb end
              order by s.angelegt, s.kennung)
         from sicht s), '[]'::jsonb),
     'bock', coalesce((
@@ -636,10 +686,95 @@ begin
      set zuletzt_offen = now(),
          offen_gemeldet = case when v_melden then now() else offen_gemeldet end
    where raum = v_raum and person = p_person;
+  -- Aufräumen nebenbei, nur in diesem Raum: Wo jemand vor über einer Woche
+  -- war, muss hier nicht mehr stehen (STANDORT). Geteilt wird weiter.
+  update freizeit_standort set breite = null, laenge = null, genau = null, zeit = null
+   where raum = v_raum and zeit <= now() - interval '7 days';
   if v_melden then
     perform freizeit_melden(v_raum, 'offen', v_name, case when v_vorher is null then '{}'::jsonb
       else jsonb_build_object('vorher', to_char(v_vorher at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')) end);
   end if;
+  return freizeit_stand(v_raum, p_person, v_rolle);
+end $$;
+
+-- STANDORT -----------------------------------------------------------------
+--
+-- Wer eingeladen ist, kann dem Gastgeber seinen Standort teilen: freiwillig,
+-- und bis er damit aufhört. Die App schickt ihn, solange sie offen ist, als
+-- {"geo": [Breite, Länge], "genau": Meter, "alter": Sekunden seit der
+-- Messung}. Von wann er ist, rechnet der Server aus dem Alter – so zählt nur
+-- seine Uhr, nicht die des Handys. Einer, der älter ist als der, der schon
+-- dasteht (etwa von einem zweiten Gerät), ändert nichts.
+--
+-- p_neu = true heißt: gerade eingeschaltet. Nur damit entsteht die Zeile.
+-- Ohne p_neu erneuert ein Standort nur, was geteilt ist: Hat man auf einem
+-- anderen Gerät damit aufgehört, schaltet ihn dieses hier nicht wieder ein –
+-- es merkt am Stand, in dem der eigene Standort fehlt, dass Schluss ist.
+-- p_standort = null hört auf und löscht ihn.
+--
+-- Einen Gastgeber mit hinterlegtem Schlüssel muss es geben: Sonst rückte,
+-- ginge er, der Nächste nach – und sähe, was ihm niemand geteilt hat.
+create or replace function freizeit_standort(
+  p_code text, p_person text, p_standort jsonb, p_neu boolean default false, p_schluessel text default null)
+returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_raum     text := freizeit_raum(p_code);
+  -- JSON-null heißt aufhören, wie null.
+  v_standort jsonb := case when jsonb_typeof(p_standort) = 'null' then null else p_standort end;
+  v_rolle    text;
+  v_breite   numeric;
+  v_laenge   numeric;
+  v_genau    numeric;
+  v_alter    numeric;
+  v_zeit     timestamptz;
+begin
+  perform freizeit_kennung(p_person);
+  perform freizeit_hash(p_schluessel);
+  if v_standort is not null then
+    -- Erst die Form, dann die Zahlen: Ein Text, wo eine Zahl stehen soll,
+    -- bräche sonst beim Umwandeln mit einer anderen Meldung ab.
+    if jsonb_typeof(v_standort) <> 'object'
+       or jsonb_typeof(v_standort -> 'geo') is distinct from 'array'
+       or jsonb_typeof(v_standort -> 'geo' -> 0) is distinct from 'number'
+       or jsonb_typeof(v_standort -> 'geo' -> 1) is distinct from 'number'
+       or jsonb_typeof(v_standort -> 'genau') is distinct from 'number'
+       or jsonb_typeof(v_standort -> 'alter') is distinct from 'number' then
+      raise exception 'ungültiger Standort';
+    end if;
+    v_breite := (v_standort -> 'geo' ->> 0)::numeric;
+    v_laenge := (v_standort -> 'geo' ->> 1)::numeric;
+    v_genau := (v_standort ->> 'genau')::numeric;
+    v_alter := (v_standort ->> 'alter')::numeric;
+    if v_breite not between -90 and 90 or v_laenge not between -180 and 180
+       or v_genau not between 0 and 1000000 or v_alter not between 0 and 604800 then
+      raise exception 'ungültiger Standort';
+    end if;
+    v_zeit := now() - make_interval(secs => v_alter::double precision);
+  end if;
+
+  perform pg_advisory_xact_lock(hashtext('freizeit:raum'), hashtext(v_raum));
+  v_rolle := freizeit_rolle(v_raum, p_person, p_schluessel);
+  if v_rolle = 'gast' then
+    raise exception 'unbekannte Person';
+  end if;
+
+  if v_standort is null then
+    delete from freizeit_standort where raum = v_raum and person = p_person;
+    return freizeit_stand(v_raum, p_person, v_rolle);
+  end if;
+
+  if v_rolle = 'gastgeber' or not exists (select 1 from freizeit_gastgeber where raum = v_raum) then
+    raise exception 'nur für Eingeladene';
+  end if;
+  if coalesce(p_neu, false) then
+    insert into freizeit_standort (raum, person) values (v_raum, p_person)
+      on conflict (raum, person) do nothing;
+  end if;
+  -- Fünf Stellen sind gut ein Meter – genauer muss es niemand wissen.
+  update freizeit_standort
+     set breite = round(v_breite, 5), laenge = round(v_laenge, 5), genau = round(v_genau), zeit = v_zeit
+   where raum = v_raum and person = p_person and (zeit is null or zeit <= v_zeit);
   return freizeit_stand(v_raum, p_person, v_rolle);
 end $$;
 
@@ -853,17 +988,18 @@ begin
   end if;
 end $$;
 
--- Nur die sechs Funktionen sind erreichbar – die Tabellen und die Helfer nicht;
+-- Nur die sieben Funktionen sind erreichbar – die Tabellen und die Helfer nicht;
 -- die sechs für die Edge Function nur mit dem Schlüssel des Betreibers.
 -- Supabase gibt neuen Tabellen und Funktionen von sich aus Rechte für anon und
 -- authenticated, Postgres jeder Funktion eins für alle (public). Deshalb erst
 -- alles weg, dann das eine Recht dazu.
 revoke all on table freizeit_person, freizeit_bock, freizeit_gastgeber, freizeit_push, freizeit_nachricht, freizeit_einstellung,
-                    freizeit_highlight
+                    freizeit_highlight, freizeit_standort
   from public, anon, authenticated, service_role;
 revoke all on function freizeit_ich(text, text, text, text), freizeit_lesen(text, text, text),
                        freizeit_bock(text, text, text, boolean, jsonb, text), freizeit_weg(text, text, text, text),
                        freizeit_push(text, text, text, jsonb, boolean), freizeit_offen(text, text, text),
+                       freizeit_standort(text, text, jsonb, boolean, text),
                        freizeit_push_offen(), freizeit_push_fertig(bigint[], text[]), freizeit_push_anstossen(),
                        freizeit_push_schluessel(), freizeit_push_schluessel_setzen(text, text),
                        freizeit_highlight_raeume(), freizeit_highlight_melden(text, text[]),
@@ -872,7 +1008,8 @@ revoke all on function freizeit_ich(text, text, text, text), freizeit_lesen(text
   from public, anon, authenticated, service_role;
 grant execute on function freizeit_ich(text, text, text, text), freizeit_lesen(text, text, text),
                           freizeit_bock(text, text, text, boolean, jsonb, text), freizeit_weg(text, text, text, text),
-                          freizeit_push(text, text, text, jsonb, boolean), freizeit_offen(text, text, text)
+                          freizeit_push(text, text, text, jsonb, boolean), freizeit_offen(text, text, text),
+                          freizeit_standort(text, text, jsonb, boolean, text)
   to anon;
 grant execute on function freizeit_push_offen(), freizeit_push_fertig(bigint[], text[]),
                           freizeit_push_schluessel(), freizeit_push_schluessel_setzen(text, text),

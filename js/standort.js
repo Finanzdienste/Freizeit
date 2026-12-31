@@ -5,7 +5,8 @@
  * Erlaubnis) oder eine Adresse, die man eintippt. Er liegt nur hier auf dem
  * Gerät (speicher.js, standort) und geht nie an den Server des gemeinsamen
  * Plans. Eine eingetippte Adresse geht zum Suchen an OpenStreetMap
- * (Nominatim) – nur sie, kein Standort.
+ * (Nominatim) – nur sie, kein Standort. Dem Gastgeber zeigen, wo man ist, kann
+ * man auch: Das ist etwas anderes und steht in standort-teilen.js.
  *
  * Entfernungen sind Luftlinie. Damit zeigen die Karten, wie weit es ist,
  * der Umkreis-Filter blendet Fernes aus (filter.js), und die Liste sortiert
@@ -35,6 +36,9 @@ export function entfernungText(km) {
   if (km < 9.95) return `${(Math.round(km * 10) / 10).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} km`;
   return `${Math.round(km).toLocaleString('de-DE')} km`;
 }
+
+/** Wie genau ein Standort ist: „auf 30 m genau“, „auf 1,2 km genau“. */
+export const genauText = (meter) => `auf ${meter < 95 ? `${Math.max(10, Math.round(meter / 10) * 10)} m` : entfernungText(meter / 1000)} genau`;
 
 /** Der Bezugspunkt eines Stands (speicher.js) – oder null. */
 export const bezugVon = (st) => (st && st.standort && punktOk(st.standort.geo) ? st.standort.geo : null);
@@ -69,26 +73,31 @@ export function standortPruefen(s) {
  */
 export const standortUi = { laeuft: '', fehler: '', treffer: [], eingabe: '' };
 
-/** Der Standort des Geräts – oder ein Fehler mit einem Satz, was zu tun ist. */
-export function geraetStandort() {
+/**
+ * Das Gerät einmal nach seinem Standort fragen (braucht es die Erlaubnis noch,
+ * fragt der Browser). Wirft mit code: 0 gibt es hier nicht, 1 nicht erlaubt,
+ * 2 nicht zu bestimmen, 3 hat zu lange gedauert.
+ */
+export function orten(optionen) {
   return new Promise((fertig, fehl) => {
-    if (!('geolocation' in navigator) || (typeof window.isSecureContext === 'boolean' && !window.isSecureContext)) {
-      fehl(new Error('Dieser Browser gibt keinen Standort heraus – tipp stattdessen eine Adresse ein.'));
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(
-      (pos) => fertig([Number(pos.coords.latitude.toFixed(5)), Number(pos.coords.longitude.toFixed(5))]),
-      (e) => {
-        const text = {
-          1: 'Den Standort hast du nicht freigegeben. Erlauben kannst du ihn in den Einstellungen des Browsers für diese Seite – oder du tippst eine Adresse ein.',
-          2: 'Der Standort lässt sich gerade nicht bestimmen. Tipp stattdessen eine Adresse ein.',
-          3: 'Das Bestimmen des Standorts hat zu lange gedauert. Noch einmal versuchen – oder eine Adresse eintippen.',
-        }[e && e.code] || 'Der Standort lässt sich gerade nicht bestimmen. Tipp stattdessen eine Adresse ein.';
-        fehl(new Error(text));
-      },
-      { enableHighAccuracy: false, timeout: 12000, maximumAge: 5 * 60 * 1000 },
-    );
+    const fehler = (code) => fehl(Object.assign(new Error('Kein Standort'), { code }));
+    if (!('geolocation' in navigator) || (typeof window.isSecureContext === 'boolean' && !window.isSecureContext)) fehler(0);
+    else navigator.geolocation.getCurrentPosition(fertig, (e) => fehler((e && e.code) || 2), optionen);
   });
+}
+
+/** Der Standort des Geräts – oder ein Fehler mit einem Satz, was zu tun ist. */
+export async function geraetStandort() {
+  try {
+    const pos = await orten({ enableHighAccuracy: false, timeout: 12000, maximumAge: 5 * 60 * 1000 });
+    return [Number(pos.coords.latitude.toFixed(5)), Number(pos.coords.longitude.toFixed(5))];
+  } catch (e) {
+    throw new Error({
+      0: 'Dieser Browser gibt keinen Standort heraus – tipp stattdessen eine Adresse ein.',
+      1: 'Den Standort hast du nicht freigegeben. Erlauben kannst du ihn in den Einstellungen des Browsers für diese Seite – oder du tippst eine Adresse ein.',
+      3: 'Das Bestimmen des Standorts hat zu lange gedauert. Noch einmal versuchen – oder eine Adresse eintippen.',
+    }[e.code] || 'Der Standort lässt sich gerade nicht bestimmen. Tipp stattdessen eine Adresse ein.');
+  }
 }
 
 /** Aus einem Treffer von Nominatim ein kurzer Name: „Wandsbeker Marktstraße 1, Wandsbek“, „Elbphilharmonie, HafenCity“. */

@@ -10,6 +10,8 @@
  *   Mein Standort      Bezugspunkt für Entfernungen: das Gerät oder eine
  *                      Adresse (standort.js). Umkreis und Reihenfolge stehen
  *                      im Filter.
+ *   Standort teilen    nur Eingeladene: dem Gastgeber zeigen, wo man ist
+ *                      (standort-teilen.js, ansicht-teilen.js)
  *   Mitteilungen       nur der Gastgeber: Push an oder aus (push.js)
  *   Gemeinsamer Plan   Abgleich, Name, weiteres Gerät, „So geht's“,
  *                      Verlassen bzw. Auflösen – ohne Plan der Weg zu „Wir“
@@ -25,6 +27,7 @@ import { pushAn, pushHindernis } from './push.js';
 import { syncStatus, zugangsLink, rolle } from './gemeinsam.js';
 import { istApple, alsApp } from './teilen.js';
 import { hilfeKarte } from './ansicht-wir.js';
+import { teilenZeilen, teilenFussnote } from './ansicht-teilen.js';
 import { INHALTS_REITER } from './speicher.js';
 import { bildnachweise } from './bilder.js';
 import { DARSTELLUNGEN, darstellung } from './darstellung.js';
@@ -99,7 +102,13 @@ function standortTeil(st) {
       </div>` : ''}
     </div>`;
   return abschnitt('e-standort', 'Mein Standort', jetzt + wahl,
-    'Luftlinie. Dein Standort bleibt auf dem Gerät; eine eingetippte Adresse geht zum Suchen an OpenStreetMap. Umkreis und Reihenfolge stellst du im Filter ein.');
+    'Für Entfernungen, Luftlinie. Dieser Punkt bleibt auf dem Gerät; eine eingetippte Adresse geht zum Suchen an OpenStreetMap. Umkreis und Reihenfolge stellst du im Filter ein.');
+}
+
+/** Dem Gastgeber zeigen, wo man ist – nur für Eingeladene. app.js zieht den Abschnitt nach, solange die Seite offen ist. */
+export function teilenTeil(st) {
+  const g = st.gemeinsam;
+  return g && !g.raus && rolle() === 'mitglied' ? abschnitt('e-teilen', 'Standort teilen', teilenZeilen(g), teilenFussnote()) : '';
 }
 
 /**
@@ -218,6 +227,7 @@ export function einstellungenAnsicht(st, ui, {
   ${reiterTeil(st)}
   ${darstellungTeil()}
   ${standortTeil(st)}
+  ${teilenTeil(st)}
   ${st.gemeinsam && !st.gemeinsam.raus && rolle() === 'gastgeber' ? mitteilungenTeil(ui) : ''}
   ${planTeil(st, ui)}
   ${bildschirmzeitTeil(bildschirmzeit)}

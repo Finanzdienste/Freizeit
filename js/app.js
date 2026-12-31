@@ -30,7 +30,7 @@ import {
 } from './filter.js';
 import { programmAnsicht, programmZahl, ANSICHTEN } from './ansicht-programm.js';
 import {
-  landkarteGeruest, landkarteZeichnen, landkarteAuffrischen, karteKopf, kartenZahl, ZEITRAEUME,
+  landkarteGeruest, landkarteZeichnen, landkarteAuffrischen, personAufKarte, karteKopf, kartenZahl, ZEITRAEUME,
 } from './ansicht-landkarte.js';
 import {
   wasImmerGeht, ideeAnker, ideenZahl, planSpanne, meldungBox,
@@ -40,7 +40,8 @@ import {
 } from './ansicht-filme.js';
 import { filmEintraege } from './filme.js';
 import { wirAnsicht, vorbei } from './ansicht-wir.js';
-import { einstellungenAnsicht, bildschirmzeitTeil } from './ansicht-einstellungen.js';
+import { einstellungenAnsicht, bildschirmzeitTeil, teilenTeil } from './ansicht-einstellungen.js';
+import { teilenZeile, teilenHinweis } from './ansicht-teilen.js';
 import { programmBlatt, ideenBlatt } from './ansicht-filter.js';
 import {
   blattOeffnen, blattSchliessen, blattAuffrischen, blattArt,
@@ -57,6 +58,9 @@ import { ortsbilderSetzen, motivHtml } from './bilder.js';
 import {
   geraetStandort, adresseSuchen, standortUi, UMKREISE,
 } from './standort.js';
+import {
+  teilenUi, teilenStand, teilenEinschalten, teilenAusschalten, teilenAuffrischen, teilenNachmessen,
+} from './standort-teilen.js';
 import {
   planStarten, beitreten, codeLesen, zugangLesen, zugangUebernehmen, einladungAnsehen, abgleichen, geoeffnet, umbenennen, verlassen,
   vergessen as planVergessen, wiederBeitreten, entfernen, neuesterAndererHaken, rolle,
@@ -241,7 +245,7 @@ function zeichnen({ nachOben = false, behalteScroll = false } = {}) {
   else if (reiter === 'karte') html = landkarteGeruest(st, raum);
   else if (reiter === 'wir') html = wirAnsicht(daten.programm, [...ideenListe, ...filmListe], st, h, ui);
   else if (uiFilme.offen) html = filmeAnsicht(filmListe, filmInfo, st, uiFilme);
-  else html = programmAnsicht(daten.programm, st, h, { ...prog, planen: uiIdeen.planen, planFehler: uiIdeen.planFehler, meldung: uiIdeen.meldung }) + wasImmerGeht(ideenListe, Boolean(daten.ideen), st, h, uiIdeen, filmeTuer(filmListe));
+  else html = programmAnsicht(daten.programm, st, h, { ...prog, planen: uiIdeen.planen, planFehler: uiIdeen.planFehler, meldung: uiIdeen.meldung, hinweis: teilenHinweis(st.gemeinsam) }) + wasImmerGeht(ideenListe, Boolean(daten.ideen), st, h, uiIdeen, filmeTuer(filmListe));
   $('#ansicht').innerHTML = bildschirmzeitHinweisHtml() + html;
   if (geladen && reiter === 'karte') landkarteZeichnen(daten.programm, st, h, raum, ideenListe);
   if (reiter === 'wir' && st.gemeinsam) {
@@ -268,6 +272,27 @@ function zeichnen({ nachOben = false, behalteScroll = false } = {}) {
     if (ziel) ziel.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
   zeitMarkeZuletzt = zeitMarke();
+}
+
+/**
+ * Nur einen Abschnitt nachziehen, statt alles neu zu zeichnen: Eingaben, der
+ * Fokus und der Ausschnitt bleiben. Gibt es ihn auf der Seite noch nicht,
+ * kommt einmal alles – außer jemand tippt gerade.
+ */
+function nachziehen(id, html) {
+  const alt = document.getElementById(id);
+  const vorlage = document.createElement('template');
+  vorlage.innerHTML = html;
+  const neu = vorlage.content.firstElementChild;
+  if (!alt) {
+    if (neu && !wirEingabeOffen()) zeichnen({ behalteScroll: true });
+    return;
+  }
+  if (neu && alt.isEqualNode(neu)) return;
+  const fokus = fokusSchluessel(alt.contains(document.activeElement) ? document.activeElement : null);
+  if (neu) alt.replaceWith(neu);
+  else alt.remove();
+  if (fokus) ((neu && neu.querySelector(fokus)) || $('#ansicht')).focus({ preventScroll: true });
 }
 
 // --- Die Zeit läuft: Was vorbei ist, verschwindet auch, während die App offen bleibt
@@ -302,6 +327,7 @@ function wechseln(neu) {
   ui.fehler = '';
   ui.fehlerOrt = '';
   ui.entfernen = '';
+  teilenUi.fehler = '';
   Object.assign(uiIdeen, {
     neu: false, planen: '', planFehler: '', bewerten: '', meldung: null, fehler: '',
   });
@@ -316,7 +342,8 @@ function wechseln(neu) {
 let syncUhr = null;
 const fingerabdruck = () => {
   const st = aktuell();
-  return JSON.stringify([st.gemeinsam && st.gemeinsam.stand, Object.keys(st.bock).sort(), st.warteschlange.length]);
+  // Ohne die geteilten Standorte: Wo sie stehen, ziehen teilenZeigen() und die Karte sie einzeln nach.
+  return JSON.stringify([st.gemeinsam && st.gemeinsam.stand, Object.keys(st.bock).sort(), st.warteschlange.length], (k, v) => (k === 'standort' ? undefined : v));
 };
 
 /** Steht gerade ein Formular in „Was immer geht“ offen? Dann nicht dazwischen neu zeichnen. */
@@ -332,8 +359,9 @@ async function abgleichJetzt({ manuell = false } = {}) {
   await abgleichen();
   if (!geladen && reiter !== 'einstellungen') return;
   if (ideenFormularOffen() || wirEingabeOffen() || blattArt()) { leisteAktualisieren(); return; }
-  if (reiter === 'karte') landkarteAuffrischen();
+  if (reiter === 'karte') landkarteAuffrischen(aktuell());
   else if (vorher !== fingerabdruck() || reiter === 'wir' || (reiter === 'einstellungen' && manuell)) zeichnen({ behalteScroll: true });
+  else teilenZeigen();
   leisteAktualisieren();
 }
 
@@ -405,6 +433,54 @@ function standortHolen(aufgabe, was) {
       standortUi.laeuft = '';
       zeichnen({ behalteScroll: true });
     });
+}
+
+// --- Standort teilen (standort-teilen.js): dem Gastgeber zeigen, wo man ist
+
+/** Was davon auf der Seite steht, nachziehen – nur das. Die Karte frischt der Abgleich auf. */
+function teilenZeigen() {
+  const st = aktuell();
+  if (reiter === 'einstellungen') nachziehen('e-teilen', teilenTeil(st));
+  else if (!geladen) return;
+  else if (reiter === 'wir' && $('#wir-teilen')) nachziehen('wir-teilen', teilenZeile(st.gemeinsam));
+  else if (reiter === 'programm' && !uiFilme.offen && !ideenFormularOffen() && !blattArt()) nachziehen('teilen-hinweis', teilenHinweis(st.gemeinsam));
+}
+
+let teilenNr = 0;
+/** Ein Tipp: einschalten („an“), „auffrischen“ oder „aus“ – und gleich abgleichen. Ausschalten geht auch, während noch gemessen wird. */
+async function teilen(was) {
+  const g = aktuell().gemeinsam;
+  if (!g || (teilenUi.laeuft && was !== 'aus')) return;
+  teilenNr += 1;
+  const nr = teilenNr;
+  Object.assign(teilenUi, { laeuft: was !== 'aus', fehler: '' });
+  if (was === 'aus') teilenAusschalten(g);
+  else {
+    teilenZeigen();
+    let fehler = '';
+    try {
+      if (was === 'an') await teilenEinschalten(g, () => nr === teilenNr && aktuell().gemeinsam === g && !g.raus);
+      else await teilenAuffrischen(g);
+    } catch (e) {
+      fehler = e.message;
+    }
+    if (nr !== teilenNr) return; // inzwischen ausgeschaltet
+    Object.assign(teilenUi, { laeuft: false, fehler });
+  }
+  speichern();
+  const abgleich = abgleichJetzt();
+  teilenZeigen(); // „Geht an Tobi …“
+  await abgleich;
+  teilenZeigen();
+}
+
+/** Die App ist offen: Teilt dieses Gerät seinen Standort, misst es nach – und schickt ihn, wenn es sich lohnt. */
+async function standortNachmessen() {
+  if (await teilenNachmessen(aktuell().gemeinsam)) {
+    speichern();
+    await abgleichJetzt();
+  }
+  teilenZeigen();
 }
 
 /** Nur eines der Felder unter „Wir“ bzw. in den Einstellungen ist offen. */
@@ -568,6 +644,27 @@ function aktion(name, z) {
       // Aus dem Filter-Blatt: in die Einstellungen, gleich zu „Mein Standort“ (steht unter „Reiter unten“).
       wechseln('einstellungen');
       $('#e-standort')?.scrollIntoView({ block: 'start' });
+      break;
+    case 'teilen-oeffnen':
+      // Aus „Wir“: zum Schalter – dort steht auch, wer den Standort sieht.
+      wechseln('einstellungen');
+      $('#e-teilen')?.scrollIntoView({ block: 'start' });
+      break;
+    case 'teilen-schalter':
+      teilen(teilenStand(st.gemeinsam).an ? 'aus' : 'an');
+      break;
+    case 'teilen-hier':
+      teilen('an');
+      break;
+    case 'teilen-auffrischen':
+      teilen('auffrischen');
+      break;
+    case 'teilen-beenden':
+      teilen('aus');
+      break;
+    case 'zum-standort':
+      personAufKarte(z.dataset.person);
+      wechseln('karte');
       break;
     case 'kal-zurueck':
     case 'kal-vor':
@@ -1116,7 +1213,7 @@ document.addEventListener('click', (ev) => {
       if (feld.dataset.bockFeld === z.dataset.bock) feld.outerHTML = bockKnopf(eintrag);
     });
     // Die Karte frischt ihre Marker auf; sonst alles neu – Punkte, Zeitstreifen und „Wollen wir mal“ zeigen den Haken.
-    if (reiter === 'karte') landkarteAuffrischen();
+    if (reiter === 'karte') landkarteAuffrischen(st);
     else if (reiter === 'programm' || reiter === 'wir') zeichnen({ behalteScroll: true });
     bockFrisch('');
     leisteAktualisieren();
@@ -1320,14 +1417,19 @@ document.addEventListener('visibilitychange', () => {
   // Zurück in der App: Das zählt wie Öffnen (der Gastgeber sieht, wann jemand da war).
   geoeffnet();
   abgleichJetzt();
+  standortNachmessen();
 });
-window.addEventListener('online', () => abgleichJetzt());
+window.addEventListener('online', () => {
+  abgleichJetzt();
+  standortNachmessen();
+});
 setInterval(() => {
   if (document.visibilityState !== 'visible') return;
   zeitAuffrischen();
   liveAuffrischen();
   bildschirmzeitAuffrischen();
   abgleichJetzt();
+  standortNachmessen();
 }, 60000);
 
 // --- Bildschirmzeit (js/bildschirmzeit.js): der Hinweis oben und der Abschnitt in den Einstellungen.
@@ -1348,23 +1450,9 @@ function bildschirmzeitHinweis(text) {
   if (fokus) $('#ansicht').focus({ preventScroll: true });
 }
 
-/** Den Abschnitt in den Einstellungen nachziehen, wenn sie zu sehen sind – nur ihn, damit Eingaben und Fokus bleiben. */
+/** Den Abschnitt in den Einstellungen nachziehen, wenn sie zu sehen sind. */
 function bildschirmzeitAuffrischen() {
-  if (reiter !== 'einstellungen' || document.visibilityState !== 'visible') return;
-  const alt = document.getElementById('e-bildschirmzeit');
-  const vorlage = document.createElement('template');
-  vorlage.innerHTML = bildschirmzeitTeil(bildschirmzeitStand());
-  const neu = vorlage.content.firstElementChild;
-  if (!alt) {
-    // Gerade verbunden (ein Link in der offenen App): einmal alles – außer jemand tippt gerade.
-    if (neu && !wirEingabeOffen()) zeichnen({ behalteScroll: true });
-    return;
-  }
-  if (neu && alt.isEqualNode(neu)) return;
-  const fokus = alt.contains(document.activeElement);
-  if (neu) alt.replaceWith(neu);
-  else alt.remove();
-  if (fokus) ((neu && neu.querySelector('[data-aktion="bildschirmzeit-trennen"]')) || $('#ansicht')).focus({ preventScroll: true });
+  if (reiter === 'einstellungen' && document.visibilityState === 'visible') nachziehen('e-bildschirmzeit', bildschirmzeitTeil(bildschirmzeitStand()));
 }
 
 // Verbunden, gemeldet, nicht durchgekommen, getrennt: Die Einstellungen zeigen den neuen Stand.
@@ -1376,7 +1464,7 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', (
 // Die Fassung dieses Codes – dieselbe wie VERSION in sw.js und oben in
 // index.html (tests/test-offline.mjs vergleicht alle drei). Daran erkennt der
 // Service Worker, dass Seite und Code zusammengehören.
-const FASSUNG = 'v52';
+const FASSUNG = 'v53';
 
 // Offline-Betrieb, nur über http(s). Nach einer neuen Fassung einmal neu
 // laden – aber nur, wenn vorher schon der eigene Worker die Seite hatte (beim
@@ -1421,6 +1509,7 @@ ladeAlles().then((d) => {
   zeichnen();
   if (linkZiel) linkFolgen();
   abgleichJetzt();
+  standortNachmessen();
 });
 
 // Bis hierher gekommen: Diese Fassung läuft. Damit weiß index.html beim

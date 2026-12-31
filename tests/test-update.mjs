@@ -17,7 +17,9 @@ const check = (c, m) => { console.log(`${c ? 'OK  ' : 'FAIL'} ${m}`); if (c) oks
 const TEILE = ['index.html', 'sw.js', 'manifest.webmanifest', 'js', 'css', 'schrift', 'vendor', 'daten',
   'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
-const browser = await starteBrowser(OHNE_DRAUSSEN);
+// In der Cloud steht ein Proxy in der Umgebung, der Namen selbst auflöst – an der
+// Sperre von OHNE_DRAUSSEN vorbei. Darum hier einer, hinter dem nichts ist.
+const browser = await starteBrowser({ args: [...OHNE_DRAUSSEN.args, '--proxy-server=127.0.0.1:9'] });
 await updateProbe({
   browser, check, starte, port: 8176, projekt: ROOT, teile: TEILE,
   vorrat: 'freizeit-v',

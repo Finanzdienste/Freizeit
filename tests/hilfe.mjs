@@ -173,7 +173,7 @@ export function testIdeen(mehr = {}) {
 
 /**
  * Der Server für den gemeinsamen Plan, nachgebaut nach supabase/gemeinsam.sql:
- * dieselben vier Funktionen, dieselben Rollen und Fehlermeldungen, Räume nach
+ * dieselben Funktionen, dieselben Rollen und Fehlermeldungen, Räume nach
  * Code. Wer den Raum mit Schlüssel anlegt, ist Gastgeber und sieht alles; die
  * anderen sehen ihn als „gastgeber“ und sich selbst. Ohne hinterlegten
  * Schlüssel ist Gastgeber, wer am längsten drin ist (Räume der ersten
@@ -190,7 +190,8 @@ export function testIdeen(mehr = {}) {
  * Eine Person trägt dazu zuletzt (wann sie die App zuletzt geöffnet hat, ISO)
  * und gemeldet (wann der Gastgeber das zuletzt erfuhr). Die Uhr des Servers ist
  * `jetzt()` – ein Test stellt sie, damit sie zur festen Uhr der App passt;
- * `ohneOffen = true` spielt einen Server, der freizeit_offen noch nicht kennt.
+ * `ohneOffen = true` spielt einen Server, der freizeit_offen noch nicht kennt,
+ * `ohneStandort = true` einen ohne freizeit_standort.
  * `offline = true` lässt jede Anfrage scheitern wie ohne Netz.
  */
 /**
@@ -251,7 +252,7 @@ export function fakeServer() {
   const aufrufe = [];
   // Der öffentliche VAPID-Schlüssel, den die Edge Function herausgibt (65 Byte base64url).
   const s = {
-    offline: false, ohneOffen: false, aufrufe, raeume, vapid: `B${'A'.repeat(86)}`, jetzt: () => new Date().toISOString(),
+    offline: false, ohneOffen: false, ohneStandort: false, aufrufe, raeume, vapid: `B${'A'.repeat(86)}`, jetzt: () => new Date().toISOString(),
   };
   const melden = (r, art, person, daten = null) => {
     if (!r || !r.push || !r.push.size) return;
@@ -266,6 +267,11 @@ export function fakeServer() {
     if (r.gastgeber && r.gastgeber.schluessel !== schluessel) throw new Abbruch('falscher Schlüssel');
     return 'gastgeber';
   };
+  // Wer seinen Standort teilt: Ihn sehen nur der Gastgeber und die Person selbst – nach sieben Tagen ist er leer.
+  const standort = (x, person, wer) => {
+    if (!x.standort || (wer !== 'gastgeber' && x.id !== person)) return {};
+    return { standort: x.standort.zeit && Date.parse(s.jetzt()) - Date.parse(x.standort.zeit) < 604800000 ? { ...x.standort } : {} };
+  };
   const stand = (r, person, wer) => {
     if (!r) return { rolle: wer, personen: [], bock: [] };
     const g = gastgeberVon(r);
@@ -274,7 +280,9 @@ export function fakeServer() {
     return {
       rolle: wer,
       personen: r.personen.filter((x) => sichtbar(x.id))
-        .map(({ id, name, zuletzt }) => ({ id: kennung(id), name, ...(wer === 'gastgeber' && zuletzt ? { zuletzt } : {}) })),
+        .map((x) => ({
+          id: kennung(x.id), name: x.name, ...(wer === 'gastgeber' && x.zuletzt ? { zuletzt: x.zuletzt } : {}), ...standort(x, person, wer),
+        })),
       bock: wer === 'gast' ? [] : [...r.bock.values()].filter((b) => sichtbar(b.person))
         .sort((a, b) => a.geaendert.localeCompare(b.geaendert)).map((b) => ({ ...b, person: kennung(b.person) })),
     };
@@ -375,6 +383,22 @@ export function fakeServer() {
         }
         if (wer !== 'gastgeber' || !r.gastgeber) return fehler('nur der Gastgeber');
         ohne(r, opfer);
+        return antwort(200, stand(r, p.p_person, wer));
+      }
+      if (name === 'freizeit_standort' && !s.ohneStandort) {
+        const o = p.p_standort ?? null;
+        const zahl = (x, von, bis) => typeof x === 'number' && x >= von && x <= bis;
+        if (o !== null && !(Array.isArray(o.geo) && zahl(o.geo[0], -90, 90) && zahl(o.geo[1], -180, 180) && zahl(o.genau, 0, 1000000) && zahl(o.alter, 0, 604800))) return fehler('ungültiger Standort');
+        const wer = rolle(r, p.p_person, schluessel);
+        if (wer === 'gast') return fehler('unbekannte Person');
+        const x = r.personen.find((y) => y.id === p.p_person);
+        if (o === null) delete x.standort;
+        else {
+          if (wer === 'gastgeber' || !r.gastgeber) return fehler('nur für Eingeladene');
+          const zeit = new Date(Date.parse(s.jetzt()) - o.alter * 1000).toISOString();
+          if (p.p_neu && !x.standort) x.standort = {};
+          if (x.standort && !(x.standort.zeit > zeit)) x.standort = { geo: o.geo.map((z) => Number(z.toFixed(5))), genau: Math.round(o.genau), zeit };
+        }
         return antwort(200, stand(r, p.p_person, wer));
       }
       if (name === 'freizeit_push') {

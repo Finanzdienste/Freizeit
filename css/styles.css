@@ -618,6 +618,16 @@ img.bildchen { object-fit: cover; background: var(--flaeche-2); }
 .bezug-punkt { position: absolute; inset: 0; border-radius: 50%; background: #13212b; border: 3px solid #fff; box-shadow: 0 0 0 2px #13212b, 0 1px 5px rgba(0, 0, 0, .4); }
 .bezug-schild { position: absolute; left: 50%; bottom: calc(100% + 7px); transform: translateX(-50%); white-space: nowrap; font: 700 12px/1 var(--schrift); padding: 4px 7px; border-radius: 6px; background: #13212b; color: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
 path.umkreis { stroke: #13212b; fill: #13212b; stroke-dasharray: 6 5; }
+/* Wer seinen Standort teilt (standort-teilen.js): dieselbe Form in der Farbe der Person – blasser, wenn es länger her ist */
+.leute-pin, path.ungefaehr { --wer: var(--p0); }
+.leute-pin.p1, path.ungefaehr.p1 { --wer: var(--p1); }
+.leute-pin.p2, path.ungefaehr.p2 { --wer: var(--p2); }
+.leute-pin.p3, path.ungefaehr.p3 { --wer: var(--p3); }
+.leute-punkt { position: absolute; inset: 0; border-radius: 50%; background: var(--wer); border: 3px solid var(--auf-person); box-shadow: 0 0 0 2px var(--wer), 0 1px 5px rgba(0, 0, 0, .4); }
+.leute-schild { position: absolute; left: 50%; bottom: calc(100% + 7px); transform: translateX(-50%); white-space: nowrap; font: 600 12px/1 var(--schrift); padding: 5px 8px; border-radius: 6px; background: var(--wer); color: var(--auf-person); box-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
+.leute-schild b { font-weight: 800; }
+.leute-pin.lange-her { opacity: .7; }
+path.ungefaehr { stroke: var(--wer); fill: var(--wer); }
 .pop { font: 14px/1.4 var(--schrift); }
 .pop-ort { font-weight: 800; margin-bottom: 6px; }
 .pop-liste { list-style: none; margin: 0; padding: 0; max-height: min(220px, 38dvh); overflow: auto; overscroll-behavior: contain; }
@@ -647,7 +657,7 @@ code.code { background: var(--akzent-weich); padding: 1px 6px; border-radius: 4p
 .schritte { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .leute { display: flex; flex-wrap: wrap; gap: 6px; }
 .wir-kopf { padding-top: 10px; display: grid; gap: 8px; }
-.wir-kopf .syncstatus, .wir-kopf .wer-sieht, .wir-kopf .aktionen { margin: 0; }
+.wir-kopf .syncstatus, .wir-kopf .wer-sieht, .wir-kopf .aktionen, #wir-teilen .fein { margin: 0; }
 .wir-einleitung { margin-top: 12px; }
 .warn-text { color: var(--warn); }
 .einladung { margin-top: 10px; padding: 14px; border: 0; border-radius: 14px; background: var(--flaeche); display: grid; gap: 8px; }
@@ -888,6 +898,9 @@ body.blatt-auf { overflow: hidden; }
 .standort-suche { display: flex; gap: 8px; }
 .standort-suche .eingabe { flex: 1 1 auto; min-width: 0; padding: 6px 10px; }
 .standort-fehler { margin: 0; font-size: 13px; color: var(--warn); }
+/* „Wo sie sind“ (Wir, beim Gastgeber): je Person Name und wie lange es her ist */
+.standort-wer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
+.standort-wer .fein { margin: 0; }
 .standort-treffer { display: grid; gap: 6px; }
 .treffer-knopf { text-align: left; padding: 9px 12px; border: 1px solid var(--linie); border-radius: 10px; background: var(--flaeche); cursor: pointer; font-size: 14px; }
 .treffer-knopf:hover, .treffer-knopf:focus-visible { background: var(--akzent-weich); }

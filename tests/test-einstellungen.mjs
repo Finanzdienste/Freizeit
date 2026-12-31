@@ -94,8 +94,8 @@ await B.page.fill('#wir-name', 'Kim');
 await B.page.click('[data-aktion="beitreten"]');
 await B.page.waitForFunction(() => document.querySelector('#ansicht').innerText.includes('Kim (du)'));
 await B.einstellungen();
-check(JSON.stringify(await B.page.$$eval('#ansicht .einstellung-titel', (hs) => hs.map((h) => h.textContent))) === JSON.stringify(['Reiter unten', 'Darstellung', 'Mein Standort', 'Gemeinsamer Plan', 'App'])
-  && (await B.page.locator('#e-plan .zeilen-knopf.warn-text').textContent()) === 'Plan verlassen', 'eingeladen: keine Mitteilungen, und „Plan verlassen“ statt „auflösen“');
+check(JSON.stringify(await B.page.$$eval('#ansicht .einstellung-titel', (hs) => hs.map((h) => h.textContent))) === JSON.stringify(['Reiter unten', 'Darstellung', 'Mein Standort', 'Standort teilen', 'Gemeinsamer Plan', 'App'])
+  && (await B.page.locator('#e-plan .zeilen-knopf.warn-text').textContent()) === 'Plan verlassen', 'eingeladen: keine Mitteilungen, dafür „Standort teilen“ – und „Plan verlassen“ statt „auflösen“');
 
 check(B.fehler.length === 0, `Kim: keine Fehler in der Konsole${B.fehler.length ? `: ${B.fehler.slice(0, 2).join(' | ')}` : ''}`);
 await A.ende();

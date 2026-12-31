@@ -21,6 +21,10 @@
  * damit die anderen sehen, wohin er will, und „Mit Tobi“ sagen können. Sie
  * stehen dann in keinem anderen Abschnitt.
  *
+ * Teilt jemand dem Gastgeber seinen Standort, steht beim Gastgeber darüber
+ * „Wo sie sind“; wer eingeladen ist, sieht oben, ob er ihn teilt
+ * (ansicht-teilen.js).
+ *
  * Ein Haken trägt einen Schnappschuss seines Eintrags mit sich; fällt der
  * Eintrag aus den Daten (vorbei, neuer Monatslauf), steht er trotzdem
  * vollständig da.
@@ -34,7 +38,7 @@
 import { esc, anzahl, sichererLink } from './text.js';
 import { karte, alleEintraege, wannKurz } from './karte.js';
 import {
-  montag, wochentagKurz, tagMonat, vorbeiAb, jetztMinuten, heute as heuteIso, plusTage,
+  montag, wochentagKurz, tagMonat, vorbeiAb, jetztMinuten, zuletztText,
 } from './zeit.js';
 import { meinBock } from './speicher.js';
 import {
@@ -43,6 +47,7 @@ import {
 import { istApple, alsApp } from './teilen.js';
 import { zeitenWochen, belegung } from './zeiten.js';
 import { planAusSchnappschuss, ideeAusSchnappschuss } from './ideen.js';
+import { teilenZeile, woSieSind } from './ansicht-teilen.js';
 
 /** Ist ein Termin heute schon zu Ende? Eingeplantes rechnet selbst, Termine wissen es aus den Daten (vorbeiAb). */
 const heuteVorbei = (e) => {
@@ -59,29 +64,6 @@ export const vorbei = (e, heute) => (e.datum
 function sortiert(liste, zahl = () => 0) {
   const s = (e) => `${e.datum || e.von || '9999'} ${String(e.zeit || '').match(/\d{1,2}:\d{2}/)?.[0].padStart(5, '0') || '99:99'}`;
   return [...liste].sort((a, b) => s(a).localeCompare(s(b)) || zahl(b) - zahl(a) || String(a.titel).localeCompare(String(b.titel), 'de'));
-}
-
-const zwei = (n) => String(n).padStart(2, '0');
-const tagVon = (d) => `${d.getFullYear()}-${zwei(d.getMonth() + 1)}-${zwei(d.getDate())}`;
-
-/**
- * Wann jemand zuletzt die App geöffnet hat (ISO vom Server): „gerade eben“,
- * „vor 25 Min.“, „heute, 21:14 Uhr“, „gestern, 18:02 Uhr“, in der letzten
- * Woche „Mo, 18:02 Uhr“, davor „3.11.“ – ohne Zeitpunkt ''.
- */
-export function zuletztText(iso) {
-  const d = new Date(iso);
-  if (!iso || Number.isNaN(d.getTime())) return '';
-  const min = Math.round((Date.now() - d.getTime()) / 60000);
-  if (min < 2) return 'gerade eben';
-  if (min < 60) return `vor ${min} Min.`;
-  const tag = tagVon(d);
-  const jetzt = heuteIso();
-  const uhr = `${zwei(d.getHours())}:${zwei(d.getMinutes())} Uhr`;
-  if (tag === jetzt) return `heute, ${uhr}`;
-  if (tag === plusTage(jetzt, -1)) return `gestern, ${uhr}`;
-  if (tag > plusTage(jetzt, -7)) return `${wochentagKurz(tag)}, ${uhr}`;
-  return tagMonat(tag);
 }
 
 /** Alle Einträge mit Haken: frisch aus den Daten, sonst aus dem Schnappschuss. */
@@ -209,7 +191,7 @@ function einrichten(st, ui) {
     </section>`;
   // Auf dem iPhone kommt man fast immer mit einem Code hierher – der zuerst.
   return `${fehler}${istApple() ? codeKarte + startKarte : startKarte + codeKarte}
-    <p class="fein">Gespeichert werden die Namen und die Haken bei Supabase, im Projekt von Tobi. Herein kommt nur, wer den Code hat – und alles sieht nur, wer den Plan gestartet hat.</p>`;
+    <p class="fein">Gespeichert werden die Namen und die Haken bei Supabase, im Projekt von Tobi – und der letzte Standort von allen, die ihn teilen. Herein kommt nur, wer den Code hat – und alles sieht nur, wer den Plan gestartet hat.</p>`;
 }
 
 /** Ein Link „Weiteres Gerät“ wartet darauf, übernommen zu werden. */
@@ -254,6 +236,7 @@ export function hilfeKarte() {
     `<b>Einladen:</b> Deine Leute bekommen den Link, geben ihren Namen ein und sehen an jedem Termin zwei Knöpfe: „Mit ${n}“ und „Allein/mit anderen“.`,
     '<b>Erklärt:</b> Wer den Link öffnet, bekommt erst eine kurze Einladung und nach dem Beitreten diese Erklärung in seiner Fassung.',
     '<b>Hier unter „Wir“</b> siehst du, was wer will: Zusammen, Wollen mit dir, Ohne dich und pro Person – dort auch, wann jemand zuletzt in der App war.',
+    '<b>Standort:</b> Wer will, teilt dir seinen – einschalten kann das jeder nur selbst, in seinen Einstellungen. Du siehst ihn dann oben unter „Wir“ und auf der Karte, immer von dem Moment, als die App dort zuletzt offen war.',
     '<b>Wer sieht was:</b> Alle Haken siehst nur du. Die anderen sehen deine und ihre eigenen, voneinander nichts.',
   ] : [
     '<b>Programm:</b> was in Hamburg und Umgebung los ist, gut einen Monat im Voraus – als Tag, Woche oder Monat. <b>Karte:</b> dasselbe nach Ort.',
@@ -261,9 +244,10 @@ export function hilfeKarte() {
     '<b>Was immer geht</b> (im Programm ganz unten): alles ohne festen Termin, von Tischtennis bis Bügelperlen. Auch da kannst du Bock sagen oder dir einen Tag einplanen.',
     `<b>Wir:</b> Hier siehst du, wo ihr beide Bock habt und worauf ${n} Bock hat.`,
     `<b>Wann hat ${n} Zeit?</b> An jedem Termin steht es dabei, und in den Ansichten Tag und Woche sind belegte Zeiten schraffiert – ohne zu verraten, was ${n} da macht.`,
+    `<b>Standort teilen:</b> Wenn du willst, sieht ${n} auf der Karte, wo du bist. Einschalten kannst du das in den Einstellungen, und jederzeit wieder aus.`,
     `<b>Wer sieht was:</b> Deine Haken sieht nur ${n}, und auch, wann du zuletzt in der App warst. Die anderen Eingeladenen sehen nichts von dir – und du nichts von ihnen.`,
     ...(alsApp() ? [] : [istApple()
-      ? '<b>Als App aufs iPhone:</b> Teilen → „Zum Home-Bildschirm“. Die App dort kennt diesen Plan nicht – tipp vorher in den Einstellungen (⚙ oben rechts) auf „Weiteres Gerät“, kopier den Link und füg ihn in der App unter „Ich habe einen Code“ ein.'
+      ? '<b>Als App aufs iPhone:</b> Teilen → „Zum Home-Bildschirm“. Die App dort kennt diesen Plan nicht – tipp vorher in den Einstellungen (unten rechts) auf „Weiteres Gerät“, kopier den Link und füg ihn in der App unter „Ich habe einen Code“ ein.'
       : '<b>Als App:</b> im Browser-Menü „App installieren“ bzw. „Zum Startbildschirm“ – dann ist Freizeit ein Symbol wie jede andere App.']),
   ];
   return `<section class="einrichten hilfe" id="hilfe-karte">
@@ -322,7 +306,7 @@ function kopf(st, ui) {
   return `<header class="wir-kopf">
     <div class="leute">${chips}</div>
     <p class="fein syncstatus">${zeile}${s.fehler ? ` · <span class="warn-text">${esc(s.fehler)}</span>` : ''}</p>
-    ${gastgeber ? '' : `<p class="fein wer-sieht">${esc(gastgeberName() || 'Der Gastgeber')} sieht deine Haken und wann du zuletzt in der App warst.</p>`}
+    ${gastgeber ? '' : `<p class="fein wer-sieht">${esc(gastgeberName() || 'Der Gastgeber')} sieht deine Haken und wann du zuletzt in der App warst.</p>${teilenZeile(g)}`}
     ${ui.fehler ? `<div class="fehlerbox" role="alert">${esc(ui.fehler)}</div>` : ''}
     ${gastgeber ? `<div class="aktionen"><button type="button" class="knopf haupt" data-aktion="einladen" aria-expanded="${Boolean(ui.einladen)}">Einladen</button></div>` : ''}
     ${gastgeber && ui.einladen ? `<div class="einladung">
@@ -447,6 +431,7 @@ export function wirAnsicht(p, ideen, st, heute, ui = {}) {
   return `${kopf(st, ui)}
     ${zugang}
     ${hilfe}
+    ${woSieSind(st)}
     ${zeitenHinweis(heute)}
     ${konzertAbschnitt(konzerte(p, ideen, heute), ui)}
     ${rolle() === 'gastgeber' ? gastgeberUeberblick(alle, st, heute, ui) : mitgliedAnsicht(alle, st, heute)}

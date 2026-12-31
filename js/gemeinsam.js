@@ -25,6 +25,9 @@
  * dem Gastgeber per Push. Kennt der Server die Funktion noch nicht, liest die
  * App wie bisher.
  *
+ * Wer eingeladen ist, kann dem Gastgeber auch seinen Standort teilen
+ * (standort-teilen.js). Er geht hier beim Abgleich mit raus.
+ *
  * Fliegt man aus dem Plan (der Gastgeber nimmt einen heraus oder löst ihn
  * auf, oder auf diesem Gerät fehlt sein Schlüssel), merkt sich der Plan das
  * als „raus“ und sendet nichts mehr, bis man wieder beitritt oder ihn
@@ -36,6 +39,10 @@
 import { SERVER } from './config.js';
 import { teilenAdresse } from './teilen.js';
 import { aktuell, speichern } from './speicher.js';
+import { punktOk } from './standort.js';
+import {
+  standortAuftrag, standortErledigt, standortVerworfen, standortAbgeglichen, HOECHSTALTER,
+} from './standort-teilen.js';
 
 const ALPHABET = 'abcdefghijkmnpqrstuvwxyz23456789';
 const zufall = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => ALPHABET[b % 32]).join('');
@@ -125,6 +132,8 @@ let status = { laeuft: false, offline: false, fehler: '', zuletzt: '' };
 // es bis zum nächsten Laden.
 let offenMelden = false;
 let offenFehlt = false;
+// Dasselbe für freizeit_standort: Fehlt sie dem Server, bleibt der Standort bis zum nächsten Laden liegen.
+let standortFehlt = false;
 /** Die App wurde geöffnet oder man ist in sie zurückgekommen – nicht beim Abgleich jede Minute. */
 export function geoeffnet() {
   offenMelden = true;
@@ -274,6 +283,34 @@ export async function entfernen(person) {
 
 const istFehler = (e, text) => e instanceof ServerFehler && e.message === text;
 
+/**
+ * Den eigenen Standort schicken oder das Teilen beenden, wenn da etwas offen
+ * ist (standort-teilen.js). Zurück: der neue Stand – oder null, dann holt ihn
+ * der Abgleich wie sonst. Ohne Netz wirft es; der Auftrag bleibt.
+ */
+async function standortSenden(g, abgelehnt) {
+  const auftrag = standortFehlt ? null : standortAuftrag(g);
+  if (!auftrag) return null;
+  try {
+    const s = normal(await rpc('freizeit_standort', { ...ichImPlan(g), ...auftrag.params }));
+    standortErledigt(g, auftrag);
+    speichern();
+    return s;
+  } catch (e) {
+    if (!(e instanceof ServerFehler)) throw e;
+    if (e.einrichtung) standortFehlt = true;
+    // Der Server hat gerade ein Problem damit: Es bleibt offen, der Rest des Abgleichs geht weiter.
+    else if (e.status !== 400) abgelehnt.push(`Dein Standort ist noch nicht angekommen: ${e.message}`);
+    // Nicht mehr im Plan: Was das heißt, sagt gleich freizeit_lesen. Alles andere geht auch später nicht durch.
+    else if (!istFehler(e, 'unbekannte Person')) {
+      standortVerworfen(g, auftrag);
+      speichern();
+      abgelehnt.push(`Standort teilen geht hier nicht: ${e.message}`);
+    }
+    return null;
+  }
+}
+
 async function einmalAbgleichen() {
   const st = aktuell();
   const g = st.gemeinsam;
@@ -303,7 +340,8 @@ async function einmalAbgleichen() {
       speichern();
     }
     if (st.gemeinsam !== g) return;
-    let s = null;
+    let s = await standortSenden(g, abgelehnt);
+    if (st.gemeinsam !== g) return;
     if (offenMelden && !offenFehlt) {
       try {
         s = normal(await rpc('freizeit_offen', ichImPlan(g)));
@@ -316,8 +354,10 @@ async function einmalAbgleichen() {
     if (!s) s = normal(await rpc('freizeit_lesen', ichImPlan(g)));
     if (s.rolle === 'gast') {
       // Herausgenommen oder aufgelöst. Die Haken der anderen sind dann nicht mehr zu sehen.
+      // Auch das Teilen des Standorts ist damit vorbei – wer wieder beitritt, schaltet es neu ein.
       g.raus = s.personen.length ? 'weg' : 'aufgeloest';
       g.stand = s;
+      delete g.teilt;
     } else {
       if (s.rolle === 'gastgeber' && !g.schluessel) {
         // Ein Plan aus der ersten Fassung (ohne Schlüssel), den man selbst
@@ -329,6 +369,7 @@ async function einmalAbgleichen() {
       g.stand = s;
       g.rolle = s.rolle === 'gastgeber' ? 'gastgeber' : 'mitglied';
       g.gastgeber = gastgeberAus(g);
+      standortAbgeglichen(g);
       if (!st.warteschlange.length) {
         // Die Warteschlange ist leer: Für die eigenen Haken gilt jetzt der Server.
         const meine = {};
@@ -482,6 +523,21 @@ export function hakenDerAnderen() {
   const g = aktuell().gemeinsam;
   if (!g) return [];
   return g.stand.bock.filter((b) => b.person !== g.ich.id && !istSystemHaken(b.eintrag) && person(b.person));
+}
+
+/**
+ * Wer dem Gastgeber seinen Standort teilt, der neueste zuerst:
+ * [{ id, name, nr, geo, genau, zeit }]. Ist der letzte älter als sieben Tage,
+ * fehlen geo, genau und zeit (auch, wenn dieser Stand schon länger hier liegt).
+ */
+export function standorte() {
+  const g = aktuell().gemeinsam;
+  if (!g || g.raus || rolle() !== 'gastgeber') return [];
+  return g.stand.personen.filter((p) => p.id !== g.ich.id && p.standort).map((p) => {
+    const { geo, genau, zeit } = p.standort;
+    const da = punktOk(geo) && Date.now() - Date.parse(zeit) < HOECHSTALTER;
+    return { id: p.id, name: p.name, nr: person(p.id).nr, ...(da ? { geo, genau: Number(genau) || 0, zeit } : {}) };
+  }).sort((a, b) => (b.zeit || '').localeCompare(a.zeit || ''));
 }
 
 /** Die Zeiten-Haken des Gastgebers – { quelle (zum Zwischenspeichern), liste }. */

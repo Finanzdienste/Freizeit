@@ -103,6 +103,27 @@ export function standText(stand) {
   return `${wochentagKurz(m[1])} ${tagMonat(m[1])}${m[2] ? `, ${m[2]} Uhr` : ''}`;
 }
 
+/**
+ * Wie lange etwas her ist (ISO vom Server) – wann jemand zuletzt die App
+ * geöffnet hat, von wann ein geteilter Standort ist: „gerade eben“, „vor
+ * 25 Min.“, „heute, 21:14 Uhr“, „gestern, 18:02 Uhr“, in der letzten Woche
+ * „Mo, 18:02 Uhr“, davor „3.11.“ – ohne Zeitpunkt ''.
+ */
+export function zuletztText(iso) {
+  const d = new Date(iso);
+  if (!iso || Number.isNaN(d.getTime())) return '';
+  const min = Math.round((Date.now() - d.getTime()) / 60000);
+  if (min < 2) return 'gerade eben';
+  if (min < 60) return `vor ${min} Min.`;
+  const tag = `${d.getFullYear()}-${zwei(d.getMonth() + 1)}-${zwei(d.getDate())}`;
+  const jetzt = heute();
+  const uhr = `${zwei(d.getHours())}:${zwei(d.getMinutes())} Uhr`;
+  if (tag === jetzt) return `heute, ${uhr}`;
+  if (tag === plusTage(jetzt, -1)) return `gestern, ${uhr}`;
+  if (tag > plusTage(jetzt, -7)) return `${wochentagKurz(tag)}, ${uhr}`;
+  return tagMonat(tag);
+}
+
 export const minuten = (h, m) => Number(h) * 60 + Number(m);
 /** 1290 → „21:30“, auch über Mitternacht hinaus. */
 export const uhrzeit = (t) => `${zwei(Math.floor(t / 60) % 24)}:${zwei(t % 60)}`;

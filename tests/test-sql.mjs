@@ -43,7 +43,7 @@ const check = (c, m) => {
   if (c) oks++; else fails++;
 };
 
-// Die sechs Funktionen, wie die App sie aufruft. Die Namen der Parameter
+// Die sieben Funktionen, wie die App sie aufruft. Die Namen der Parameter
 // zählen mit: PostgREST ruft mit Namen auf und lässt weg, was einen
 // Vorgabewert hat.
 const SIGNATUR = {
@@ -53,8 +53,9 @@ const SIGNATUR = {
   freizeit_weg: 'p_code text, p_person text, p_schluessel text DEFAULT NULL::text, p_wer text DEFAULT NULL::text',
   freizeit_push: 'p_code text, p_person text, p_schluessel text, p_abo jsonb, p_an boolean',
   freizeit_offen: 'p_code text, p_person text, p_schluessel text DEFAULT NULL::text',
+  freizeit_standort: 'p_code text, p_person text, p_standort jsonb, p_neu boolean DEFAULT false, p_schluessel text DEFAULT NULL::text',
 };
-const SECHS = Object.keys(SIGNATUR).sort();
+const SIEBEN = Object.keys(SIGNATUR).sort();
 // Die sechs für die Edge Function – nur mit dem Schlüssel des Betreibers (service_role).
 const DIENST = {
   freizeit_push_offen: '', freizeit_push_fertig: 'p_ids bigint[], p_tot text[]',
@@ -63,11 +64,11 @@ const DIENST = {
 };
 const HELFER = ['freizeit_raum', 'freizeit_kennung', 'freizeit_hash', 'freizeit_gastgeber_von', 'freizeit_rolle', 'freizeit_stand', 'freizeit_melden'];
 const AUSLOESER = 'freizeit_push_anstossen';
-const TABELLEN = ['freizeit_person', 'freizeit_bock', 'freizeit_gastgeber', 'freizeit_push', 'freizeit_nachricht', 'freizeit_einstellung', 'freizeit_highlight'];
+const TABELLEN = ['freizeit_person', 'freizeit_bock', 'freizeit_gastgeber', 'freizeit_push', 'freizeit_nachricht', 'freizeit_einstellung', 'freizeit_highlight', 'freizeit_standort'];
 const TYP = {
   p_code: 'text', p_person: 'text', p_name: 'text', p_eintrag: 'text', p_bock: 'boolean', p_daten: 'jsonb', p_schluessel: 'text', p_wer: 'text',
   p_abo: 'jsonb', p_an: 'boolean', p_ids: 'bigint[]', p_tot: 'text[]', p_oeffentlich: 'text', p_privat: 'text',
-  p_raum: 'text', p_termine: 'text[]',
+  p_raum: 'text', p_termine: 'text[]', p_standort: 'jsonb', p_neu: 'boolean',
 };
 
 const A = 'abcd-efgh-jkmn';
@@ -182,7 +183,7 @@ async function rechtePruefen(wann) {
       from pg_proc p join pg_namespace n on n.oid = p.pronamespace
      where n.nspname = 'public' and p.proname like 'freizeit%'`);
   const anon = f.filter((x) => x.anon).map((x) => x.name).sort();
-  check(gleich(anon, SECHS), `${wann}: anon darf genau die sechs Funktionen ausführen (${anon.join(', ')})`);
+  check(gleich(anon, SIEBEN), `${wann}: anon darf genau die sieben Funktionen ausführen (${anon.join(', ')})`);
   const sonst = f.filter((x) => x.authenticated || x.fremd).map((x) => x.name);
   check(!sonst.length, `${wann}: authenticated und public dürfen keine der ${f.length} freizeit-Funktionen ausführen`
     + `${sonst.length ? ` – doch: ${sonst.join(', ')}` : ''}`);
@@ -209,6 +210,8 @@ async function rechtePruefen(wann) {
     'delete from freizeit_nachricht',
     'select wert from freizeit_einstellung',
     "insert into freizeit_highlight (raum, termin) values ('x', 'y')",
+    "insert into freizeit_standort (raum, person) values ('x', 'y')",
+    'update freizeit_standort set zeit = now()',
   ];
   const durch = [];
   for (const sql of schreiben) if (!verweigert(await fehler(als('anon', sql)))) durch.push(sql.split(' ').slice(0, 3).join(' '));
@@ -221,12 +224,13 @@ async function rechtePruefen(wann) {
     freizeit_weg: { p_code: A, p_person: NIEMAND },
     freizeit_push: { p_code: A, p_person: TOBI, p_schluessel: SCHLUESSEL, p_abo: ABO('x'), p_an: false },
     freizeit_offen: { p_code: A, p_person: NIEMAND },
+    freizeit_standort: { p_code: A, p_person: NIEMAND, p_standort: null },
   };
   const auth = [];
-  for (const name of SECHS) if (!verweigert(await fehler(rufe(name, beispiel[name], 'authenticated')))) auth.push(name);
-  check(!auth.length, `${wann}: authenticated darf keine der sechs aufrufen${auth.length ? ` – doch: ${auth.join(', ')}` : ''}`);
+  for (const name of SIEBEN) if (!verweigert(await fehler(rufe(name, beispiel[name], 'authenticated')))) auth.push(name);
+  check(!auth.length, `${wann}: authenticated darf keine der sieben aufrufen${auth.length ? ` – doch: ${auth.join(', ')}` : ''}`);
   const dienstFalsch = [];
-  for (const name of SECHS) if (!verweigert(await fehler(rufe(name, beispiel[name], 'service_role')))) dienstFalsch.push(name);
+  for (const name of SIEBEN) if (!verweigert(await fehler(rufe(name, beispiel[name], 'service_role')))) dienstFalsch.push(name);
   const dienstBeispiel = { freizeit_push_offen: {}, freizeit_push_fertig: { p_ids: [1], p_tot: ['x'] }, freizeit_push_schluessel: {}, freizeit_push_schluessel_setzen: { p_oeffentlich: 'x', p_privat: 'y' },
     freizeit_highlight_raeume: {}, freizeit_highlight_melden: { p_raum: 'x', p_termine: ['y'] } };
   for (const name of Object.keys(DIENST)) {
@@ -234,7 +238,7 @@ async function rechtePruefen(wann) {
       if (!verweigert(await fehler(rufe(name, dienstBeispiel[name], rolle)))) dienstFalsch.push(`${name} als ${rolle}`);
     }
   }
-  check(!dienstFalsch.length, `${wann}: service_role darf die sechs nicht, anon und authenticated nicht die sechs der Edge Function${dienstFalsch.length ? ` – doch: ${dienstFalsch.join(', ')}` : ''}`);
+  check(!dienstFalsch.length, `${wann}: service_role darf die sieben nicht, anon und authenticated nicht die sechs der Edge Function${dienstFalsch.length ? ` – doch: ${dienstFalsch.join(', ')}` : ''}`);
   const helfer = [];
   const probe = {
     freizeit_raum: ['$1::text', [A]],
@@ -327,9 +331,9 @@ async function pruefen() {
     check(f.length === 1 && f[0].args === args && f[0].sprache === 'plpgsql' && f[0].definer && (f[0].config || []).includes('search_path=public, pg_temp'),
       `${name}(${args}) – genau eine, plpgsql, security definer, search_path = public, pg_temp`);
   }
-  const uebrig = funktionen.map((f) => f.name).filter((n) => !SECHS.includes(n) && !HELFER.includes(n) && !(n in DIENST) && n !== AUSLOESER);
+  const uebrig = funktionen.map((f) => f.name).filter((n) => !SIEBEN.includes(n) && !HELFER.includes(n) && !(n in DIENST) && n !== AUSLOESER);
   const helferDa = HELFER.filter((h) => funktionen.filter((f) => f.name === h).length === 1);
-  check(!uebrig.length && helferDa.length === HELFER.length && funktionen.some((f) => f.name === AUSLOESER && f.rueckgabe === 'trigger') && funktionen.length === 20,
+  check(!uebrig.length && helferDa.length === HELFER.length && funktionen.some((f) => f.name === AUSLOESER && f.rueckgabe === 'trigger') && funktionen.length === 21,
     `sonst nur die sieben Helfer und der Auslöser für pg_net, je einmal – von der ersten Fassung ist keine Funktion übrig${uebrig.length ? ` – doch: ${uebrig.join(', ')}` : ''}`);
   await rechtePruefen('nach dem ersten Lauf');
 
@@ -758,14 +762,108 @@ async function pruefen() {
   check(await meldung(geoeffnet('kaputt', KIM)) === 'ungültiger Code' && await meldung(geoeffnet(A, 'gastgeber')) === 'ungültige Person'
     && await meldung(geoeffnet(A, KIM, 'kurz')) === 'ungültiger Schlüssel', 'offen prüft Code, Person und Schlüssel wie die anderen');
   await su('delete from freizeit_nachricht where raum = $1', [raumVon(A)]);
+  // --------------------------------------------------------------- Standort
+  const standort = (code, person, punkt, neu, schluessel) => rufe('freizeit_standort', {
+    p_code: code, p_person: person, p_standort: punkt, p_neu: neu, p_schluessel: schluessel,
+  });
+  const PUNKT = { geo: [53.55031, 9.99236], genau: 35, alter: 0 };
+  const ALTONA = { geo: [53.5525, 9.9352], genau: 20, alter: 0 };
+  const wo = (stand, wer) => stand.personen.find((p) => p.id === wer)?.standort;
+  const zeilenStandort = (code = A) => su('select person, breite, laenge, genau, zeit from freizeit_standort where raum = $1 order by person', [raumVon(code)]);
+  await ich(A, JO, 'Jo');
+  await su('delete from freizeit_nachricht where raum = $1', [raumVon(A)]);
+  s = await standort(A, KIM, PUNKT);
+  check(s.rolle === 'mitglied' && wo(s, KIM) === undefined && !(await zeilenStandort()).length,
+    'standort: ohne p_neu entsteht nichts – teilen muss man erst einschalten');
+  s = await standort(A, KIM, PUNKT, true);
+  check(gleich(wo(s, KIM)?.geo, PUNKT.geo) && wo(s, KIM).genau === 35 && ISO.test(wo(s, KIM).zeit) && gleich(leute(s), ['gastgeber:Tobias', `${KIM}:Kim`]),
+    'mit p_neu: Kim teilt – im Stand steht ihr eigener Standort, mit Genauigkeit und Zeitpunkt');
+  check(gleich(wo(await alles(), KIM), wo(s, KIM)), 'Tobi sieht genau den');
+  s = await lesen(A, JO);
+  check(!kennt(s, 'standort', '53.55', KIM) && !kennt(await lesen(A), 'standort', '53.55') && !kennt(await lesen(A, NIEMAND), 'standort'),
+    'Jo sieht davon nichts, wer nicht im Raum ist auch nicht');
+  check((await alles()).personen.filter((p) => p.standort).length === 1, 'nur bei Kim steht einer – wer nicht teilt, hat keinen');
+  const zone = [];
+  for (const z of ['Pacific/Kiritimati', 'America/Los_Angeles']) {
+    await db.exec(`set timezone = '${z}'`);
+    zone.push(wo(await alles(), KIM).zeit);
+  }
+  await db.exec('reset timezone');
+  check(zone.every((z) => z === wo(s, KIM)?.zeit || z === zone[0]) && Math.abs(Date.parse(zone[0]) - Date.now()) < 60000, 'der Zeitpunkt hängt nicht von der Zeitzone der Sitzung ab');
+  // Der nächste überschreibt – ein Verlauf entsteht nicht.
+  s = await standort(A, KIM, ALTONA);
+  check(gleich(wo(s, KIM).geo, ALTONA.geo) && (await zeilenStandort()).length === 1, 'der nächste Standort (ohne p_neu) ersetzt den letzten – eine Zeile, kein Verlauf');
+  const zeitAltona = wo(s, KIM).zeit;
+  s = await standort(A, KIM, { ...PUNKT, alter: 3600 });
+  check(gleich(wo(s, KIM), { geo: ALTONA.geo, genau: 20, zeit: zeitAltona }), 'ein älterer (vor einer Stunde gemessen) ändert nichts');
+  check(gleich(wo(await standort(A, KIM, { ...PUNKT, alter: 3600 }, true), KIM).geo, ALTONA.geo), '… auch nicht mit p_neu');
+  await su("update freizeit_standort set zeit = now() - interval '2 hours' where raum = $1", [raumVon(A)]);
+  s = await standort(A, KIM, { geo: [53.123456789, -9.987654321], genau: 12.6, alter: 600.5 });
+  check(gleich(wo(s, KIM).geo, [53.12346, -9.98765]) && wo(s, KIM).genau === 13
+    && Math.abs(Date.now() - Date.parse(wo(s, KIM).zeit) - 600500) < 30000,
+  'gerundet auf gut einen Meter; der Zeitpunkt ist jetzt minus Alter – nach der Uhr des Servers');
+  // Stünde doch einmal etwas vom Gastgeber in der Tabelle, sähen es die anderen nicht.
+  await su('insert into freizeit_standort (raum, person, breite, laenge, genau, zeit) values ($1, $2, 53.6, 10.1, 5, now())', [raumVon(A), TOBI]);
+  check(!('standort' in (await lesen(A, KIM)).personen[0]) && wo(await lesen(A, KIM), KIM), 'Kim sieht den eigenen Standort, einen des Gastgebers nie');
+  await su('delete from freizeit_standort where raum = $1 and person = $2', [raumVon(A), TOBI]);
+  // Aufhören: mit null, auch JSON-null.
+  s = await standort(A, KIM, null);
+  check(wo(s, KIM) === undefined && wo(await alles(), KIM) === undefined && !(await zeilenStandort()).length, 'null: Kim hört auf – der Standort ist gelöscht, für alle');
+  check(gleich(await standort(A, KIM, null), s), 'nochmal aufhören ist kein Fehler');
+  s = await standort(A, KIM, ALTONA);
+  check(wo(s, KIM) === undefined && !(await zeilenStandort()).length, 'danach schaltet ein zweites Gerät, das noch sendet, das Teilen nicht wieder ein');
+  await standort(A, KIM, ALTONA, true);
+  s = await standort(A, KIM, 'null', true);
+  check(wo(s, KIM) === undefined && !(await zeilenStandort()).length, 'JSON-null hört auf wie null');
+  // Wer darf: Eingeladene in einem Raum mit Gastgeber.
+  check(await meldung(standort(A, TOBI, PUNKT, true, SCHLUESSEL)) === 'nur für Eingeladene', 'Tobi selbst teilt mit niemandem → „nur für Eingeladene“');
+  check(await meldung(standort(A, TOBI, PUNKT, true)) === 'falscher Schlüssel', '… und ohne Schlüssel → „falscher Schlüssel“');
+  await ich(B, 'neu-in-b-0002', 'Neu');
+  check(await meldung(standort(B, 'neu-in-b-0002', PUNKT, true)) === 'nur für Eingeladene' && !(await zeilenStandort(B)).length,
+    'ein Raum ohne hinterlegten Schlüssel: kein Teilen – dort rückte sonst der Nächste als Gastgeber nach');
+  await weg(B, 'neu-in-b-0002');
+  await jeder([PUNKT, null], (p) => standort(A, NIEMAND, p, true), 'unbekannte Person', 'standort: wer nicht im Raum ist, teilt nichts und beendet nichts');
+  await jeder(['5', '"x"', 'true', [], [53.5, 10], {}, { ...PUNKT, geo: null }, { ...PUNKT, geo: '53,10' }, { ...PUNKT, geo: { 0: 53, 1: 10 } }, { ...PUNKT, geo: [53.5] },
+    { ...PUNKT, geo: ['53.5', '10'] }, { ...PUNKT, geo: [90.1, 10] }, { ...PUNKT, geo: [53.5, -180.1] }, '{"geo": [1e400, 10], "genau": 5, "alter": 0}',
+    { geo: PUNKT.geo, alter: 0 }, { geo: PUNKT.geo, genau: 5 }, { ...PUNKT, genau: -1 }, { ...PUNKT, genau: 1000001 }, { ...PUNKT, genau: '35' },
+    { ...PUNKT, alter: -1 }, { ...PUNKT, alter: 604801 }, { ...PUNKT, alter: null }],
+  (p) => standort(A, KIM, p, true), 'ungültiger Standort', 'standort: keine Koordinaten, Text statt Zahl, außerhalb der Erde, ohne Genauigkeit oder Alter, aus der Zukunft, älter als sieben Tage');
+  check(!(await zeilenStandort()).length, '… und nichts davon ist gespeichert');
+  check(await meldung(standort('kaputt', KIM, PUNKT, true)) === 'ungültiger Code' && await meldung(standort(A, 'gastgeber', PUNKT, true)) === 'ungültige Person'
+    && await meldung(standort(A, KIM, PUNKT, true, 'kurz')) === 'ungültiger Schlüssel', 'standort prüft Code, Person und Schlüssel wie die anderen');
+  // Nach sieben Tagen zeigt der Server ihn nicht mehr – geteilt wird weiter.
+  await standort(A, KIM, PUNKT, true);
+  await standort(A, JO, ALTONA, true);
+  await su("update freizeit_standort set zeit = now() - interval '7 days 1 minute' where raum = $1 and person = $2", [raumVon(A), KIM]);
+  s = await alles();
+  check(gleich(wo(s, KIM), {}) && gleich(wo(s, JO).geo, ALTONA.geo) && gleich(wo(await lesen(A, KIM), KIM), {}),
+    'älter als sieben Tage: Tobi sieht, dass Kim teilt, aber nicht mehr, wo sie war');
+  await geoeffnet(A, JO);
+  let z = (await zeilenStandort()).find((x) => x.person === KIM);
+  check(z && z.breite === null && z.laenge === null && z.genau === null && z.zeit === null && (await zeilenStandort()).find((x) => x.person === JO).breite === ALTONA.geo[0],
+    '… und öffnet jemand im Raum die App, ist er auch in der Tabelle weg – nur der alte');
+  s = await standort(A, KIM, PUNKT);
+  check(gleich(wo(s, KIM).geo, PUNKT.geo), 'der nächste gilt wieder, ohne neu einzuschalten');
+  // Mit der Person geht der Standort.
+  await weg(A, JO);
+  z = await zeilenStandort();
+  check(z.length === 1 && z[0].person === KIM, 'Jo geht: sein Standort ist mit weg, Kims bleibt');
+  await ich(A, JO, 'Jo');
+  check(wo(await alles(), JO) === undefined, 'kommt er wieder, teilt er erst einmal nichts');
+  await standort(A, JO, ALTONA, true);
+  await weg(A, TOBI, SCHLUESSEL, JO);
+  check((await zeilenStandort()).length === 1, 'nimmt Tobi ihn heraus, ist der Standort auch weg');
+  check((await nachrichten()).every((x) => ['neu', 'weg', 'offen'].includes(x.art)), 'Teilen und Aufhören schicken dem Gastgeber keine Mitteilung');
+  await su('delete from freizeit_nachricht where raum = $1', [raumVon(A)]);
   // Löst der Gastgeber auf, sind Abos und Nachrichten mit weg.
   const P = 'push-raum-0001';
   await ich(P, TOBI, 'Tobi', SCHLUESSEL);
   await push(P, TOBI, SCHLUESSEL, ABO('p'), true);
   await ich(P, KIM, 'Kim');
+  await standort(P, KIM, PUNKT, true);
   check((await nachrichten(P)).length === 1 && (await abos(P)).length === 1, 'ein zweiter Raum mit Abo sammelt für sich');
   await weg(P, TOBI, SCHLUESSEL);
-  check(!(await abos(P)).length && !(await nachrichten(P)).length, 'aufgelöst: Abo und Nachrichten des Raums sind weg');
+  check(!(await abos(P)).length && !(await nachrichten(P)).length && !(await zeilenStandort(P)).length, 'aufgelöst: Abo, Nachrichten und Standorte des Raums sind weg');
   check(gleich(await lesen(P, KIM), LEER), '… und Kim ist Gast in einem leeren Raum');
 
   // ------------------------------------------------------------- Highlights
@@ -816,7 +914,7 @@ async function pruefen() {
   check(gleich(await paar(`C${'x'.repeat(86)}`, 'q'.repeat(43)), { oeffentlich: OEFF, privat: PRIV }), 'ein zweites ersetzt es nicht – es gilt das erste');
 
   // ---------------------------------------------- der Code und der Schlüssel
-  const gespeichert = (await su('select raum from freizeit_person union select raum from freizeit_bock union select raum from freizeit_gastgeber union select raum from freizeit_push union select raum from freizeit_nachricht union select raum from freizeit_highlight'))
+  const gespeichert = (await su('select raum from freizeit_person union select raum from freizeit_bock union select raum from freizeit_gastgeber union select raum from freizeit_push union select raum from freizeit_nachricht union select raum from freizeit_highlight union select raum from freizeit_standort'))
     .map((z) => z.raum).sort();
   check(gleich(gespeichert, [A, B, C, L].map(raumVon).sort()), 'in der Spalte raum steht SHA-256 über "freizeit:" + Code, klein, als Hex');
   const gefunden = [];
@@ -825,20 +923,22 @@ async function pruefen() {
         + (select count(*) from freizeit_bock t where strpos(lower(t::text), $1) > 0)
         + (select count(*) from freizeit_gastgeber t where strpos(lower(t::text), $1) > 0)
         + (select count(*) from freizeit_push t where strpos(lower(t::text), $1) > 0)
-        + (select count(*) from freizeit_nachricht t where strpos(lower(t::text), $1) > 0)`, [form]);
+        + (select count(*) from freizeit_nachricht t where strpos(lower(t::text), $1) > 0)
+        + (select count(*) from freizeit_standort t where strpos(lower(t::text), $1) > 0)`, [form]);
     if (n) gefunden.push(form);
   }
   check(!gefunden.length, `weder ein Code noch ein Schlüssel steht in einer Tabelle${gefunden.length ? ` – doch: ${gefunden.join(', ')}` : ''}`);
 
   // ----------------------------------------------------------- zweiter Lauf
-  const zeilen = 'select (select count(*) from freizeit_person) + (select count(*) from freizeit_bock) + (select count(*) from freizeit_gastgeber)';
+  const zeilen = 'select (select count(*) from freizeit_person) + (select count(*) from freizeit_bock) + (select count(*) from freizeit_gastgeber) + (select count(*) from freizeit_standort)';
   const sichten = async () => [await alles(), await lesen(A, KIM), await lesen(B, JUERGEN), await lesen(C), await lesen(L, TOBI, SCHLUESSEL)];
   const vorDemLauf = await sichten();
+  check(gleich(wo(vorDemLauf[0], KIM)?.geo, PUNKT.geo), 'vor dem zweiten Lauf teilt Kim ihren Standort');
   const zeilenVorher = await zaehle(zeilen);
   const zweiter = await fehler(einspielen());
   check(!zweiter, `die ganze Datei ein zweites Mal: läuft durch${zweiter ? ` – ${zweiter.message}` : ''}`);
   check(gleich(await sichten(), vorDemLauf) && await zaehle(zeilen) === zeilenVorher,
-    'und alle Personen, Häkchen und Gastgeber sind noch da, unverändert');
+    'und alle Personen, Häkchen, Gastgeber und Standorte sind noch da, unverändert');
   await rechtePruefen('nach dem zweiten Lauf');
   const PROBE = 'probe-0001';
   const F = 'frei-raum-0001';

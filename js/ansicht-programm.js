@@ -565,7 +565,8 @@ export function programmZahl(p, st, heute, ui) {
 /**
  * Der Reiter Programm ohne „Was immer geht“.
  * @param {object} ui  { ansicht: 'tag'|'woche'|'monat', datum: der gewählte Tag,
- *                    planen, planFehler, meldung – fürs Einplanen von Laufendem (app.js, uiIdeen) }
+ *                    planen, planFehler, meldung – fürs Einplanen von Laufendem (app.js, uiIdeen),
+ *                    hinweis – eine Zeile unter dem Kopf (ansicht-teilen.js, teilenHinweis) }
  */
 export function programmAnsicht(p, st, heute, ui) {
   const ansicht = ANSICHTEN.some(([k]) => k === ui.ansicht) ? ui.ansicht : 'tag';
@@ -599,7 +600,7 @@ export function programmAnsicht(p, st, heute, ui) {
     </div>
     ${filterLeiste(chipsProgramm(st), { rechts: `<span class="zaehler" id="zaehler">${zaehler}</span>` })}
   </header>
-  ${heute > p.bis ? '<div class="banner">Das Programm ist abgelaufen. Das neue kommt am Ersten des Monats gegen 7 Uhr.</div>' : ''}`;
+  ${heute > p.bis ? '<div class="banner">Das Programm ist abgelaufen. Das neue kommt am Ersten des Monats gegen 7 Uhr.</div>' : ''}${ui.hinweis || ''}`;
 
   // Einplanen von Laufendem: welches Formular offen ist, sein Fehler, die Meldung danach.
   const ctx = { planen: ui.planen || '', planFehler: ui.planFehler || '', meldung: ui.meldung || null };

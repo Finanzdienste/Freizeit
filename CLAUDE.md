@@ -134,6 +134,10 @@ größeren Änderungen den passenden Abschnitt lesen.
   nur die geänderten Teile, wörtlich aus gemeinsam.sql, als Migration; danach
   `md5(prosrc)` der freizeit-Funktionen gegen einen PGlite-Lauf der Datei
   vergleichen (was Tobi früher im Dashboard einfügte, steht dort mit CRLF).
+  Ein `drop …` in der Migration löst eine Rückfrage von Supabase an Tobi aus;
+  bei ihm kam sie zweimal nicht an und lief nach knapp vier Minuten ab
+  (31.12.2026). Löscht die Zeile auf dem Server nichts, weil es das Ding dort
+  noch nicht gibt, lass sie weg; löscht sie etwas, vorher mit Tobi klären.
 - Bilder: keine Filmplakate oder Standbilder, keine Fotos von Personen des
   öffentlichen Lebens (weder kopiert noch verlinkt). Ortsfotos nur frei
   lizenziert von Wikimedia Commons mit Nachweis (werkzeug/ortsbilder.py);

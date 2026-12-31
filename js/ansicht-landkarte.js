@@ -16,6 +16,10 @@
  * der Person, blasser, wenn es länger her ist; ein Kreis, wenn er nur
  * ungefähr stimmt. Zeitraum und Filter gelten für sie nicht.
  *
+ * Darunter liegen die Naturziele (ansicht-natur.js) – Wald, Heide, Moor und
+ * Wasser als farbige Flächen und Wege, ein- und ausgeblendet mit dem Knopf
+ * „Natur“ oben auf der Karte.
+ *
  * Oben der Zeitraum (eine Auswahl) und dieselbe Filterleiste wie im
  * Programm; das Blatt hat dazu die Gruppe „Karte“: nur, worauf jemand Bock
  * hat, und die Orte aus den Ideen. Online & TV hat keinen Ort – die Zeile
@@ -43,6 +47,9 @@ import {
 } from './gemeinsam.js';
 import { wieWeit } from './ansicht-teilen.js';
 import { geplante } from './ideen.js';
+import {
+  naturLeiste, naturFuss, naturZeichnen, naturAuffrischen, naturZeigen,
+} from './ansicht-natur.js';
 
 export const ZEITRAEUME = [
   ['heute', 'Heute'],
@@ -71,11 +78,12 @@ function skript(src) {
 export function leafletLaden() {
   if (window.L && window.L.markerClusterGroup) return Promise.resolve(window.L);
   if (!laden) {
+    // Vor die Stile der App, sonst gewinnen bei gleichem Gewicht die von Leaflet (weiße Schilder im dunklen Schema).
     for (const href of ['vendor/leaflet/leaflet.css', 'vendor/leaflet/MarkerCluster.css']) {
       const css = document.createElement('link');
       css.rel = 'stylesheet';
       css.href = href;
-      document.head.append(css);
+      document.head.prepend(css);
     }
     laden = skript('vendor/leaflet/leaflet.js')
       .then(() => skript('vendor/leaflet/leaflet.markercluster.js'))
@@ -100,13 +108,16 @@ function zeitraum(raum, heute, p, plaene) {
 /**
  * Was im Zeitraum auf die Karte gehört – Termine je Tag, Laufendes und
  * Eingeplantes; mit „Orte aus Ideen zeigen“ (und bei „Nur mit Bock“) auch
- * die Orte der Ideen, je Ort ein Eintrag. Online & TV ist dabei – ohne Ort,
- * also nicht auf der Karte, nur gezählt.
+ * die Orte der Ideen, je Ort ein Eintrag. Naturziele, die der Katalog nicht
+ * kennt (nurKarte), haben ihre Fläche – einen Marker am Einstieg gibt es erst
+ * mit Bock. Online & TV ist dabei – ohne Ort, also nicht auf der Karte, nur
+ * gezählt.
  */
 export function eintraegeFuerKarte(p, st, heute, raum, ideen = []) {
   const f = filterFuer(st);
   const plaene = geplante(st);
   const [von, bis] = zeitraum(raum, heute, p, plaene);
+  const mitBock = (x) => meinBock(x.schluessel) || andere(x.schluessel).length > 0;
   const liste = [];
   for (let d = von; d <= bis; d = plusTage(d, 1)) {
     const { tag, liste: termine } = termineAm(p, d, f);
@@ -115,9 +126,12 @@ export function eintraegeFuerKarte(p, st, heute, raum, ideen = []) {
   for (const e of laufendZwischen(p, von, bis, f)) liste.push(eintragLaufend(e));
   for (const e of plaene) if (e.datum >= von && e.datum <= bis && !schonVorbei(e, e.datum)) liste.push(e);
   if (st.karteIdeen || st.karteBock) {
-    for (const x of ideen) for (const o of x.orte) if (o.geo) liste.push({ ...x, ort: o.name, geo: o.geo, link: o.link || x.link });
+    for (const x of ideen) {
+      if (x.nurKarte && !mitBock(x)) continue;
+      for (const o of x.orte) if (o.geo) liste.push({ ...x, ort: o.name, geo: o.geo, link: o.link || x.link });
+    }
   }
-  return st.karteBock ? liste.filter((x) => meinBock(x.schluessel) || andere(x.schluessel).length) : liste;
+  return st.karteBock ? liste.filter(mitBock) : liste;
 }
 
 /** Wie viele Einträge auf der Karte stehen – für den Knopf unten im Filter-Blatt. */
@@ -172,7 +186,7 @@ function popup(gruppe) {
         <div class="pop-wann">${esc(wann)}${x.kuenstler ? ` · <b>${esc(kuenstlerMarke())}</b>` : ''}</div>
         <div class="pop-titel">${esc(x.titel)}</div>
         ${x.ort && x.ort !== orte[0] ? `<div class="pop-unter">${esc(x.ort)}</div>` : ''}
-        <div class="pop-aktionen">${bockKnopf(x)}${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${idee ? 'Info' : 'Quelle'}</a>` : ''}${x.datum ? `<button type="button" class="textknopf" data-zu-tag="${x.datum}">im Programm</button>` : ''}${idee ? `<button type="button" class="textknopf" data-zu-idee="${esc(x.schluessel)}">bei „Was immer geht“</button>` : ''}</div>
+        <div class="pop-aktionen">${bockKnopf(x)}${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${idee ? 'Info' : 'Quelle'}</a>` : ''}${x.datum ? `<button type="button" class="textknopf" data-zu-tag="${x.datum}">im Programm</button>` : ''}${idee && !x.nurKarte ? `<button type="button" class="textknopf" data-zu-idee="${esc(x.schluessel)}">bei „Was immer geht“</button>` : ''}</div>
       </li>`;
   }).join('')}</ul>
   </div>`;
@@ -186,9 +200,14 @@ export function karteKopf(st, raum) {
   return filterLeiste(chipsProgramm(st, { karte: true }), { vorn: wahl });
 }
 
-export function landkarteGeruest(st, raum) {
+/** Die Seite: Kopf, die Karte – mit Naturzielen auch deren Knopf – und die Zeile darunter. */
+export function landkarteGeruest(st, raum, mitNatur) {
   return `<header class="karte-kopf" id="karte-kopf">${karteKopf(st, raum)}</header>
-  <div class="landkarte" id="landkarte" role="region" aria-label="Karte"></div>
+  <div class="karte-rahmen">
+    ${mitNatur ? naturLeiste(st) : ''}
+    <div class="landkarte" id="landkarte" role="region" aria-label="Karte"></div>
+  </div>
+  ${mitNatur ? naturFuss(st) : ''}
   <p class="fein karte-fuss" id="karte-fuss"></p>`;
 }
 
@@ -198,6 +217,7 @@ let bezugEbene = null; // Bezugspunkt und Umkreis – nicht in den Haufen
 let leuteEbene = null; // wer dem Gastgeber seinen Standort teilt – auch nicht in den Haufen
 let letzterRahmen = ''; // Zeitraum, Bezugspunkt und Umkreis, für die der Ausschnitt zuletzt gewählt wurde
 let zurPerson = ''; // nach dem Zeichnen dorthin (aus „Wir“, „Wo sie sind“)
+let zurNatur = ''; // … oder zu diesem Naturziel (aus „Wir“, ein geteilter Link)
 const marker = [];
 const leute = new Map(); // Kennung → { m, kreis, html } auf der leuteEbene
 
@@ -208,6 +228,11 @@ const pinIcon = (L, gruppe) => L.divIcon({
   iconAnchor: [14, 14],
   popupAnchor: [0, -12],
 });
+
+/** Listen und Schilder: ganz im Bild und nicht unter dem Knopf „Natur“. */
+const LISTE = {
+  maxWidth: 280, autoPanPadding: [12, 12], autoPanPaddingTopLeft: [12, 52], keepInView: true,
+};
 
 /** Ab wann ein geteilter Standort blasser wird. */
 const LANGE_HER = 3 * 60 * 60 * 1000;
@@ -245,7 +270,7 @@ function leuteZeichnen(L, st) {
     let x = leute.get(p.id);
     if (!x) {
       const m = L.marker(p.geo, { icon: icon(), title: p.name, zIndexOffset: 900 })
-        .bindPopup(() => leutePopup(p.id, st), { maxWidth: 280, autoPanPadding: [12, 12], keepInView: true }).addTo(leuteEbene);
+        .bindPopup(() => leutePopup(p.id, st), LISTE).addTo(leuteEbene);
       x = { m, kreis: null, html };
       leute.set(p.id, x);
     } else {
@@ -260,9 +285,11 @@ function leuteZeichnen(L, st) {
 
 /** Beim nächsten Zeichnen auf diese Person zoomen und ihr Schild öffnen. */
 export const personAufKarte = (id) => { zurPerson = id; };
+/** Beim nächsten Zeichnen zu diesem Naturziel (Schlüssel der Idee) zoomen und sein Schild öffnen. */
+export const naturAufKarte = (schluessel) => { zurNatur = schluessel; };
 
-/** Marker setzen (und die Karte anlegen, falls ihr Element neu ist). */
-export async function landkarteZeichnen(p, st, heute, raum, ideen = []) {
+/** Marker setzen (und die Karte anlegen, falls ihr Element neu ist). `natur`: die Naturziele. */
+export async function landkarteZeichnen(p, st, heute, raum, ideen = [], natur = []) {
   const el = document.getElementById('landkarte');
   if (!el || !p) return;
   let L;
@@ -271,6 +298,7 @@ export async function landkarteZeichnen(p, st, heute, raum, ideen = []) {
   } catch (e) {
     el.innerHTML = `<div class="leer">${esc(e.message)} Ohne Netz geht das beim ersten Mal nicht.</div>`;
     zurPerson = '';
+    zurNatur = '';
     return;
   }
   if (!document.body.contains(el)) return; // Reiter inzwischen gewechselt
@@ -326,7 +354,7 @@ export async function landkarteZeichnen(p, st, heute, raum, ideen = []) {
   }
   const neue = gruppen.map((g) => {
     const m = L.marker(g.geo, { icon: pinIcon(L, g), title: g.eintraege[0].ort || '', gruppe: g })
-      .bindPopup(() => popup(g), { maxWidth: 280, minWidth: 210, autoPanPadding: [12, 12], keepInView: true });
+      .bindPopup(() => popup(g), { ...LISTE, minWidth: 210 });
     marker.push({ m, g });
     return m;
   });
@@ -344,6 +372,11 @@ export async function landkarteZeichnen(p, st, heute, raum, ideen = []) {
     if (kreis) karteL.fitBounds(kreis.getBounds(), { padding: [16, 16], animate: false });
     else if (rahmen.length) karteL.fitBounds(L.latLngBounds(rahmen), { padding: [24, 24], maxZoom: 14, animate: false });
     letzterRahmen = rahmenSchluessel;
+  }
+  naturZeichnen(L, karteL, natur, ideen, st);
+  if (zurNatur) {
+    naturZeigen(zurNatur);
+    zurNatur = '';
   }
   leuteZeichnen(L, st);
   if (zurPerson) {
@@ -365,9 +398,10 @@ export async function landkarteZeichnen(p, st, heute, raum, ideen = []) {
   setTimeout(() => karteL && karteL.invalidateSize(), 0);
 }
 
-/** Nach einem Bock-Haken oder Abgleich: nur die Farben der Marker und Haufen und wer wo ist, die offene Liste bleibt. */
+/** Nach einem Haken, einem Abgleich oder dem Knopf „Natur“: nur die Farben der Marker und Haufen, die Naturziele und wer wo ist – die offene Liste bleibt. */
 export function landkarteAuffrischen(st) {
   if (!karteL || !window.L) return;
+  naturAuffrischen(window.L, st);
   leuteZeichnen(window.L, st);
   for (const { m, g } of marker) {
     const neu = markerKlasse([g]);

@@ -120,7 +120,7 @@ const vorrat = await page.evaluate(async (v) => {
   return namen();
 }, version);
 check(vorrat.filter((k) => !k.startsWith('/daten/')).length >= shell.length - 1, `im Vorrat liegt die App (${vorrat.length} Dateien, SHELL hat ${shell.length})`);
-check(vorrat.includes('/daten/programm.json'), 'die zuletzt geladenen Daten liegen ebenfalls im Vorrat');
+check(vorrat.includes('/daten/programm.json') && vorrat.includes('/daten/natur.json'), 'die zuletzt geladenen Daten liegen ebenfalls im Vorrat, auch die Naturziele der Karte');
 
 // Die Karte einmal mit Netz ansehen – die Kacheln landen im eigenen Vorrat
 await page.click('.reiterleiste [data-reiter="karte"]');
@@ -174,6 +174,16 @@ await page.waitForTimeout(500);
 const kachelnOhne = await kachelnZaehlen();
 check(kachelnOhne.geladen > 0 && kachelnOhne.geladen === kachelnOhne.alle,
   `ohne Netz: die angesehenen Kacheln sind da (${kachelnOhne.geladen} von ${kachelnOhne.alle}, ${kachelAbrufe - abrufeVorher} Abrufe ins Leere)`);
+// Die Naturziele: da, aus- und wieder einblendbar, mit Schild.
+const ziele = page.locator('path.natur');
+const mitZielen = await ziele.count();
+await page.click('.natur-knopf');
+const ohneZiele = await ziele.count();
+await page.click('.natur-knopf');
+const wiederZiele = await ziele.count();
+await page.evaluate(async () => (await import('./js/ansicht-natur.js')).naturZeigen('i:raakmoor'));
+check(mitZielen >= 50 && ohneZiele === 0 && wiederZiele === mitZielen && (await page.locator('.natur-schild').innerText()).includes('Ab Wandsbek: '),
+  `ohne Server: die Naturziele stehen auf der Karte (${mitZielen} Formen), der Knopf blendet sie aus und ein, ein Tipp zeigt den Weg`);
 
 // Ein Tipp auf eine Highlight-Mitteilung ohne Netz: Der Worker öffnet ./#eintrag=t:… (sw.js, notificationclick).
 await page.goto('about:blank');

@@ -171,6 +171,8 @@ größeren Änderungen den passenden Abschnitt lesen.
 | Monatscheck | am Ersten, 9:31 | prüft den Monatslauf, holt sonst die Daten aus der Übergabe, macht die Ortsfotos – Ablauf unten |
 
 Den Ideen-Katalog daten/ideen.json pflegt Tobi von Hand; kein Lauf fasst ihn an.
+Auch nicht die Naturziele der Karte (daten/natur.json, README): Ihre Zeiten
+gelten „ab Wandsbek“ – nie Tobis Adresse ins Repo.
 
 Selbst pushen kann der Monatsplan nur, wenn Finanzdienste/Freizeit als
 Repository an der Aufgabe hängt – das stellt nur Tobi in claude.ai bei der

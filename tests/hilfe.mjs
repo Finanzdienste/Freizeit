@@ -172,6 +172,42 @@ export function testIdeen(mehr = {}) {
 }
 
 /**
+ * Naturziele für die Karte: ein Wald (gut mit der Bahn), eine Heide (besser
+ * mit dem Auto), ein winziges Moor, ein Strand, den der Katalog als Idee
+ * kennt (`idee`), und ein Weg aus zwei Stücken.
+ */
+export function testNatur(mehr = {}) {
+  const kasten = (lat, lon, hoch, breit) => [[lat, lon], [lat + hoch, lon], [lat + hoch, lon + breit], [lat, lon + breit]];
+  return {
+    version: 1,
+    stand: '2026-10-27',
+    gebiete: [
+      {
+        id: 'nordwald', name: 'Nordwald', art: 'wald', text: 'Buchen, ein Rundweg und ein Aussichtsturm.', dauer: 'halbtags', link: 'https://example.org/nordwald',
+        bahn: 60, halt: 'Nordwald Süd', auto: 25, start: [53.64, 10.06], punkt: [53.655, 10.065], flaeche: [kasten(53.64, 10.04, 0.03, 0.05)],
+      },
+      {
+        id: 'fernheide', name: 'Fernheide', art: 'heide', text: 'Im August blüht sie lila.', dauer: 'ganztags', wo: 'ausflug', kostet: true,
+        auto: 55, start: [53.45, 9.92], flaeche: [kasten(53.45, 9.9, 0.03, 0.05), kasten(53.49, 9.9, 0.01, 0.02)],
+      },
+      {
+        id: 'kleinmoor', name: 'Kleines Moor', art: 'moor', text: 'Ein Bohlensteg, sonst nichts.', dauer: 'kurz',
+        bahn: 30, halt: 'Moorweg', auto: 15, start: [53.52, 10.12], flaeche: [kasten(53.52, 10.12, 0.002, 0.003)],
+      },
+      {
+        id: 'strand', name: 'Ostseestrand', art: 'wasser', idee: 'timmendorf', dauer: 'ganztags', wo: 'ausflug',
+        bahn: 90, halt: 'Strand', auto: 60, start: [53.995, 10.78], linie: [[[53.99, 10.78], [54.0, 10.8], [54.02, 10.76]]],
+      },
+      {
+        id: 'bachweg', name: 'Bachweg', art: 'wasser', text: 'Am Bach entlang bis zum See.', dauer: 'kurz',
+        bahn: 10, halt: 'Bach', auto: 10, start: [53.57, 10.07], linie: [[[53.57, 10.07], [53.575, 10.09], [53.58, 10.11]], [[53.581, 10.115], [53.585, 10.12]]],
+      },
+    ],
+    ...mehr,
+  };
+}
+
+/**
  * Der Server für den gemeinsamen Plan, nachgebaut nach supabase/gemeinsam.sql:
  * dieselben Funktionen, dieselben Rollen und Fehlermeldungen, Räume nach
  * Code. Wer den Raum mit Schlüssel anlegt, ist Gastgeber und sieht alles; die
@@ -433,6 +469,7 @@ export function fakeServer() {
  * @param {string} [o.zeit]           feste Uhrzeit „10:00“
  * @param {object|null} [o.programm]  Testdaten, null = Datei fehlt (404)
  * @param {object|null} [o.ideen]     Ideen-Katalog, null = Datei fehlt (404)
+ * @param {object|null} [o.natur]     Naturziele der Karte, null = Datei fehlt (404)
  * @param {object} [o.stand]          gespeicherter Stand vor dem Öffnen
  * @param {object} [o.server]         gemeinsamer Plan (fakeServer()), sonst ein eigener
  * @param {string} [o.ua]             anderer User-Agent (z. B. IPHONE)
@@ -444,7 +481,7 @@ export function fakeServer() {
  * @param {boolean} [o.touch]         ein Gerät mit Touch (Wischen im Programm)
  */
 export async function oeffne({
-  tag = MO, zeit = '10:00', programm = testProgramm(), ideen = testIdeen(), filme = testFilme(), ortsbilder = null, stand = null, server = fakeServer(), ua = '', hash = '',
+  tag = MO, zeit = '10:00', programm = testProgramm(), ideen = testIdeen(), filme = testFilme(), natur = testNatur(), ortsbilder = null, stand = null, server = fakeServer(), ua = '', hash = '',
   viewport = { width: 390, height: 844 }, browser: geteilt = null, scale = 1, push = '', touch = false,
 } = {}) {
   const browser = geteilt || await starteBrowser();
@@ -456,7 +493,7 @@ export async function oeffne({
   await ctx.addInitScript(uhrStellen);
   if (push) await ctx.addInitScript(pushAttrappe, push);
   const daten = {
-    programm, ideen, filme, ortsbilder,
+    programm, ideen, filme, natur, ortsbilder,
   };
   await ctx.route('**/daten/programm.json', (route) => {
     if (daten.programm === null || daten.programm === undefined) return route.fulfill({ status: 404, body: 'fehlt' });
@@ -470,6 +507,9 @@ export async function oeffne({
     if (daten.filme === null || daten.filme === undefined) return route.fulfill({ status: 404, body: 'fehlt' });
     return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(daten.filme) });
   });
+  await ctx.route('**/daten/natur.json', (route) => (daten.natur
+    ? route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(daten.natur) })
+    : route.fulfill({ status: 404, body: 'fehlt' })));
   // Fotos der Orte: ohne Angabe gibt es keine (404) – die Karten zeigen Motive. Bilddateien: ein Pixel, „kaputt-“ fehlt.
   await ctx.route('**/daten/ortsbilder.json', (route) => (daten.ortsbilder
     ? route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(daten.ortsbilder) })

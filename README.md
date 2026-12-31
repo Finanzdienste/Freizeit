@@ -17,7 +17,7 @@ Vier Reiter unten – welche davon dort stehen, wählt man unter Einstellungen �
 | Reiter | Inhalt |
 | --- | --- |
 | **Programm** | Drei Ansichten, der gewählte Tag gilt in allen; blättern mit ‹ ›, „Heute“ oder Wischen. **Tag** (Vorgabe) – oben die Tagesleiste (die sieben Tage der Woche mit der Zahl der Termine und Punkten, wer Bock hat; ein Tipp wählt den Tag), dann Wetter, Feiertag, Tipp und 21:30-Hinweis, „Deine Zeit“ (Zeitstreifen 7–24 Uhr: belegt schraffiert, Haken als Marker), Eingeplantes und alle Termine nach Tageszeit (Den ganzen Tag, Vormittag, Nachmittag, Abend), zuletzt „Läuft heute“; **Woche** – eine Karte je Tag mit Wetter, kleinem Zeitstreifen, Zahl der Termine, Haken, Eingeplantem und Konzerten der eigenen Künstler, dem Tipp; dazu „Diese Woche“ (Highlights, Gut zu wissen), „Läuft diese Woche“ und die Hinweise; **Monat** – das Blatt mit Zahlen, Bock-Punkten, ♫ und Feiertagen, ein Tipp wählt den Tag (darunter seine Karte), ein zweiter öffnet ihn; dazu die Konzerte der eigenen Künstler im Monat. Vergangenes steht nirgends: Es geht ab heute los, und heute fehlt, was schon zu Ende ist. Nach dem Ende des Programms nur noch Konzerte der eigenen Künstler und Eingeplantes. Ganz unten, in allen drei Ansichten: **Was immer geht** – alles ohne Termin: Eingeplantes, „Wollen wir mal“ (Ideen mit Bock), „Tut dir gut“, eigene Ideen, der Katalog nach Kategorien, jede Idee zum Abhaken („Gemacht“); mit eigenem Filter (Wirkung, Rahmen, nur Neues) |
-| **Karte** | OpenStreetMap, ein Marker je Ort (nahe zu Haufen zusammengefasst), oben der Zeitraum (Heute bis Alles) und derselbe Filter wie im Programm, dazu „Nur mit Bock“ und „Orte aus Ideen zeigen“. Beim Gastgeber auch, wer ihm seinen Standort teilt |
+| **Karte** | OpenStreetMap, ein Marker je Ort (nahe zu Haufen zusammengefasst), oben der Zeitraum (Heute bis Alles) und derselbe Filter wie im Programm, dazu „Nur mit Bock“ und „Orte aus Ideen zeigen“. Der Knopf **Natur** blendet Wälder, Heiden, Moore und Gewässer bis etwa eine Stunde entfernt ein und aus. Beim Gastgeber auch, wer ihm seinen Standort teilt |
 | **Wir** | Der gemeinsame Plan: oben die Leute, eine Zeile Stand und – beim Gastgeber – „Einladen“. Beim Gastgeber „Wo sie sind“ (nur, wer seinen Standort teilt) und der Überblick: Zusammen, Wollen mit dir, Ohne dich, Pro Person, Deine Haken. Bei den Eingeladenen: Du und Tobi, Tobi hat Bock auf, Deine Haken. Leere Abschnitte stehen nicht da. Ohne Plan die eigene Bock-Liste und der Weg in einen Plan |
 | **Einstellungen** | Der Reiter ganz rechts, immer da (Adresse `#einstellungen`): **Reiter unten** (Programm, Karte, Wir je an oder aus), **Darstellung** (Automatisch, Hell, Dunkel – für dieses Gerät), **Mein Standort**, **Standort teilen** (nur Eingeladene), **Mitteilungen** (nur der Gastgeber), **Gemeinsamer Plan** (Abgleich, Name ändern, Weiteres Gerät, So geht's, Verlassen bzw. Auflösen), **Bildschirmzeit** (nur, wenn Tobis Widget verbunden ist – siehe „Bildschirmzeit fürs Widget“), **App** (Installieren, Stand des Programms und des Katalogs, Hinweise zu den Daten) |
 
@@ -30,6 +30,7 @@ Vier Reiter unten – welche davon dort stehen, wählt man unter Einstellungen �
 | filtern (Art, Regionen – auch mehrere zugleich –, Umkreis, Kategorie, kostenlos, Mo–Fr ab 15:30, Bis 21:30 …) | Knopf **Filter** oben im Programm und auf der Karte – das Blatt von unten; was gewählt ist, steht als Chip daneben (✕ nimmt es weg, ab zwei Chips „Alle zeigen“). „Was immer geht“ hat seinen eigenen Filter-Knopf |
 | zwischen Tag, Woche und Monat wechseln, blättern | oben im Programm: **Tag · Woche · Monat** und daneben **Heute** (immer an derselben Stelle, ausgegraut, wenn man schon bei heute ist), darunter ‹ › – oder nach links/rechts wischen. Neben den Pfeilen taucht nichts auf, damit man beim schnellen Weitertippen nicht aus Versehen zurückspringt |
 | Ideen ohne Termin, abhaken, was man schon gemacht hat, eigene Ideen, „Tut dir gut“ | im Programm ganz unten: **Was immer geht** |
+| wohin ins Grüne: Wald, Heide, Moor, Wasser | **Karte** – die farbigen Flächen und Wege; antippen zeigt Weg, Bock und Route. Der Knopf **Natur** blendet sie aus und ein |
 | etwas, das über Wochen läuft (Winterzauber, Ausstellung), für einen Tag einplanen | im Programm „Läuft heute“ bzw. „Läuft diese Woche“: Karte aufklappen → **Einplanen** |
 | nur Online & TV sehen – oder gerade nicht | Filter → **Art**: Alles · Vor Ort · Online & TV |
 | auch sehen, was erst nach 21:30 endet | Filter → **Wann** → „Bis 21:30“ aus – oder beim Tag in der Zeile „21:30“ auf **Zeigen** |
@@ -224,7 +225,33 @@ Idee gibt es, solange jemand Bock darauf hat.
 
 Schlüssel der Bock-Haken: `i:<id>` Idee aus dem Katalog (dieselben
 Kennungen wie früher „Geht immer“), `e:<zufall>` eigene Idee,
-`p:<tag>:<Schlüssel der Idee>` eingeplant.
+`p:<tag>:<Schlüssel der Idee>` eingeplant. Naturziele der Karte: `i:<idee>`
+oder `i:<id>` aus `daten/natur.json`.
+
+### Natur auf der Karte
+
+Auf der Karte liegen unter den Markern rund 90 Naturziele, die von Wandsbek
+aus höchstens eine Stunde entfernt sind – mit Bus & Bahn oder mit dem Auto.
+Flächen und Wege in vier Farben: Wald & Park, Heide & Dünen, Moor & Wiesen,
+Wasser & Ufer. **Durchgezogen** heißt gut mit Bus & Bahn (bis 70 Minuten samt
+Fußweg), **gestrichelt** besser mit dem Auto. Der Knopf **Natur** oben auf der
+Karte blendet alles aus und ein (`karteNatur`, auf dem Gerät gemerkt; an, bis
+man es ausschaltet), daneben steht, welche Farbe was ist.
+
+Ein Tipp öffnet das Schild des Ziels: ein Satz dazu, der Weg ab Wandsbek,
+**Bock**, **Gemacht** und die **Route in Google Maps** – von da, wo man gerade
+ist, zum Einstieg, je nach Ziel mit Bus & Bahn oder mit dem Auto. Worauf
+jemand Bock hat, trägt ein Herz in seiner Farbe; Abgehaktes ist blass und
+trägt einen Haken. Was beim gezeigten Zoom zu klein ist, bekommt einen Punkt
+dazu; nah heran wird die Füllung blass, damit die Wanderwege der Karte zu
+sehen sind. Zeitraum und Filter gelten hier nicht, nur „Nur mit Bock“.
+
+Jedes Ziel ist zugleich eine Idee (`js/natur.js`). Kennt der Katalog es schon,
+ist es dieselbe – mit deren Titel, Text und Haken. Die anderen stehen nicht
+unter „Was immer geht“, denn den Katalog pflegt man von Hand; mit Bock
+erscheinen sie unter „Wollen wir mal“ und lassen sich dort einplanen und
+teilen. Ein geteilter Link öffnet die Karte beim Ziel. Die Daten:
+`daten/natur.json` (unten).
 
 ### IMDb Top 250
 
@@ -800,6 +827,30 @@ nicht kennt, zeigt „Was immer geht“ es trotzdem.
 | `hohwacht` | `true`, wenn sie zu einem Besuch in Hohwacht passt |
 | `link` · `orte` | Info-Link; Orte mit `name`, `teil` (Stadtteil), `geo`, `link`, `info` |
 
+### `daten/natur.json`
+
+Die Naturziele der Karte, von Hand gepflegt – kein Lauf fasst sie an. Oben
+`version`, `stand`, `quelle` (OpenStreetMap und die Lizenz ODbL, unter der auch
+diese Datei steht) und `ab`; je Ziel eine Zeile in `gebiete`, große Flächen
+zuerst, damit kleine obenauf liegen:
+
+| Feld | Inhalt |
+| --- | --- |
+| `id` · `name` | Kennung (nie ändern, daran hängen Bock und „Gemacht“) und Name |
+| `art` | `wald`, `heide`, `moor` oder `wasser` |
+| `idee` | `id` der Idee in `daten/ideen.json`, wenn der Katalog das Ziel schon kennt – dann ohne die nächste Zeile |
+| `text` · `dauer` · `wo` · `kostet` · `link` | wie bei den Ideen: ein Satz (bis 200 Zeichen), `kurz`, `halbtags` oder `ganztags`, `ausflug` außerhalb Hamburgs, `true` bei Eintritt, Info-Link |
+| `auto` · `bahn` · `halt` | Minuten ab Wandsbek und die Haltestelle; eins von beiden höchstens 60. Ohne `bahn` gibt es keine brauchbare Verbindung |
+| `start` | der Einstieg, zu dem die Route führt: nahe der Haltestelle oder der Parkplatz |
+| `flaeche` · `punkt` | Umrisse, je eine Liste von `[Breite, Länge]`, und ein Punkt, der sicher darin liegt |
+| `linie` | statt der Fläche: ein Weg, aus einem oder mehreren Stücken |
+
+Umrisse und Wege stammen aus OpenStreetMap, vereinfacht auf etwa 120 kB für
+alle. Die Zeiten sind Richtwerte, auf fünf Minuten gerundet: Bus & Bahn an
+einem Samstag samt Weg zum Bahnhof und zum ersten Weg im Gebiet (Transitous),
+das Auto mit fünf Minuten fürs Parken (OSRM). Sie gelten ab Wandsbek, nicht ab
+einer Adresse – das Repo ist öffentlich.
+
 ### Fotos der Orte
 
 `werkzeug/ortsbilder.py` sucht für jeden Ort im Programm (mit Koordinaten,
@@ -843,7 +894,10 @@ Kopf, Tagesleiste, Abschnitte und Kästen bleiben ruhig.
   Lesung, Comedy), Hapag-Orange (Markt, Fest, Essen), Deichgrün (Sport,
   Natur), Patina (Ausstellung, Führung, Kultur), Kinoviolett (Kino, Filme),
   Schiefer (der Rest) –, aber nur dort. Im Monat färbt sich jedes Feld nach
-  der Zahl seiner Termine (`--dichte`, im Verhältnis zum vollsten Tag).
+  der Zahl seiner Termine (`--dichte`, im Verhältnis zum vollsten Tag). Die
+  vier Farben der Naturziele auf der Karte (`--natur-…`) sind so gewählt, dass
+  man sie auch mit Rot-Grün-Schwäche unterscheidet, hell wie dunkel; der Name
+  der Gruppe steht am Schild immer dabei.
 - **Schrift:** Archivo, eine variable Grotesk mit Breiten- und Gewichtsachse
   (`schrift/`, SIL Open Font License, `schrift/OFL.txt`; Latin im
   Offline-Vorrat, Latin Extended lädt nur bei Bedarf). Schmal und fett
@@ -896,8 +950,10 @@ Widget“), und der Worker räumt nur seine eigenen Vorräte weg.
 | `js/app.js` | Einstieg, Reiter, Knöpfe, Abgleich, Service Worker |
 | `js/zeit.js` | Datum, Uhrzeit, Wochen und Monate, beide Zeitregeln |
 | `js/filter.js` | Filter, was an einem Tag steht, was gerade läuft, Score, Abwechslung und Reihenfolge (`rang`) |
-| `js/daten.js` | Laden und Prüfen von `daten/programm.json`, Laden des Ideen-Katalogs |
+| `js/daten.js` | Laden und Prüfen von `daten/programm.json`, Laden des Ideen-Katalogs und der Zusätze (Filme, Naturziele, Ortsfotos) |
 | `js/ideen.js` | Ideen: Katalog prüfen, eigene und eingeplante Ideen, Filter, Saison, „Tut dir gut“ |
+| `js/natur.js` | Naturziele der Karte: `daten/natur.json` prüfen, die Ideen dazu, der Weg ab Wandsbek |
+| `js/ansicht-natur.js` | sie auf der Karte: Flächen und Wege, der Knopf „Natur“ mit Legende, das Schild, Herz und Haken |
 | `js/karte.js` | Einträge bauen und als Karte zeichnen – mit Uhrzeit als Ticket mit Abriss (Bock, „in 25 Min“/„läuft“, wer hat Bock) |
 | `js/teilen.js` | WhatsApp-Nachricht mit dem Link in die App, Google-Kalender-Link, .ics |
 | `js/darstellung.js` | Darstellung Automatisch/Hell/Dunkel: merken, `html[data-schema]` und die Farbe der Browserleiste setzen |
@@ -990,6 +1046,7 @@ nimmt `FREIZEIT_CHROMIUM=<Pfad zum Browser>` dieses statt Playwrights eigenem.
 | `test-online.mjs` | Online & TV: Sender statt Ort, 21:30 nach Beginn, Filter „Art“, Umkreis und Entfernung, Monat und Tag, WhatsApp und Kalender, Schnappschuss, Landkarte |
 | `test-kalender.mjs` | Monat (Zahlen, Bock-Punkte, ♫, wählen und öffnen, Konzerte im Monat), ein Haken im Zeitstreifen, im Monat und in der Woche, Filter in allen Ansichten, Monate nach dem Programm |
 | `test-landkarte.mjs` | Marker, Zeitraum, „Nur mit Bock“, Online & TV gezählt statt gezeigt, Liste am Marker, Haken aus der Karte |
+| `test-natur.mjs` | die Naturziele der Karte: kaputte Einträge, der Weg, Farben, gestrichelt, Punkt für Kleines, das Schild (Bock, „Gemacht“, Route), aus und ein (auch nach dem Neuladen), „Nur mit Bock“, Ziele aus dem Katalog, Zoom, Tastatur, ein geteilter Link, ohne Datei, Kims Bock |
 | `test-wir.mjs` | der gemeinsame Plan: Tobi lädt ein, Kim (iPhone) und Jo wählen mit/ohne Tobi und sehen einander nicht, „Konzerte mit Tobi“ oben in „Wir“, Tobis Überblick, zuletzt in der App (Öffnen und Zurückkommen, nicht der Abgleich; Server ohne `freizeit_offen`), offline, weiteres Gerät, Herausnehmen, Verlassen, Auflösen, ein Plan aus der ersten Fassung, fremder Text |
 | `test-filme.mjs` | IMDb Top 250: die Tür, die Seite `#filme`, Suche, Genre, Auswahl, Aufklappen, Bock – allein und im Plan („Mit Tobi gucken“, „Mit dir“), die Zeile in „Wir“ und zurück |
 | `test-gestaltung.mjs` | die Gestaltung: Tickets mit Abriss, Umbruch langer Zeiten, „in 30 Min“/„läuft“ (auch bei weiterlaufender Uhr ohne Neuzeichnen), Bock im Abriss leuchtet, Wetter mit Zeichen, Zeichen der Tageszeiten, Monat nach Dichte, Motive der Ideen-Kategorien, die Schrift, Darstellung Automatisch/Hell/Dunkel samt Neuladen |
@@ -998,9 +1055,9 @@ nimmt `FREIZEIT_CHROMIUM=<Pfad zum Browser>` dieses statt Playwrights eigenem.
 | `test-laufend.mjs` | Laufendes für einen Tag einplanen: „Einplanen“ erst aufgeklappt, Vorschlag (angesehener Tag, in der Woche ihr Samstag), nur solange es läuft, Sprung zum Tag mit Meldung, „Eingeplant“ mit Uhrzeit, Zeiten in der Beschreibung, Kalender, Rückgängig |
 | `test-ideen.mjs` | „Was immer geht“: Katalog, eigener Filter nach Wirkung, Saison, Bock (der Knopf bleibt unter dem Finger), Einplanen (Tag, Monat), Abhaken mit „Gemacht“ und „Nur Neues“, auch mit einem Stand von vorher, Wie war's? und „Tut dir gut“, eigene Ideen im Plan, Einplanen mit/ohne Gastgeber, fremder Text, Ideen auf der Karte und der Sprung zurück |
 | `test-teilen.mjs` | WhatsApp, Google Kalender, .ics – auch für Eingeplantes |
-| `test-offline.mjs` | Offline-Vorrat, App ohne Netz – auch der Link aus einer Mitteilung und eine Idee abhaken |
+| `test-offline.mjs` | Offline-Vorrat, App ohne Netz – auch der Link aus einer Mitteilung, eine Idee abhaken und die Naturziele der Karte |
 | `test-update.mjs` | Updates mit echtem Service Worker: von einem alter Bauart, auf die nächste Fassung, eine halbe Auslieferung, ein weggeräumter Vorrat, ohne Netz, eine Fassung, die nicht anläuft; das Programm zieht mit um. Der gemeinsame Teil `update-probe.mjs` ist in Meine Apps, Workout, Boxenstopp, Freizeit und Body Check dieselbe Datei |
-| `test-daten.mjs` | `daten/programm.json` (auch Online & TV: `online` mit `ONL`, ohne `geo`), `daten/ideen.json`, `daten/filme.json` und `daten/orte.json` – mit `FREIZEIT_DATEN=<ordner>` einen anderen Ordner, etwa einen zusammengeführten Lauf vor dem Kopieren |
+| `test-daten.mjs` | `daten/programm.json` (auch Online & TV: `online` mit `ONL`, ohne `geo`), `daten/ideen.json`, `daten/natur.json`, `daten/filme.json` und `daten/orte.json` – mit `FREIZEIT_DATEN=<ordner>` einen anderen Ordner, etwa einen zusammengeführten Lauf vor dem Kopieren |
 | `test-zeiten.mjs` | Zeiten des Gastgebers: an den Karten (frei/verplant – nach dem echten Ende, auch bei langen Terminen), in Woche und Tag als schraffierte Blöcke mit Satz, nirgends als Eintrag |
 | `test-zeiten-rechnen.mjs` | Blöcke je Woche: Zeitzone, Mitternacht, Wochenwechsel, Zeitumstellung |
 | `test-zeiten-senden.mjs` | das Werkzeug gegen einen nachgebauten Server |

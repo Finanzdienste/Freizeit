@@ -60,6 +60,8 @@ const LEER = () => ({
   // Karte: Orte aus den Ideen dazu; nur, worauf jemand Bock hat
   karteIdeen: false,
   karteBock: false,
+  // Karte: die Naturziele (natur.js) – an, bis man sie ausblendet
+  karteNatur: true,
   // Programm: zuletzt gewählte Ansicht (tag, woche, monat; ein altes „liste“ öffnet als Tag)
   programmAnsicht: 'tag',
   // Reiter, die unten nicht stehen sollen (Einstellungen → Reiter unten); leer: alle da

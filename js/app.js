@@ -30,7 +30,7 @@ import {
 } from './filter.js';
 import { programmAnsicht, programmZahl, ANSICHTEN } from './ansicht-programm.js';
 import {
-  landkarteGeruest, landkarteZeichnen, landkarteAuffrischen, personAufKarte, karteKopf, kartenZahl, ZEITRAEUME,
+  landkarteGeruest, landkarteZeichnen, landkarteAuffrischen, personAufKarte, naturAufKarte, karteKopf, kartenZahl, ZEITRAEUME,
 } from './ansicht-landkarte.js';
 import {
   wasImmerGeht, ideeAnker, ideenZahl, planSpanne, meldungBox,
@@ -39,6 +39,7 @@ import {
   filmeAnsicht, filmeTuer, filmListeNeu, filmAnker,
 } from './ansicht-filme.js';
 import { filmEintraege } from './filme.js';
+import { naturIdeen } from './natur.js';
 import { wirAnsicht, vorbei } from './ansicht-wir.js';
 import { einstellungenAnsicht, bildschirmzeitTeil, teilenTeil } from './ansicht-einstellungen.js';
 import { teilenZeile, teilenHinweis } from './ansicht-teilen.js';
@@ -91,9 +92,9 @@ let linkZiel = null;
 const $ = (s) => document.querySelector(s);
 
 let daten = {
-  programm: null, ideen: null, ideenStand: '', fehler: [],
+  programm: null, ideen: null, ideenStand: '', natur: null, fehler: [],
 };
-let ideenListe = []; // Katalog und Ausflugsziele aus dem Programm (ideen.js, alleIdeen)
+let ideenListe = []; // Katalog, Ausflugsziele aus dem Programm (ideen.js, alleIdeen) und die Naturziele der Karte (natur.js)
 let geladen = false;
 let reiter = 'programm';
 // Programm: die Ansicht (tag, woche, monat) und der gewählte Tag – die Woche
@@ -231,6 +232,9 @@ function blaetternMit(richtung, aendern) {
   aendern();
 }
 
+/** Marker, Naturziele und Leute auf der Karte – sie selbst bleibt stehen, mit Ausschnitt und Zoom. */
+const karteZeichnen = () => landkarteZeichnen(daten.programm, aktuell(), heute(), raum, ideenListe, daten.natur || []);
+
 function zeichnen({ nachOben = false, behalteScroll = false } = {}) {
   const st = aktuell();
   const h = heute();
@@ -246,12 +250,12 @@ function zeichnen({ nachOben = false, behalteScroll = false } = {}) {
       p: daten.programm, ideenStand: daten.ideenStand, datenFehler: daten.fehler, installierbar: Boolean(installEreignis), bildschirmzeit: bildschirmzeitStand(),
     });
   } else if (!geladen) html = LADEN;
-  else if (reiter === 'karte') html = landkarteGeruest(st, raum);
+  else if (reiter === 'karte') html = landkarteGeruest(st, raum, Boolean(daten.natur));
   else if (reiter === 'wir') html = wirAnsicht(daten.programm, [...ideenListe, ...filmListe], st, h, ui);
   else if (uiFilme.offen) html = filmeAnsicht(filmListe, filmInfo, st, uiFilme);
   else html = programmAnsicht(daten.programm, st, h, { ...prog, planen: uiIdeen.planen, planFehler: uiIdeen.planFehler, meldung: uiIdeen.meldung, hinweis: teilenHinweis(st.gemeinsam) }) + wasImmerGeht(ideenListe, Boolean(daten.ideen), st, h, uiIdeen, filmeTuer(filmListe));
   $('#ansicht').innerHTML = bildschirmzeitHinweisHtml() + html;
-  if (geladen && reiter === 'karte') landkarteZeichnen(daten.programm, st, h, raum, ideenListe);
+  if (geladen && reiter === 'karte') karteZeichnen();
   if (reiter === 'wir' && st.gemeinsam) {
     const neu = neuesterAndererHaken();
     if (neu && neu !== st.gesehen.andere) {
@@ -335,7 +339,7 @@ function zeitAuffrischen() {
   if (ideenFormularOffen() || wirEingabeOffen() || blattArt() || uiFilme.offen) return;
   if (reiter === 'karte') {
     // Die Karte nur auffrischen, nicht neu aufbauen – Ausschnitt und Zoom bleiben.
-    landkarteZeichnen(daten.programm, aktuell(), heute(), raum, ideenListe);
+    karteZeichnen();
     zeitMarkeZuletzt = zeitMarke();
   } else if (reiter === 'programm' || reiter === 'wir') zeichnen({ behalteScroll: true });
 }
@@ -540,7 +544,7 @@ function filterGeaendert() {
   if (reiter === 'karte') {
     const kopf = $('#karte-kopf');
     if (kopf) kopf.innerHTML = karteKopf(aktuell(), raum);
-    landkarteZeichnen(daten.programm, aktuell(), heute(), raum, ideenListe);
+    karteZeichnen();
     blattAuffrischen();
   } else {
     zeichnen({ behalteScroll: true });
@@ -658,6 +662,13 @@ function aktion(name, z) {
     case 'karte-ideen':
       st.karteIdeen = !st.karteIdeen;
       filterGeaendert();
+      break;
+    case 'karte-natur':
+      // Kein Filter: Die Marker bleiben, wie sie sind – nur die Naturziele gehen an oder aus.
+      st.karteNatur = !st.karteNatur;
+      speichern();
+      z.setAttribute('aria-pressed', String(st.karteNatur));
+      landkarteAuffrischen(st);
       break;
     case 'saison-alle':
       uiIdeen.saisonAlle = !uiIdeen.saisonAlle;
@@ -1028,7 +1039,11 @@ function ideenAktion(name, z) {
       abhaken(z.dataset.idee, an, h);
       if (an && typeof navigator.vibrate === 'function') navigator.vibrate(12);
       if (!an) uiIdeen.bewerten = '';
-      zeichnenBei(stelleVon(z));
+      if (reiter === 'karte') {
+        // Am Schild eines Naturziels: nur der Knopf und die Fläche – das Schild bleibt offen.
+        z.setAttribute('aria-pressed', String(an));
+        landkarteAuffrischen(st);
+      } else zeichnenBei(stelleVon(z));
       break;
     }
     case 'gemacht': {
@@ -1089,9 +1104,20 @@ function ideenFilterUmschalten(wahl) {
   filterGeaendert();
 }
 
-/** Aus der Karte zu einer Idee: ins Programm, „Was immer geht“, Kategorie auf, hinscrollen. */
+/**
+ * Zu einer Idee (aus der Karte, aus „Wir“, aus einem Link): ins Programm, „Was immer geht“, Kategorie auf,
+ * hinscrollen – oder zu ihrer Fläche auf der Karte, wenn sie nur dort steht (natur.js).
+ */
 function zuIdee(schluessel) {
   const x = ideenListe.find((i) => i.schluessel === schluessel);
+  if (x && x.nurKarte) {
+    // Was die Fläche verdeckte, geht dafür an oder aus.
+    Object.assign(aktuell(), { karteNatur: true, karteBock: false });
+    speichern();
+    naturAufKarte(schluessel);
+    wechseln('karte');
+    return;
+  }
   if (x) uiIdeen.offen.add(x.kat);
   // Eigene Ideen (e:…) stehen unter „Eigene Ideen“ – fehlt der Anker (Filter), dann „Was immer geht“.
   springeZu = x || schluessel.startsWith('e:') ? ideeAnker(schluessel) : 'was-immer-geht';
@@ -1299,7 +1325,7 @@ document.addEventListener('change', (ev) => {
   if (ev.target.id === 'f-kategorie') st.filter.kategorie = ev.target.value;
   else if (ev.target.id === 'k-raum') {
     if (ZEITRAEUME.some(([k]) => k === ev.target.value)) raum = ev.target.value;
-    landkarteZeichnen(daten.programm, st, heute(), raum, ideenListe);
+    karteZeichnen();
     return;
   } else return;
   filterGeaendert();
@@ -1504,7 +1530,7 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', (
 // Die Fassung dieses Codes – dieselbe wie VERSION in sw.js und oben in
 // index.html (tests/test-offline.mjs vergleicht alle drei). Daran erkennt der
 // Service Worker, dass Seite und Code zusammengehören.
-const FASSUNG = 'v54';
+const FASSUNG = 'v55';
 
 // Offline-Betrieb, nur über http(s). Nach einer neuen Fassung einmal neu
 // laden – aber nur, wenn vorher schon der eigene Worker die Seite hatte (beim
@@ -1542,7 +1568,8 @@ geoeffnet();
 ladeAlles().then((d) => {
   daten = d;
   ortsbilderSetzen(d.ortsbilder);
-  ideenListe = alleIdeen(d.ideen || [], d.programm);
+  const katalog = alleIdeen(d.ideen || [], d.programm);
+  ideenListe = [...katalog, ...naturIdeen(d.natur || [], katalog)];
   filmListe = filmEintraege(d.filme);
   filmInfo = { stand: d.filme ? d.filme.stand : '', quelle: d.filme ? d.filme.quelle : '' };
   geladen = true;

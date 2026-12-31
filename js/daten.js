@@ -1,6 +1,7 @@
 /*
  * Die Daten der App: daten/programm.json, geschrieben vom Monatslauf, und
- * der Ideen-Katalog daten/ideen.json (von Hand gepflegt, geprüft in ideen.js).
+ * der Ideen-Katalog daten/ideen.json (von Hand gepflegt, geprüft in ideen.js);
+ * als Zusätze die Filmliste, die Naturziele (natur.js) und die Ortsfotos.
  *
  * Das Format steht in README.md. Hier wird nur geladen und so weit geprüft,
  * dass ein kaputter Lauf die App nicht leer zurücklässt: Was nicht passt,
@@ -12,6 +13,7 @@
 import { sichererLink, AUSGEBLENDET } from './text.js';
 import { ideenBereinigen } from './ideen.js';
 import { filmeBereinigen } from './filme.js';
+import { naturBereinigen } from './natur.js';
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -69,7 +71,7 @@ export function programmBereinigen(roh, fehler = []) {
 export async function ladeAlles() {
   const fehler = [];
   let ideenStand = '';
-  const [programm, ideen, filme, ortsbilder] = await Promise.all([
+  const [programm, ideen, filme, natur, ortsbilder] = await Promise.all([
     holen('daten/programm.json').then((roh) => programmBereinigen(roh, fehler))
       .catch((e) => { fehler.push(`Programm nicht geladen (${e.message})`); return null; }),
     holen('daten/ideen.json').then((roh) => {
@@ -78,10 +80,12 @@ export async function ladeAlles() {
     }).catch((e) => { fehler.push(`Ideen nicht geladen (${e.message})`); return null; }),
     // Die Filmliste ist ein Zusatz: Fehlt sie, fehlt nur die Tür bei „Was immer geht“.
     holen('daten/filme.json').then((roh) => filmeBereinigen(roh, fehler)).catch(() => null),
+    // Die Naturziele: auch ein Zusatz – ohne sie hat die Karte den Knopf „Natur“ nicht.
+    holen('daten/natur.json').then((roh) => naturBereinigen(roh, fehler)).catch(() => null),
     // Fotos der Orte: ein Zusatz – ohne sie zeigen die Karten Motive (bilder.js prüft den Inhalt).
     holen('daten/ortsbilder.json').catch(() => null),
   ]);
   return {
-    programm, ideen, ideenStand, filme, ortsbilder, fehler,
+    programm, ideen, ideenStand, filme, natur, ortsbilder, fehler,
   };
 }

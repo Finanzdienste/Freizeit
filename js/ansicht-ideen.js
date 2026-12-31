@@ -123,6 +123,8 @@ const marke = (t, art) => `<span class="marke ${art}">${esc(t)}</span>`;
 
 /** Der Kreis am Knopf „Gemacht“: leer, abgehakt gefüllt – gleich breit, damit beim Abhaken nichts springt. */
 const HAKEN = '<svg class="haken" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m7.9 12.4 2.8 2.8 5.4-5.7"/></svg>';
+/** „Gemacht“ – hier und auf der Karte (ansicht-natur.js); getippt wird in app.js, abhaken. */
+export const gemachtKnopf = (schluessel, bereich) => `<button type="button" class="knopf gemacht" data-aktion="abhaken" data-idee="${esc(schluessel)}" data-bereich="${bereich}" aria-pressed="${istAbgehakt(schluessel)}">${HAKEN}<span>Gemacht</span></button>`;
 
 /** Eine Idee als Karte. `bereich` sagt, in welchem Abschnitt sie steht. */
 export function ideeKarte(x, ctx, bereich) {
@@ -183,7 +185,7 @@ export function ideeKarte(x, ctx, bereich) {
     <div class="aktionen">
       ${bockKnopf(x)}
       <button type="button" class="knopf" data-aktion="planen" data-idee="${esc(x.schluessel)}" data-bereich="${bereich}" aria-expanded="${ui.planen === hier}">Einplanen</button>
-      <button type="button" class="knopf gemacht" data-aktion="abhaken" data-idee="${esc(x.schluessel)}" data-bereich="${bereich}" aria-pressed="${gemacht}">${HAKEN}<span>Gemacht</span></button>
+      ${gemachtKnopf(x.schluessel, bereich)}
       ${gemacht ? `<button type="button" class="knopf mehr" data-aktion="gemacht" data-idee="${esc(x.schluessel)}" data-bereich="${bereich}" aria-expanded="${ui.bewerten === hier}">Wie war's?</button>` : ''}
       ${x.link ? `<a class="quelle mehr" href="${esc(x.link)}" target="_blank" rel="noopener">Info</a>` : ''}
     </div>
@@ -245,7 +247,8 @@ function katalog(alle, st, heute, ui) {
   const vorher = ui.vorher || new Set(Object.keys(st.abgehakt));
   const neu = (x) => !vorher.has(x.schluessel);
   const ordnen = (liste) => [...liste.filter(neu), ...(f.neues ? [] : liste.filter((x) => !neu(x)))];
-  const passend = alle.filter((x) => passtIdee(x, f));
+  // Naturziele, die nur auf der Karte stehen (natur.js), gehören nicht in den Katalog.
+  const passend = alle.filter((x) => !x.nurKarte && passtIdee(x, f));
   const jetzt = ui.saisonAlle ? passend : passend.filter((x) => inSaison(x, Number(heute.slice(5, 7))));
   const meine = eigeneIdeen(st).filter((x) => passtIdee(x, f));
   const zeigen = ordnen(jetzt);

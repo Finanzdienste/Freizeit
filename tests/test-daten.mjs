@@ -3,7 +3,8 @@
  *
  * Ohne Browser und ohne Server, ohne npm ci. Der Monatslauf schreibt
  * daten/programm.json (und pflegt daten/orte.json) und prüft vor dem Commit
- * – geprüft wird dabei auch der Ideen-Katalog daten/ideen.json:
+ * – geprüft werden dabei auch der Ideen-Katalog daten/ideen.json und die
+ * Naturziele der Karte daten/natur.json:
  *
  *     node tests/test-daten.mjs
  *
@@ -22,6 +23,9 @@ import { ideenBereinigen, KATEGORIEN, WIRKUNG, WO, DAUER } from '../js/ideen.js'
 import { beginn, plusTage, wochentag } from '../js/zeit.js';
 import { REGIONEN, DRAUSSEN, istOnline, AUSGEBLENDET } from '../js/text.js';
 import { filmeBereinigen } from '../js/filme.js';
+import {
+  naturBereinigen, naturIdeen, naturSchluessel, GRUPPEN,
+} from '../js/natur.js';
 
 // FREIZEIT_DATEN: ein anderer Ordner – etwa um einen zusammengeführten Lauf vor dem Kopieren nach daten/ zu prüfen.
 const ORDNER = process.env.FREIZEIT_DATEN || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'daten');
@@ -187,6 +191,34 @@ if (id) {
   const fehler = [];
   const sauber = ideenBereinigen(id, fehler);
   check(!fehler.length && sauber && sauber.length === ideen.length, `die App übernimmt alle Ideen${fehler.length ? `: ${fehler.slice(0, 3).join(' | ')}` : ''}`);
+}
+
+// Die Naturziele der Karte (von Hand gepflegt, Format in README.md).
+if (existsSync(path.join(ORDNER, 'natur.json'))) {
+  const n = lies('natur.json');
+  if (n) {
+    const ziele = istListe(n.gebiete) ? n.gebiete : [];
+    const katalog = (id && ideenBereinigen(id)) || [];
+    const imKatalog = new Set(katalog.map((x) => x.schluessel));
+    const zug = (z, min) => istListe(z) && z.length > 0 && z.every((r) => istListe(r) && r.length >= min && r.every(geoOk));
+    check(n.version === 1 && ISO.test(n.stand || '') && ziele.length >= 50, `natur.json: version 1, stand und genug Ziele (${ziele.length})`);
+    check(/OpenStreetMap/.test(n.quelle || '') && /ODbL/.test(n.quelle || ''), 'natur.json: nennt OpenStreetMap und die Lizenz ODbL – beides verlangt sie');
+    alle(ziele, (x) => KENNUNG.test(x.id || '') && text(x.name), 'natur: id klein, mit Bindestrichen, und ein Name');
+    eindeutig(ziele.map(naturSchluessel), 'natur: jeder Schlüssel nur einmal – Bock-Haken und „Gemacht“ hängen daran');
+    alle(ziele, (x) => GRUPPEN.some(([k]) => k === x.art), `natur: art eine von ${GRUPPEN.map(([k]) => k).join(', ')}`);
+    alle(ziele.filter((x) => x.idee), (x) => imKatalog.has(naturSchluessel(x)), 'natur: jede genannte idee steht in ideen.json');
+    alle(ziele.filter((x) => !x.idee), (x) => !imKatalog.has(naturSchluessel(x)) && text(x.text) && x.text.length <= 200 && Object.hasOwn(DAUER, x.dauer),
+      'natur: ohne idee ein eigener Text (bis 200 Zeichen), eine dauer und eine id, die der Katalog nicht hat');
+    alle(ziele, (x) => geoOk(x.start) && (x.linie !== undefined || geoOk(x.punkt)), 'natur: start ist der Einstieg, punkt bei Flächen die Mitte [Breite, Länge]');
+    alle(ziele, (x) => (x.linie === undefined ? zug(x.flaeche, 3) : x.flaeche === undefined && zug(x.linie, 2)), 'natur: entweder flaeche (Umrisse) oder linie (Wege), alle Punkte in Deutschland');
+    alle(ziele, (x) => [x.auto, x.bahn].some((m) => Number.isInteger(m) && m > 0 && m <= 60), 'natur: höchstens eine Stunde – mit dem Auto oder mit Bus & Bahn');
+    alle(ziele, (x) => (x.bahn === undefined) === (x.halt === undefined), 'natur: zu bahn gehört halt, die Haltestelle');
+    alle(ziele, (x) => jaNein(x.kostet) && (x.link === undefined || LINK.test(x.link)) && (x.wo === undefined || x.wo === 'ausflug'), 'natur: kostet true/false, Link mit http(s), wo nur „ausflug“');
+    const fehler = [];
+    const sauber = naturBereinigen(n, fehler);
+    check(!fehler.length && sauber && sauber.length === ziele.length && naturIdeen(sauber, katalog).length === ziele.filter((x) => !x.idee).length,
+      `die App übernimmt alle Naturziele${fehler.length ? `: ${fehler.slice(0, 3).join(' | ')}` : ''}`);
+  }
 }
 
 // Die IMDb Top 250 (von Hand aktualisiert, siehe README).

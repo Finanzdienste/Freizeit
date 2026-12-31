@@ -73,6 +73,11 @@
   --k-patina: #1d7867;
   --k-kino: #6447b6;
   --k-schiefer: #51657a;
+  /* Naturziele auf der Karte: Wald, Heide, Moor, Wasser – auch bei Rot-Grün-Schwäche auseinanderzuhalten */
+  --natur-wald: #22801d;
+  --natur-heide: #b8428f;
+  --natur-moor: #7c3c0f;
+  --natur-wasser: #1646b8;
   /* hinter dem Filter-Blatt */
   --schleier: rgba(15, 29, 42, .42);
   --karte-filter: none;
@@ -117,6 +122,10 @@
     --k-patina: #74cdb9;
     --k-kino: #b8a1f6;
     --k-schiefer: #a8b6c5;
+    --natur-wald: #4ab775;
+    --natur-heide: #d566b8;
+    --natur-moor: #c2701a;
+    --natur-wasser: #3d94f5;
     --schleier: rgba(0, 0, 0, .6);
     --karte-filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.88);
     --schatten-blatt: 0 -12px 40px rgba(0, 0, 0, .5);
@@ -155,6 +164,10 @@
   --k-patina: #74cdb9;
   --k-kino: #b8a1f6;
   --k-schiefer: #a8b6c5;
+  --natur-wald: #4ab775;
+  --natur-heide: #d566b8;
+  --natur-moor: #c2701a;
+  --natur-wasser: #3d94f5;
   --schleier: rgba(0, 0, 0, .6);
   --karte-filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.88);
   --schatten-blatt: 0 -12px 40px rgba(0, 0, 0, .5);
@@ -599,7 +612,8 @@ img.bildchen { object-fit: cover; background: var(--flaeche-2); }
 .karte-kopf { padding-top: 8px; }
 .karte-kopf .filterleiste { margin-top: 0; }
 .raum-wahl select { flex: none; width: auto; padding: 7px 8px; font-weight: 600; border-radius: 999px; }
-.landkarte { margin-top: 12px; height: calc(100dvh - 245px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); min-height: 340px; border-radius: 16px; border: 0; overflow: hidden; background: var(--flaeche); z-index: 0; }
+.karte-rahmen { position: relative; margin-top: 12px; }
+.landkarte { height: calc(100dvh - 245px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); min-height: 340px; border-radius: 16px; border: 0; overflow: hidden; background: var(--flaeche); z-index: 0; }
 .karte-fuss { margin-top: 6px; }
 .pin-huelle { background: none; border: 0; }
 .pin {
@@ -628,17 +642,57 @@ path.umkreis { stroke: #13212b; fill: #13212b; stroke-dasharray: 6 5; }
 .leute-schild b { font-weight: 800; }
 .leute-pin.lange-her { opacity: .7; }
 path.ungefaehr { stroke: var(--wer); fill: var(--wer); }
+/* Naturziele (ansicht-natur.js): eine Farbe je Gruppe, gestrichelt heißt besser mit dem Auto */
+.natur.wald, .natur-farbe.wald { --natur: var(--natur-wald); }
+.natur.heide, .natur-farbe.heide { --natur: var(--natur-heide); }
+.natur.moor, .natur-farbe.moor { --natur: var(--natur-moor); }
+.natur.wasser, .natur-farbe.wasser { --natur: var(--natur-wasser); }
+path.natur { stroke: var(--natur); fill: var(--natur); }
+/* Nah heran sollen die Wege auf der Karte durchscheinen, von weitem die Ziele nicht verklumpen */
+.nah path.natur { fill-opacity: .13; }
+.weit path.natur { stroke-width: 1.5px; }
+.weit path.natur-linie { stroke-width: 3px; }
+/* Außerhalb des Ausschnitts zeichnet Leaflet einen leeren Pfad – den soll auch die Tastatur auslassen */
+.leaflet-pane path[d="M0 0"] { visibility: hidden; }
+path.natur.fern { stroke-dasharray: 5 5; }
+path.natur-linie { fill: none; }
+path.natur-linie.fern { stroke-dasharray: 9 8; }
+path.natur-punkt.fern { fill: var(--flaeche); stroke-dasharray: none; }
+path.natur.gemacht { fill-opacity: .1; stroke-opacity: .55; }
+path.natur.offen { stroke-width: 4px; stroke-opacity: 1; }
+path.natur-linie.offen { stroke-width: 8px; }
+.natur-zeichen { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--flaeche); color: var(--akzent); border: 2px solid var(--akzent); box-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
+.natur-zeichen svg { width: 13px; height: 13px; fill: currentColor; }
+.natur-zeichen.ich { background: var(--ich); color: var(--auf-ich); border-color: var(--bg); }
+.natur-zeichen.andere { background: var(--p0); color: var(--auf-person); border-color: var(--bg); }
+.natur-zeichen.treffer { background: var(--p0); color: var(--auf-person); border-color: var(--ich); }
+/* Der Knopf oben rechts auf der Karte, links daneben die Legende – dazwischen geht der Finger durch auf die Karte */
+.natur-leiste { position: absolute; z-index: 1; inset: 10px 10px auto; display: flex; flex-direction: row-reverse; align-items: center; gap: 6px; pointer-events: none; }
+.natur-knopf, .natur-legende { pointer-events: auto; background: var(--flaeche); color: var(--tinte); border-radius: 999px; box-shadow: 0 1px 5px rgba(0, 0, 0, .3); }
+.natur-knopf { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 5px 13px 5px 9px; border: 0; font: 700 14px/1 var(--schrift); cursor: pointer; }
+.natur-knopf .symbol { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.natur-knopf[aria-pressed="true"] { background: var(--akzent); color: var(--auf-akzent); }
+.natur-legende { display: flex; gap: 10px; min-height: 28px; margin: 0; padding: 0 11px; list-style: none; align-items: center; font: 600 12px/1 var(--schrift); white-space: nowrap; }
+.natur-legende[hidden] { display: none; }
+.natur-farbe::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 50%; background: var(--natur); }
+.natur-schild .pop-ort { margin-bottom: 2px; }
+.natur-schild p, .natur-schild .pop-titel { margin: 6px 0 0; }
+.natur-schild .natur-weg { color: var(--leise); font-size: 13px; }
+.natur-schild .pop-aktionen { margin-top: 8px; }
+.natur-schild .pop-aktionen .knopf { min-height: 34px; padding: 5px 12px; font-size: 13.5px; }
 .pop { font: 14px/1.4 var(--schrift); }
-.pop-ort { font-weight: 800; margin-bottom: 6px; }
+.pop-ort { font-weight: 800; margin-bottom: 6px; padding-right: 16px; }
 .pop-liste { list-style: none; margin: 0; padding: 0; max-height: min(220px, 38dvh); overflow: auto; overscroll-behavior: contain; }
 .pop-unter { font-size: 12.5px; color: var(--leise); }
-.leaflet-popup-content { margin: 10px 12px; }
+.leaflet-popup-content { margin: 11px 14px 12px; }
 .pop-liste li { padding: 6px 0; border-top: 1px solid var(--linie); }
 .pop-wann { font: 700 12.5px var(--zahl); font-stretch: 85%; color: var(--leise); }
 .pop-titel { font-weight: 700; }
 .pop-aktionen { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 4px; }
 .pop-aktionen .knopf { font-size: 12.5px; padding: 3px 10px; }
 .leaflet-container { font: inherit; background: var(--bg); }
+.leaflet-container a { color: var(--akzent); }
+.leaflet-control-attribution { font-size: 11px; }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--flaeche); color: var(--tinte); }
 .leaflet-container a.leaflet-popup-close-button { color: var(--leise); }
 .leaflet-tile-pane { filter: var(--karte-filter); }

@@ -42,8 +42,8 @@ const { page, check, reiter, imFilter, gespeichert } = A;
   const ideen = naturIdeen(sauber, katalog);
   check(ideen.length === 5 && ideen.every((x) => x.naturziel) && !ideen.some((x) => x.schluessel === 'i:timmendorf'),
     'was der Katalog kennt, bekommt keine zweite Idee – alles andere eine eigene');
-  check(ideen.map((x) => `${x.schluessel} ${x.kat}`).join() === 'i:bachweg natur,i:kleinmoor natur,i:nordwald natur,i:gut natur,i:fernheide ausflug',
-    `in Hamburg bei „Natur & Draußen“, außerhalb bei „Ausflüge“, die nahen zuerst (${ideen.map((x) => x.schluessel).join()})`);
+  check(ideen.map((x) => `${x.schluessel} ${x.kat}`).join() === 'i:bachweg natur,i:kleinmoor natur,i:nordwald natur,i:fernheide ausflug,i:gut natur',
+    `in Hamburg bei „Natur & Draußen“, außerhalb bei „Ausflüge“, die nahen zuerst, ohne Fahrzeit zuletzt (${ideen.map((x) => x.schluessel).join()})`);
   const wald2 = ideen.find((x) => x.schluessel === 'i:nordwald');
   check(wald2.titel === 'Nordwald' && wald2.kostenlos && wald2.anreise.startsWith('Ab Wandsbek: Bus & Bahn') && wald2.orte[0].geo[0] === 53.64
     && !ideen.find((x) => x.schluessel === 'i:fernheide').kostenlos, 'mit Titel, Anreise und Einstieg; „kostet“ zählt');

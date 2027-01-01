@@ -322,5 +322,37 @@ if (existsSync(path.join(ORDNER, 'orte.json'))) {
   }
 }
 
+// Was dem Lauf leicht entgeht, ohne dass die Datei falsch wäre – darum nur ein Hinweis: Am 1.1.2027 fehlte vielen
+// Häusern der ganze Februar, und Reihen endeten genau dort, wo der vorige Zeitraum aufgehört hatte.
+if (p && istListe(p.termine) && echtesDatum(p.von || '') && echtesDatum(p.bis || '')) {
+  const vorOrt = p.termine.filter((t) => t && !istOnline(t) && t.kategorie !== 'Kino' && text(t.ort) && istListe(t.daten));
+  const vorn = plusTage(p.von, 27);
+  const hinten = plusTage(p.bis, -20);
+  const haeuser = new Map();
+  for (const t of vorOrt) {
+    // „Kammerspiele, Theater Lübeck“ zählt zum Theater Lübeck, „Logo, Grindelallee“ zum Logo.
+    const haus = (t.ort.match(/Theater Lübeck|Theater Lüneburg/) || [t.ort.split(/[,(]/)[0].trim()])[0];
+    const h = haeuser.get(haus) || { vorn: new Set(), hinten: 0 };
+    for (const d of t.daten) {
+      if (d >= p.von && d <= vorn) h.vorn.add(d);
+      else if (d >= hinten && d <= p.bis) h.hinten += 1;
+    }
+    haeuser.set(haus, h);
+  }
+  const leer = [...haeuser].filter(([, h]) => h.vorn.size >= 4 && !h.hinten).sort((a, b) => b[1].vorn.size - a[1].vorn.size);
+  if (leer.length) {
+    console.log(`HINWEIS In den letzten drei Wochen ohne Termin: ${leer.map(([n, h]) => `${n} (davor ${h.vorn.size} Tage)`).join(', ')} – stimmt das, oder fehlt der Spielplan?`);
+  }
+  const abgerissen = vorOrt.filter((t) => {
+    const d = t.daten.filter((x) => x <= p.bis).sort();
+    if (d.length < 3 || d.at(-1) > plusTage(p.bis, -14)) return false;
+    const woche = (a, b) => b === plusTage(a, 7) || b === plusTage(a, 14);
+    return woche(d.at(-2), d.at(-1)) && woche(d.at(-3), d.at(-2));
+  });
+  if (abgerissen.length) {
+    console.log(`HINWEIS Reihen, die vor dem Ende des Zeitraums aufhören: ${abgerissen.map((t) => `${t.titel} (bis ${t.daten.at(-1)})`).join(', ')} – weiterführen, wenn die Quelle neue Termine nennt.`);
+  }
+}
+
 console.log(`${fails ? 'FEHLER' : 'Alles gut'}: ${oks} von ${oks + fails} Prüfungen bestanden.`);
 process.exit(fails || !oks ? 1 : 0);

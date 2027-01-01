@@ -1,6 +1,6 @@
 {
  "version": 2,
- "stand": "2027-01-01T10:22",
+ "stand": "2027-01-01T10:51",
  "von": "2026-12-28",
  "bis": "2027-02-21",
  "infos": [
@@ -404,7 +404,10 @@
    "daten": [
     "2027-01-11",
     "2027-01-18",
-    "2027-01-25"
+    "2027-01-25",
+    "2027-02-01",
+    "2027-02-08",
+    "2027-02-15"
    ],
    "zeit": "19:30",
    "dauer": 60,
@@ -417,14 +420,18 @@
    "region": "LUE",
    "kategorie": "Bühne",
    "score": 28,
-   "beschreibung": "Kostenloses Montagsformat im Theaterrestaurant: 7.12. „Der Untergang des Abendkleides“, 14.12. Lesung und Talk zu „Mare Balticum“, 21.12. „Ein Weihnachtsabend mit Kohl und Merz“, 11.1. „Hilden und Nibelungen“, 18.1. Lesung „Hafenstraße“.",
+   "beschreibung": "Kostenloses Montagsformat im Theaterrestaurant: 11.1. „Hilden und Nibelungen“, 18.1. Lesung „Hafenstraße“, 25.1. „Immer voll auf die 1 und 3“, 15.2. „60 Jahre, 60 Fragen – und Hering obendrauf“. Am 1.2. und 8.2. in den Kammerspielen: Kostproben aus „Mare Balticum“ und „Die Nibelungen“.",
    "einordnung": "Die „Monday Shorts“ sind das niedrigschwellige Montagsformat des Theaters Lübeck: Ensemblemitglieder präsentieren kurze Lesungen, Liederabende, Impro oder schräge Performances im Theaterrestaurant „The Lüb“, ohne Eintritt. Ideal, um das Haus kennenzulernen; Plätze sind begrenzt, früh da sein.",
    "kostenlos": true,
    "draussen": "drinnen",
    "link": "https://www.theaterluebeck.de/produktionen/monday-shorts_2026-27.html",
    "anreise": "Deutschlandticket: ca. 45 Min. ab Hamburg Hbf (Regionalexpress bis Lübeck Hbf), dann ca. 10–20 Min. zu Fuß/Bus · Auto: ca. 50–60 Min. (A1)",
    "hohwacht": true,
-   "unsicher": "Dauer geschätzt"
+   "unsicher": "Dauer geschätzt",
+   "zeiten": {
+    "2027-02-01": "18:30",
+    "2027-02-08": "18:30"
+   }
   },
   {
    "id": "kampnagel-fuehrungen-dezember",
@@ -481,11 +488,12 @@
   {
    "id": "i-feel-you-antje-pfundtner-thalia-gaussstrasse",
    "daten": [
-    "2027-01-20"
+    "2027-01-20",
+    "2027-01-25"
    ],
    "zeit": "19:00",
-   "dauer": 90,
-   "titel": "„I feel you“ (Premiere 28.11.)",
+   "dauer": 75,
+   "titel": "„I feel you“ (Antje Pfundtner)",
    "ort": "Thalia Gaußstraße, Ottensen",
    "geo": [
     53.55932,
@@ -494,12 +502,11 @@
    "region": "HH",
    "kategorie": "Bühne",
    "score": 54,
-   "beschreibung": "Choreografin Antje Pfundtner erforscht mit dem Thalia-Ensemble, wie Stimmungen sich in Gruppen ausbreiten und wann aus einem Gefühl eine Haltung wird. Am 1.12. mit Publikumsgespräch.",
+   "beschreibung": "Choreografin Antje Pfundtner erforscht mit dem Thalia-Ensemble, wie Stimmungen sich in Gruppen ausbreiten und wann aus einem Gefühl eine Haltung wird. 1 Std. 15 Min.",
    "einordnung": "Zwischen Tanz, Sprache und Humor angesiedelte Uraufführung der in Hamburg bekannten Choreografin Antje Pfundtner, empfohlen ab 12. Die frühe Anfangszeit um 19 Uhr macht es zu einem guten Werktagstermin.",
-   "preis": "ab 28 € (Premiere ab 35 €), erm. ab 11 €",
+   "preis": "ab 28 €, erm. ab 11 €",
    "draussen": "drinnen",
-   "link": "https://www.thalia-theater.de/de/stuecke/i-feel-you/342",
-   "unsicher": "Dauer nicht angegeben, geschätzt"
+   "link": "https://www.thalia-theater.de/de/stuecke/i-feel-you/342"
   },
   {
    "id": "fuehrung-gesamtkunstwerk-kompakt-kunststaette-bossard",
@@ -509,7 +516,15 @@
     "2027-01-13",
     "2027-01-17",
     "2027-01-20",
-    "2027-01-24"
+    "2027-01-24",
+    "2027-01-27",
+    "2027-01-31",
+    "2027-02-03",
+    "2027-02-07",
+    "2027-02-10",
+    "2027-02-14",
+    "2027-02-17",
+    "2027-02-21"
    ],
    "zeit": "12:00",
    "dauer": 60,
@@ -528,7 +543,7 @@
    "draussen": "beides",
    "link": "https://www.bossard.de/programm/fuehrungen-neu.html",
    "anreise": "Deutschlandticket: Regionalzug bis Buchholz oder Jesteburg ca. 40–50 Min., dann ca. 4 km Taxi/Fahrrad · Auto: ca. 40 Min.",
-   "unsicher": "Laut Seite „in der Regel“ Mi und So; Termine um Weihnachten/Neujahr nicht geprüft, Dauer geschätzt"
+   "unsicher": "Laut Seite „in der Regel“ Mi und So von November bis März; Dauer geschätzt"
   },
   {
    "id": "die-stadt-der-traeumenden-buecher-schauspielhaus",
@@ -560,10 +575,10 @@
   {
    "id": "feierabend-werkgruppe2-thalia-gaussstrasse",
    "daten": [
+    "2027-01-07",
     "2027-01-17"
    ],
    "zeit": "19:00",
-   "ende": "20:20",
    "titel": "Feierabend – Ein Hamburger Reigen der Arbeit",
    "ort": "Thalia Gaußstraße, Ottensen",
    "geo": [
@@ -574,10 +589,14 @@
    "kategorie": "Bühne",
    "score": 50,
    "beschreibung": "Dokumentartheater von werkgruppe2 über Arbeit in Hamburg, in Kooperation mit Meine Damen und Herren.",
-   "einordnung": "werkgruppe2 arbeitet mit recherchierten Biografien und Interviews; Partner ist das inklusive Hamburger Ensemble Meine Damen und Herren. Mit 20–21:20 Uhr auch unter der Woche gut machbar.",
+   "einordnung": "werkgruppe2 arbeitet mit recherchierten Biografien und Interviews; Partner ist das inklusive Hamburger Ensemble Meine Damen und Herren. Am Do 7.1. (20 bis 21:20 Uhr) mit Publikumsgespräch, am So 17.1. schon um 19 Uhr.",
    "preis": "laut Thalia",
    "draussen": "drinnen",
-   "link": "https://www.thalia-theater.de/de/stuecke/feierabend/343"
+   "link": "https://www.thalia-theater.de/de/stuecke/feierabend/343",
+   "zeiten": {
+    "2027-01-07": "20:00"
+   },
+   "dauer": 80
   },
   {
    "id": "freche-moewe-stand-up-comedy-ernst-deutsch-theater",
@@ -633,13 +652,14 @@
    "preis": "Eintritt frei",
    "kostenlos": true,
    "draussen": "drinnen",
-   "link": "https://www.kulturschloss-wandsbek.de/?p=17487",
-   "unsicher": "Ende und Ablauf nicht angegeben (Ende geschätzt); 6.1. aus der Regel „jeden ersten Mittwoch“ abgeleitet, noch nicht einzeln angekündigt"
+   "link": "https://www.kulturschloss-wandsbek.de/",
+   "unsicher": "Die Seite zur Reihe war am 1.1. nicht mehr da: Vor dem Hingehen nachfragen, ob sie weitergeht. Ende geschätzt"
   },
   {
    "id": "die-verwandlung-kafka-musikalischer-abend-studio-luebeck",
    "daten": [
-    "2027-01-24"
+    "2027-01-24",
+    "2027-02-21"
    ],
    "zeit": "18:30",
    "dauer": 75,
@@ -653,8 +673,8 @@
    "kategorie": "Bühne",
    "score": 46,
    "beschreibung": "Gregor Samsa erwacht als Ungeziefer – Kafkas Erzählung als musikalischer Abend im Studio. 1:15 Std. ohne Pause.",
-   "einordnung": "Kafkas berühmtester Romananfang als kompakter Musik-Theater-Abend auf der kleinen Studiobühne – 75 Minuten, gut für einen frühen Sonntagabend mit Weihnachtsmarktbummel davor.",
-   "preis": "3.12. ausverkauft, sonst Karten",
+   "einordnung": "Kafkas berühmtester Erzählanfang als kompakter Musik-Theater-Abend auf der kleinen Studiobühne: 75 Minuten, an zwei Sonntagen schon um 18:30 Uhr.",
+   "preis": "Karten, Preis nicht geprüft",
    "draussen": "drinnen",
    "link": "https://www.theaterluebeck.de/produktionen/die-verwandlung_2026-27.html",
    "anreise": "Deutschlandticket: ca. 45 Min. ab Hamburg Hbf (Regionalexpress bis Lübeck Hbf), dann ca. 10–20 Min. zu Fuß/Bus · Auto: ca. 50–60 Min. (A1)",
@@ -664,11 +684,14 @@
    "id": "biedermann-und-die-brandstifter-grosses-haus-theater-luebeck",
    "daten": [
     "2027-01-15",
-    "2027-01-24"
+    "2027-01-24",
+    "2027-02-07",
+    "2027-02-20"
    ],
    "zeit": "19:30",
    "zeiten": {
-    "2027-01-24": "18:00"
+    "2027-01-24": "18:00",
+    "2027-02-07": "18:00"
    },
    "dauer": 85,
    "titel": "Biedermann und die Brandstifter (Max Frisch)",
@@ -680,7 +703,7 @@
    "region": "LUE",
    "kategorie": "Bühne",
    "score": 46,
-   "beschreibung": "Max Frischs Parabel über einen Fabrikanten, der zwei offensichtliche Brandstifter in sein Haus lässt. 1:25 Std. ohne Pause.",
+   "beschreibung": "Max Frischs Parabel über einen Fabrikanten, der zwei offensichtliche Brandstifter in sein Haus lässt. 1:25 Std. ohne Pause. Am 20.2. zum letzten Mal in dieser Spielzeit.",
    "einordnung": "Schullektüre-Klassiker, der erschreckend aktuell wirkt: Biedermann wettert am Stammtisch gegen Brandstifter und lässt trotzdem die Herren Schmitz und Eisenring samt Benzinfässern auf seinen Dachboden. Kurz (1:25 Std.) und auch unter der Woche gut machbar; Einführung jeweils 30 Minuten vorher.",
    "preis": "Karten, Preis nicht geprüft",
    "draussen": "drinnen",
@@ -746,7 +769,11 @@
   {
    "id": "sweeney-todd-musical-theater-lueneburg",
    "daten": [
-    "2027-01-21"
+    "2027-01-21",
+    "2027-01-27",
+    "2027-01-29",
+    "2027-02-03",
+    "2027-02-04"
    ],
    "zeit": "20:00",
    "dauer": 170,
@@ -760,17 +787,17 @@
    "kategorie": "Bühne",
    "score": 60,
    "beschreibung": "Sondheims schwarzer Musical-Thriller um den rachsüchtigen Barbier aus der Fleet Street, inszeniert von Olaf Schmidt.",
-   "einordnung": "Stephen Sondheim nannte sein Stück eine „schwarze Operette“: Der Barbier Sweeney Todd kehrt nach 15 Jahren Haft zurück und rächt sich gemeinsam mit der Bäckerin Mrs. Lovett. Lüneburg zeigt die Wiederaufnahme im Großen Haus, inszeniert und choreografiert von Ballettchef Olaf Schmidt, musikalisch geleitet von Peter Foggitt. Knapp drei Stunden mit Pause; die Sonntagsvorstellung am 20.12. beginnt um 18 Uhr.",
+   "einordnung": "Stephen Sondheim nannte sein Stück eine „schwarze Operette“: Der Barbier Sweeney Todd kehrt nach 15 Jahren Haft zurück und rächt sich gemeinsam mit der Bäckerin Mrs. Lovett. Lüneburg zeigt die Wiederaufnahme im Großen Haus, inszeniert und choreografiert von Ballettchef Olaf Schmidt, musikalisch geleitet von Peter Foggitt. Knapp drei Stunden mit Pause; der einzige Termin am Wochenende ist Fr 29.1.",
    "preis": "Preis nicht genannt",
    "draussen": "drinnen",
    "link": "https://www.theater-lueneburg.de/sweeney-todd",
-   "anreise": "Deutschlandticket: Regionalzug ab Hamburg Hbf ca. 30 Min. bis Lüneburg, Theater ca. 15 Min. Fußweg · Auto: ca. 45 Min.",
-   "unsicher": "Termine aus dem Veranstaltungskalender von hamburg-tourism.de"
+   "anreise": "Deutschlandticket: Regionalzug ab Hamburg Hbf ca. 30 Min. bis Lüneburg, Theater ca. 15 Min. Fußweg · Auto: ca. 45 Min."
   },
   {
    "id": "lagerfeuerklassiker-singen-brakula",
    "daten": [
-    "2027-01-08"
+    "2027-01-08",
+    "2027-02-05"
    ],
    "zeit": "19:00",
    "ende": "21:00",
@@ -787,7 +814,7 @@
    "einordnung": "Gemeinsames Singen wie am Lagerfeuer: Jan Jahn nimmt Wünsche entgegen und beamt die Texte an die Wand, damit wirklich alle mitkommen. Zwei Stunden im Brakula-Saal, günstiger Eintritt – passt für einen lockeren Freitagabend mit Freunden.",
    "preis": "VVK 9 €, AK 10 €",
    "draussen": "drinnen",
-   "link": "https://www.brakula.de/programm/lagerfeuerklassiker-singen/41220261900/"
+   "link": "https://www.brakula.de/programm/"
   },
   {
    "id": "kabale-und-liebe-anne-lenk-thalia-theater",
@@ -823,7 +850,8 @@
    "id": "the-producers-mel-brooks-grosses-haus-theater-luebeck",
    "daten": [
     "2026-12-31",
-    "2027-01-23"
+    "2027-01-23",
+    "2027-02-18"
    ],
    "zeit": "19:30",
    "zeiten": {
@@ -840,7 +868,7 @@
    "kategorie": "Bühne",
    "score": 62,
    "beschreibung": "Ein Broadway-Produzent und ein neurotischer Buchhalter wollen mit dem garantierten Flop „Frühling für Hitler“ reich werden – Mel Brooks' bissige Musicalsatire. Ca. 2:55 Std. mit Pause; an Silvester zwei Vorstellungen.",
-   "einordnung": "Mel Brooks' preisgekröntes Broadway-Musical über den Versuch, mit dem schlechtesten Stück aller Zeiten Geld zu machen – Satire, Showtreppe und gezielte Geschmacklosigkeiten inklusive. Großes Haus mit Orchester, ca. 2:55 Std. mit Pause. Die Silvestervorstellungen (15:30 und 19:30) lassen sich gut mit dem Lübecker Silvester verbinden.",
+   "einordnung": "Mel Brooks’ preisgekröntes Broadway-Musical über den Versuch, mit dem schlechtesten Stück aller Zeiten Geld zu machen – Satire, Showtreppe und gezielte Geschmacklosigkeiten inklusive. Großes Haus mit Orchester, ca. 2:55 Std. mit Pause. Nach Silvester läuft es am Sa 23.1. und am Do 18.2.",
    "preis": "Preis nicht geprüft",
    "draussen": "drinnen",
    "link": "https://www.theaterluebeck.de/produktionen/the-producers_2026-27.html",
@@ -850,7 +878,9 @@
   {
    "id": "der-blinde-passagier-kammerspiele-theater-luebeck",
    "daten": [
-    "2027-01-16"
+    "2027-01-16",
+    "2027-02-14",
+    "2027-02-21"
    ],
    "zeit": "20:00",
    "dauer": 90,
@@ -864,12 +894,16 @@
    "kategorie": "Bühne",
    "score": 46,
    "beschreibung": "An Bord eines Paketboots versteckt der Kapitänssohn einen Geflüchteten vor den Häschern eines Regimes – Maria Lazars wiederentdecktes Stück. 1:30 Std. ohne Pause.",
-   "einordnung": "Die österreichische Exilautorin Maria Lazar wurde erst in den letzten Jahren wiederentdeckt; ihr Stück über einen Mann, der aus dem eisigen Hafenbecken gerettet und unter Deck versteckt wird, verhandelt Mitläufertum und Zivilcourage. 90 Minuten ohne Pause; am 4.12. zum Theatertag-Preis von 15 €.",
-   "preis": "Karten; Fr 4.12. Theatertag 15 €",
+   "einordnung": "Die österreichische Exilautorin Maria Lazar wurde erst in den letzten Jahren wiederentdeckt; ihr Stück über einen Mann, der aus dem eisigen Hafenbecken gerettet und unter Deck versteckt wird, verhandelt Mitläufertum und Zivilcourage. 90 Minuten ohne Pause, im Februar an zwei Sonntagen am frühen Abend.",
+   "preis": "Karten, Preis nicht geprüft",
    "draussen": "drinnen",
    "link": "https://www.theaterluebeck.de/produktionen/der-blinde-passagier_2026-27.html",
    "anreise": "Deutschlandticket: ca. 45 Min. ab Hamburg Hbf (Regionalexpress bis Lübeck Hbf), dann ca. 10–20 Min. zu Fuß/Bus · Auto: ca. 50–60 Min. (A1)",
-   "hohwacht": true
+   "hohwacht": true,
+   "zeiten": {
+    "2027-02-14": "18:30",
+    "2027-02-21": "16:00"
+   }
   },
   {
    "id": "monty-pythons-spamalot-schauspielhaus-kiel",
@@ -962,14 +996,14 @@
    "daten": [
     "2027-01-08",
     "2027-01-13",
-    "2027-01-17"
+    "2027-01-17",
+    "2027-02-15"
    ],
    "zeit": "20:00",
    "zeiten": {
     "2027-01-17": "15:00"
    },
-   "ende": "21:35",
-   "dauer": 95,
+   "dauer": 90,
    "titel": "„Draußen vor der Tür“ (Borchert) – Regie Ran Chai Bar-zvi",
    "ort": "Thalia Theater, Alstertor",
    "geo": [
@@ -979,8 +1013,8 @@
    "region": "HH",
    "kategorie": "Bühne",
    "score": 64,
-   "beschreibung": "Wolfgang Borcherts Heimkehrerdrama um Beckmann, verlegt in ein modernes Büro mit absurden Zügen; 1 Std. 35 Min. ohne Pause (Premiere 21.11.).",
-   "einordnung": "Borcherts Hamburger Nachkriegsstück über einen Soldaten, den keiner mehr haben will, in einer neuen Lesart von Ran Chai Bar-zvi, der auch die Bühne entworfen hat. Mit 95 Minuten kompakt – um 20 Uhr endet es um 21:35, am So 13.12. schon um 20:35. Die Vorstellung am 5.12. ist eine Benefizvorstellung für Hanseatic Help.",
+   "beschreibung": "Wolfgang Borcherts Heimkehrerdrama um Beckmann, verlegt in ein modernes Büro mit absurden Zügen; 1 Std. 30 Min. ohne Pause (Premiere 21.11.).",
+   "einordnung": "Borcherts Hamburger Nachkriegsstück über einen Soldaten, den keiner mehr haben will, in einer neuen Lesart von Ran Chai Bar-zvi, der auch die Bühne entworfen hat. Mit 90 Minuten kompakt: Um 20 Uhr endet es um 21:30, am So 17.1. (15 Uhr) schon um 16:30. Am 15.2. mit Einführung um 19:30.",
    "preis": "ab 17 €, erm. ab 11 € (Sa ab 23 €)",
    "draussen": "drinnen",
    "link": "https://www.thalia-theater.de/de/stuecke/drauen-vor-der-tur/339"
@@ -1076,7 +1110,8 @@
    "id": "anatevka-musical-theater-lueneburg",
    "daten": [
     "2026-12-31",
-    "2027-01-23"
+    "2027-01-23",
+    "2027-01-30"
    ],
    "zeit": "20:00",
    "zeiten": {
@@ -1093,12 +1128,11 @@
    "kategorie": "Bühne",
    "score": 56,
    "beschreibung": "Bock/Harnicks Musical um den Milchmann Tevje und seine Töchter im Großen Haus, Regie Jasper Brandis.",
-   "einordnung": "Die Lüneburger Eigenproduktion von „Anatevka“ (Fiddler on the Roof) mit „Wenn ich einmal reich wär“ läuft seit der Premiere im September im Großen Haus; musikalische Leitung Peter Foggitt mit den Lüneburger Symphonikern. Der Abend mischt Humor und Tragik bis zur Vertreibung der Dorfbewohner. Rund drei Stunden mit Pause – die Silvestervorstellung beginnt schon um 18 Uhr.",
+   "einordnung": "Die Lüneburger Eigenproduktion von „Anatevka“ (Fiddler on the Roof) mit „Wenn ich einmal reich wär“ läuft seit der Premiere im September im Großen Haus; musikalische Leitung Peter Foggitt mit den Lüneburger Symphonikern. Der Abend mischt Humor und Tragik bis zur Vertreibung der Dorfbewohner. Rund drei Stunden mit Pause, im Januar an zwei Samstagen.",
    "preis": "Preis nicht genannt",
    "draussen": "drinnen",
    "link": "https://www.theater-lueneburg.de/anatevka",
-   "anreise": "Deutschlandticket: Regionalzug ab Hamburg Hbf ca. 30 Min. bis Lüneburg, Theater ca. 15 Min. Fußweg · Auto: ca. 45 Min.",
-   "unsicher": "Termine aus dem Veranstaltungskalender von hamburg-tourism.de (Spielplan des Theaters lädt nicht vollständig)"
+   "anreise": "Deutschlandticket: Regionalzug ab Hamburg Hbf ca. 30 Min. bis Lüneburg, Theater ca. 15 Min. Fußweg · Auto: ca. 45 Min."
   },
   {
    "id": "peer-gynt-ibsen-schauspielhaus-kiel",
@@ -1130,13 +1164,14 @@
   {
    "id": "der-menschenfeind-jette-steckel-thalia-theater",
    "daten": [
-    "2027-01-03"
+    "2027-01-03",
+    "2027-01-27",
+    "2027-02-16"
    ],
-   "zeit": "20:00",
+   "zeit": "19:30",
    "zeiten": {
     "2027-01-03": "19:00"
    },
-   "ende": "21:15",
    "dauer": 135,
    "titel": "„Der Menschenfeind“ (Molière) – Regie Jette Steckel",
    "ort": "Thalia Theater, Alstertor",
@@ -1148,8 +1183,8 @@
    "kategorie": "Bühne",
    "score": 72,
    "beschreibung": "Molières Satire auf Heuchelei als Triptychon aus Musik, Film und Theater, mit André Szymanski als Alceste und Barbara Nüsse; 2 Std. 15 Min. ohne Pause. Koproduktion mit den Salzburger Festspielen.",
-   "einordnung": "Jette Steckel gehört zu den prägenden Regisseurinnen am Thalia; die Inszenierung kam von den Salzburger Festspielen nach Hamburg. Am 8.12. nur noch wenige Karten und Ende erst 22:15 Uhr – die Termine am 26.12. und 3.1. um 19 Uhr sind entspannter.",
-   "preis": "ab 25 €, erm. ab 14 € (26.12. ab 31 €)",
+   "einordnung": "Jette Steckel gehört zu den prägenden Regisseurinnen am Thalia; die Inszenierung kam von den Salzburger Festspielen nach Hamburg. Am entspanntesten ist So 3.1. um 19 Uhr. Am 27.1. und 16.2. läuft sie mit englischen Übertiteln bis 21:45 Uhr.",
+   "preis": "ab 25 €, erm. ab 14 €",
    "draussen": "drinnen",
    "link": "https://www.thalia-theater.de/de/stuecke/der-menschenfeind/347"
   },
@@ -1188,7 +1223,8 @@
    "id": "best-of-poetry-slam-ernst-deutsch-theater",
    "daten": [
     "2027-01-20",
-    "2027-01-31"
+    "2027-01-31",
+    "2027-02-10"
    ],
    "zeit": "19:30",
    "dauer": 120,
@@ -1202,7 +1238,7 @@
    "kategorie": "Lesung",
    "score": 50,
    "beschreibung": "Poetry-Slam-Abend mit bekannten Slammerinnen und Slammern im großen Saal des Ernst Deutsch Theaters.",
-   "einordnung": "Statt Kneipenbühne der große Theatersaal: Bei „Best of“ treten erfahrene Slam-Poeten gegeneinander an, das Publikum entscheidet. Kurzweilig und auch ohne Vorwissen zugänglich.",
+   "einordnung": "Statt Kneipenbühne der große Theatersaal: Bei „Best of“ treten erfahrene Slam-Poeten gegeneinander an und haben mehr Zeit als sonst, das Publikum entscheidet. Die Reihe gibt es seit 2013, laut Theater ist sie fast jedes Mal ausverkauft.",
    "preis": "Preis nicht geprüft",
    "draussen": "drinnen",
    "link": "https://www.ernst-deutsch-theater.de/programm/veranstaltung/best-of-poetry-slam-501",
@@ -1216,7 +1252,8 @@
    "daten": [
     "2027-01-10",
     "2027-01-17",
-    "2027-01-24"
+    "2027-01-24",
+    "2027-02-07"
    ],
    "zeit": "18:00",
    "dauer": 145,
@@ -1230,12 +1267,14 @@
    "kategorie": "Bühne",
    "score": 54,
    "beschreibung": "Lessings Toleranz-Klassiker, inszeniert vom israelischen Regisseur Dori Engel mit einem Team aus dem Nahen Osten.",
-   "einordnung": "Für Lessings Schlüsseltext der Aufklärung hat das Theater Lüneburg einen israelischen Regisseur, einen palästinensischen Komponisten und einen syrischen Choreografen zusammengebracht – die Inszenierung fragt, ob die Utopie der Ringparabel heute noch trägt. 2 Std. 25 Min. inkl. Pause, Einführung jeweils 30 Minuten vorher im Foyer. Nach der Vorstellung am 17.1. gibt es ein Publikumsgespräch mit dem Ensemble.",
+   "einordnung": "Für Lessings Schlüsseltext der Aufklärung hat das Theater Lüneburg einen israelischen Regisseur, einen palästinensischen Komponisten und einen syrischen Choreografen zusammengebracht – die Inszenierung fragt, ob die Utopie der Ringparabel heute noch trägt. 2 Std. 25 Min. inkl. Pause, Einführung jeweils 30 Minuten vorher im Foyer. Nach den Vorstellungen am 17.1. und 7.2. gibt es ein Publikumsgespräch mit dem Ensemble.",
    "preis": "Preis nicht genannt",
    "draussen": "drinnen",
    "link": "https://www.theater-lueneburg.de/nathan-der-weise",
    "anreise": "Deutschlandticket: Regionalzug ab Hamburg Hbf ca. 30 Min. bis Lüneburg, Theater ca. 15 Min. Fußweg · Auto: ca. 45 Min.",
-   "unsicher": "Termine aus dem Veranstaltungskalender von hamburg-tourism.de"
+   "zeiten": {
+    "2027-02-07": "15:00"
+   }
   },
   {
    "id": "maerchen-im-grand-hotel-paul-abraham-premiere-opernhaus-kiel",
@@ -1274,7 +1313,8 @@
   {
    "id": "stutenbiss-performance-studio-theater-luebeck",
    "daten": [
-    "2027-01-08"
+    "2027-01-08",
+    "2027-02-14"
    ],
    "zeit": "20:00",
    "dauer": 60,
@@ -1289,11 +1329,14 @@
    "score": 36,
    "beschreibung": "Anna-Lena Hitzfelds Performance über eingeübte Rivalität zwischen Frauen. 1 Std. ohne Pause.",
    "einordnung": "Kurze, pointierte Studioperformance über sexistische Erzählmuster, die man selbst dann noch bedient, wenn man sich für aufgeklärt hält. Nur 60 Minuten.",
-   "preis": "10.12. ausverkauft",
+   "preis": "Preis nicht geprüft",
    "draussen": "drinnen",
    "link": "https://www.theaterluebeck.de/produktionen/stutenbiss_2026-27.html",
    "anreise": "Deutschlandticket: ca. 45 Min. ab Hamburg Hbf (Regionalexpress bis Lübeck Hbf), dann ca. 10–20 Min. zu Fuß/Bus · Auto: ca. 50–60 Min. (A1)",
-   "hohwacht": true
+   "hohwacht": true,
+   "zeiten": {
+    "2027-02-14": "18:30"
+   }
   },
   {
    "id": "schwanensee-tanztheater-grosses-haus-theater-luebeck",
@@ -1326,7 +1369,11 @@
   {
    "id": "der-freischuetz-oper-theater-lueneburg",
    "daten": [
-    "2027-01-08"
+    "2027-01-08",
+    "2027-01-31",
+    "2027-02-06",
+    "2027-02-12",
+    "2027-02-14"
    ],
    "zeit": "20:00",
    "dauer": 150,
@@ -1345,13 +1392,17 @@
    "draussen": "drinnen",
    "link": "https://www.theater-lueneburg.de/der-freischuetz",
    "anreise": "Deutschlandticket: Regionalzug ab Hamburg Hbf ca. 30 Min. bis Lüneburg, Theater ca. 15 Min. Fußweg · Auto: ca. 45 Min.",
-   "unsicher": "Januartermin aus dem Veranstaltungskalender von hamburg-tourism.de"
+   "zeiten": {
+    "2027-01-31": "18:00",
+    "2027-02-14": "18:00"
+   }
   },
   {
    "id": "the-last-five-years-musical-theater-luebeck",
    "daten": [
     "2027-01-09",
-    "2027-01-29"
+    "2027-01-29",
+    "2027-02-07"
    ],
    "zeit": "20:00",
    "dauer": 85,
@@ -1371,14 +1422,18 @@
    "link": "https://www.theaterluebeck.de/produktionen/the-last-five-years_2026-27.html",
    "anreise": "Deutschlandticket: ca. 45 Min. ab Hamburg Hbf (Regionalexpress bis Lübeck Hbf), dann ca. 10–20 Min. zu Fuß/Bus · Auto: ca. 50–60 Min. (A1)",
    "hohwacht": true,
-   "unsicher": "9.1. in den Kammerspielen als Ersatz für „Birthday Candles“, 29.1. im Studio"
+   "unsicher": "9.1. in den Kammerspielen als Ersatz für „Birthday Candles“, 29.1. und 7.2. im Studio; die Vorstellung am 19.2. fällt aus",
+   "zeiten": {
+    "2027-02-07": "18:30"
+   }
   },
   {
    "id": "come-as-you-are-nirvana-tribute-kammerspiele-theater-luebeck",
    "daten": [
-    "2027-01-17"
+    "2027-01-17",
+    "2027-02-19"
    ],
-   "zeit": "18:30",
+   "zeit": "20:00",
    "zeiten": {
     "2027-01-17": "18:30"
    },
@@ -1391,22 +1446,23 @@
    ],
    "region": "LUE",
    "kategorie": "Bühne",
-   "ausverkauft": true,
-   "score": 64,
+   "score": 68,
    "beschreibung": "Knut Winkmanns Theaterabend über Nirvana und Kurt Cobain: Was macht die Band über 30 Jahre nach ihrem Ende noch zum Soundtrack ganzer Generationen? 1:45 Std. ohne Pause.",
-   "einordnung": "Halb Konzert, halb Theaterabend: Das Lübecker Ensemble spielt Nirvana-Songs und fragt nach Kurt Cobain zwischen Revolte und Resignation, wütendem Außenseiter und hochsensiblem Künstler. Die Produktion ist seit Monaten durchgehend ausverkauft – wer hin will, muss auf Rückläufer hoffen. 1:45 Std. ohne Pause, die Sonntage (18:30) sind auch mit Rückfahrt gut machbar.",
-   "preis": "ausverkauft (Restkarten ggf. an der Abendkasse)",
+   "einordnung": "Halb Konzert, halb Theaterabend: Das Lübecker Ensemble spielt Nirvana-Songs und fragt nach Kurt Cobain zwischen Revolte und Resignation, wütendem Außenseiter und hochsensiblem Künstler. Lange war jeder Termin ausverkauft; der Freitag, 19.2., kam neu dazu, weil „Der Prozess“ ausfällt. 1:45 Std. ohne Pause.",
+   "preis": "17.1. ausverkauft; für den 19.2. gab es am 1.1. noch Karten",
    "draussen": "drinnen",
    "link": "https://www.theaterluebeck.de/produktionen/come-as-you-are_2026-27.html",
    "anreise": "Deutschlandticket: ca. 45 Min. ab Hamburg Hbf (Regionalexpress bis Lübeck Hbf), dann ca. 10–20 Min. zu Fuß/Bus · Auto: ca. 50–60 Min. (A1)",
    "hohwacht": true,
-   "unsicher": "Alle Termine im Zeitraum ausverkauft; Do 21.1. (endet ca. 21:45) nicht aufgenommen"
+   "unsicher": "Wie viele Karten es für den 19.2. noch gibt, zeigt nur der Vorverkauf"
   },
   {
    "id": "lapskaos-musikalische-irrfahrt-the-lueb-theater-luebeck",
    "daten": [
     "2027-01-16",
-    "2027-01-31"
+    "2027-01-31",
+    "2027-02-07",
+    "2027-02-20"
    ],
    "zeit": "20:00",
    "dauer": 75,
@@ -1427,14 +1483,16 @@
    "anreise": "Deutschlandticket: ca. 45 Min. ab Hamburg Hbf (Regionalexpress bis Lübeck Hbf), dann ca. 10–20 Min. zu Fuß/Bus · Auto: ca. 50–60 Min. (A1)",
    "hohwacht": true,
    "zeiten": {
-    "2027-01-31": "18:30"
+    "2027-01-31": "18:30",
+    "2027-02-07": "18:30"
    },
-   "unsicher": "16.1. ausverkauft, 31.1. Karten"
+   "unsicher": "16.1. ausverkauft, für die übrigen Termine gab es Karten"
   },
   {
    "id": "das-literarische-cafe-marstall-ahrensburg-dezember",
    "daten": [
-    "2027-01-10"
+    "2027-01-10",
+    "2027-02-14"
    ],
    "zeit": "15:30",
    "ende": "17:30",
@@ -1454,7 +1512,7 @@
    "draussen": "drinnen",
    "link": "https://www.marstall-ahrensburg.de/programm/view/das-literarische-cafe-19",
    "anreise": "Deutschlandticket: ca. 20–25 Min. mit RB81 ab Hamburg Hbf/Hasselbrook/Tonndorf, RE8 ab Hbf oder U1 bis Ahrensburg West/Ost · Auto: ca. 20 Min.",
-   "unsicher": "Dezember-Programm nicht beschrieben; Ende geschätzt"
+   "unsicher": "Thema im Februar nicht geprüft; Ende geschätzt"
   },
   {
    "id": "il-barbiere-di-siviglia-staatsoper",
@@ -1518,7 +1576,8 @@
   {
    "id": "hanse-swingers-brakula",
    "daten": [
-    "2027-01-19"
+    "2027-01-19",
+    "2027-02-16"
    ],
    "zeit": "20:00",
    "ende": "22:00",
@@ -1536,7 +1595,7 @@
    "einordnung": "Die Hanse Swingers wurden eigens für das Brakula gegründet und interpretieren Jazz-Welterfolge wie „The Girl from Ipanema“ und „The Sidewinder“ auf eigene Weise. Für Tobi ein kleiner, günstiger Dienstagabend in Bramfeld nah an Wandsbek, zum Ausprobieren und fern von seinen Indie-Genres.",
    "preis": "VVK 10 €, AK 12 €",
    "draussen": "drinnen",
-   "link": "https://www.brakula.de/programm/hanse-swingers/151220262000/",
+   "link": "https://www.brakula.de/programm/",
    "unsicher": "Ende geschätzt; Einlass nicht angegeben."
   },
   {
@@ -1570,10 +1629,10 @@
    "id": "die-vegetarierin-han-kang-thalia-gaussstrasse",
    "daten": [
     "2027-01-09",
-    "2027-01-23"
+    "2027-01-23",
+    "2027-02-18"
    ],
    "zeit": "20:00",
-   "ende": "21:40",
    "dauer": 100,
    "titel": "Die Vegetarierin (nach Han Kang)",
    "ort": "Thalia Gaußstraße, Ottensen",
@@ -1585,11 +1644,10 @@
    "kategorie": "Bühne",
    "score": 68,
    "beschreibung": "Lilja Rupprecht bringt den Roman der Literaturnobelpreisträgerin Han Kang auf die Bühne der Gaußstraße.",
-   "einordnung": "Han Kangs Roman über eine Frau, die sich der Gewalt ihrer Familie durch Verweigerung entzieht, wurde mit dem Booker Prize ausgezeichnet; 2024 erhielt die Autorin den Literaturnobelpreis. Zwei Samstagstermine, Ende 21:40.",
-   "preis": "ab 35 €",
+   "einordnung": "Han Kangs Roman über eine Frau, die sich der Gewalt ihrer Familie durch Verweigerung entzieht, wurde mit dem Booker Prize ausgezeichnet; 2024 erhielt die Autorin den Literaturnobelpreis. Zwei Samstage und ein Donnerstag (18.2., nur noch wenige Karten), Ende 21:40.",
+   "preis": "ab 35 €, erm. ab 14 €",
    "draussen": "drinnen",
-   "link": "https://www.thalia-theater.de/de/stuecke/die-vegetarierin/352",
-   "unsicher": "Dauer und Preis nicht angegeben; am Do 17.12. eventuell nach 21:30 vorbei"
+   "link": "https://www.thalia-theater.de/de/stuecke/die-vegetarierin/352"
   },
   {
    "id": "la-boheme-puccini-staatsoper",
@@ -1773,12 +1831,10 @@
   {
    "id": "tosca-puccini-grosses-haus-theater-luebeck",
    "daten": [
-    "2027-01-10"
+    "2027-01-10",
+    "2027-02-14"
    ],
    "zeit": "18:00",
-   "zeiten": {
-    "2027-01-10": "18:00"
-   },
    "dauer": 130,
    "titel": "Tosca (Puccini)",
    "ort": "Großes Haus, Theater Lübeck",
@@ -1790,7 +1846,7 @@
    "kategorie": "Bühne",
    "score": 58,
    "beschreibung": "Puccinis Politthriller um die Sängerin Tosca, den Maler Cavaradossi und den Polizeichef Scarpia. Ca. 2:10 Std. mit Pause.",
-   "einordnung": "Einer der großen Opernreißer: Liebe, Folter, Erpressung und Mord in 2:10 Stunden, dazu einige der bekanntesten Arien des Repertoires. Gute Einstiegsoper, auch für Leute, die selten in die Oper gehen. Am zweiten Weihnachtstag und an einem Sonntag um 18 Uhr – entspannt mit Rückfahrt.",
+   "einordnung": "Einer der großen Opernreißer: Liebe, Folter, Erpressung und Mord in 2:10 Stunden, dazu einige der bekanntesten Arien des Repertoires. Gute Einstiegsoper, auch für Leute, die selten in die Oper gehen. Zwei Sonntage um 18 Uhr, entspannt mit Rückfahrt; am 14.2. zum letzten Mal.",
    "preis": "Preis nicht geprüft",
    "draussen": "drinnen",
    "link": "https://www.theaterluebeck.de/produktionen/tosca_2026-27.html",
@@ -3670,7 +3726,8 @@
    "id": "idomeneo-mozart-grosses-haus-theater-luebeck",
    "daten": [
     "2027-01-08",
-    "2027-01-17"
+    "2027-01-17",
+    "2027-02-19"
    ],
    "zeit": "19:30",
    "zeiten": {
@@ -3687,13 +3744,12 @@
    "kategorie": "Bühne",
    "score": 46,
    "beschreibung": "Mozarts Opera seria um König Idomeneo, der nach dem Trojanischen Krieg den ersten Menschen opfern muss, dem er begegnet – seinen Sohn. Ca. 2:05 Std. mit Pause, Einführung 30 Min. vorher.",
-   "einordnung": "Selten gespielter früher Mozart über Kriegstrauma, Schuld und ein verhängnisvolles Gelübde. Ca. 2:05 Std. mit Pause; am Freitag mit Einführung um 19 Uhr im Mittelrangfoyer.",
+   "einordnung": "Selten gespielter früher Mozart über Kriegstrauma, Schuld und ein verhängnisvolles Gelübde. Ca. 2:05 Std. mit Pause; die Einführung beginnt 30 Minuten vorher im Mittelrangfoyer. Am 19.2. zum letzten Mal.",
    "preis": "Preis nicht geprüft",
    "draussen": "drinnen",
    "link": "https://www.theaterluebeck.de/produktionen/idomeneo_2026-27.html",
    "anreise": "Deutschlandticket: ca. 45 Min. ab Hamburg Hbf (Regionalexpress bis Lübeck Hbf), dann ca. 10–20 Min. zu Fuß/Bus · Auto: ca. 50–60 Min. (A1)",
-   "hohwacht": true,
-   "unsicher": "Do 17.12. (endet nach 21:30) nicht aufgenommen"
+   "hohwacht": true
   },
   {
    "id": "achtsam-morden-ernaehrung-stadttheater-elmshorn",
@@ -4452,10 +4508,10 @@
   {
    "id": "kaputt-lieben-thalia-gaussstrasse-2027-01-11",
    "daten": [
-    "2027-01-11"
+    "2027-01-11",
+    "2027-02-20"
    ],
    "zeit": "19:00",
-   "ende": "20:05",
    "titel": "KAPUTT, LIEBEN",
    "ort": "Thalia Gaußstraße Box, Ottensen",
    "geo": [
@@ -4466,15 +4522,21 @@
    "kategorie": "Bühne",
    "score": 42,
    "beschreibung": "Stück von Cy Linke und Team – nur noch wenige Male.",
-   "preis": "laut Thalia",
+   "preis": "ab 22 €, erm. ab 11 €",
    "draussen": "drinnen",
-   "link": "https://www.thalia-theater.de/de/stuecke/kaputt-lieben/236"
+   "link": "https://www.thalia-theater.de/de/stuecke/kaputt-lieben/236",
+   "zeiten": {
+    "2027-02-20": "20:00"
+   },
+   "dauer": 65
   },
   {
    "id": "dschinns-thalia-2027",
    "daten": [
     "2027-01-11",
-    "2027-01-15"
+    "2027-01-15",
+    "2027-01-25",
+    "2027-02-18"
    ],
    "zeit": "20:00",
    "dauer": 160,
@@ -4488,10 +4550,13 @@
    "kategorie": "Bühne",
    "score": 66,
    "beschreibung": "Hakan Savaș Mican inszeniert Fatma Aydemirs Familienroman; mit englischen und türkischen Übertiteln.",
-   "einordnung": "Aydemirs Roman über eine deutsch-türkische Familie nach dem Tod des Vaters war für den Deutschen Buchpreis nominiert. Am Freitag 15.1. ist der einzige Termin, der nicht vor einem Arbeitstag spät endet.",
-   "preis": "ab 23 €",
+   "einordnung": "Aydemirs Roman über eine deutsch-türkische Familie nach dem Tod des Vaters war für den Deutschen Buchpreis nominiert. Freitag, 15.1., ist der einzige Termin, der nicht vor einem Arbeitstag spät endet.",
+   "preis": "ab 23 € (25.1. ausverkauft)",
    "draussen": "drinnen",
-   "link": "https://www.thalia-theater.de/de/stuecke/dschinns/340"
+   "link": "https://www.thalia-theater.de/de/stuecke/dschinns/340",
+   "zeiten": {
+    "2027-01-25": "19:30"
+   }
   },
   {
    "id": "mara-cassens-preis-2026-literaturhaus-2027-01-12",
@@ -4580,13 +4645,44 @@
     "2027-01-21",
     "2027-01-22",
     "2027-01-23",
-    "2027-01-24"
+    "2027-01-24",
+    "2027-01-26",
+    "2027-01-27",
+    "2027-01-28",
+    "2027-01-29",
+    "2027-01-30",
+    "2027-01-31",
+    "2027-02-02",
+    "2027-02-03",
+    "2027-02-04",
+    "2027-02-05",
+    "2027-02-06",
+    "2027-02-07",
+    "2027-02-09",
+    "2027-02-10",
+    "2027-02-11",
+    "2027-02-12",
+    "2027-02-13",
+    "2027-02-14",
+    "2027-02-16",
+    "2027-02-17",
+    "2027-02-18",
+    "2027-02-19",
+    "2027-02-20",
+    "2027-02-21"
    ],
    "zeit": "19:30",
    "zeiten": {
     "2027-01-17": "18:00",
     "2027-01-23": "15:30 + 19:30",
-    "2027-01-24": "18:00"
+    "2027-01-24": "18:00",
+    "2027-01-31": "18:00",
+    "2027-02-06": "15:30",
+    "2027-02-07": "18:00",
+    "2027-02-14": "18:00",
+    "2027-02-17": "15:30",
+    "2027-02-20": "15:30",
+    "2027-02-21": "18:00"
    },
    "dauer": 120,
    "titel": "Carmen darf nicht platzen – Chaos in der Oper",
@@ -4598,11 +4694,12 @@
    "region": "HH",
    "kategorie": "Bühne",
    "score": 54,
-   "beschreibung": "Neue Backstage-Komödie über ein Opernhaus kurz vor der Carmen-Premiere; läuft vom 13.1. bis 28.2.",
+   "beschreibung": "Komödie von Ken Ludwig über ein Opernhaus kurz vor der Carmen-Premiere, Regie Pascal Breuer; läuft bis 28.2.",
    "preis": "laut Komödie",
    "draussen": "drinnen",
-   "link": "https://komoedie-hamburg.de/spielplan",
-   "unsicher": "Premiere vermutlich 13.1.; Titel der Januar-Termine aus der Jahresübersicht zugeordnet; Dauer geschätzt"
+   "link": "https://komoedie-hamburg.de/komoedien/carmen-darf-nicht-platzen-chaos-in-der-oper",
+   "unsicher": "Dauer geschätzt",
+   "einordnung": "Am 13. und 14.1. sind Voraufführungen, am 15.1. ist Premiere, danach läuft das Stück fast täglich außer montags. Sonntags beginnt es um 18 Uhr; am 6.2., 17.2. und 20.2. gibt es nur eine Nachmittagsvorstellung um 15:30 Uhr."
   },
   {
    "id": "ensemble-resonanz-charly-huebner-geburtstag-elphi-2027",
@@ -4738,11 +4835,17 @@
     "2027-01-14",
     "2027-01-15",
     "2027-01-16",
-    "2027-01-17"
+    "2027-01-17",
+    "2027-02-02",
+    "2027-02-03",
+    "2027-02-04",
+    "2027-02-05",
+    "2027-02-06"
    ],
    "zeit": "19:30",
    "zeiten": {
-    "2027-01-17": "15:00"
+    "2027-01-17": "15:00",
+    "2027-02-06": "15:30 + 19:30"
    },
    "dauer": 120,
    "titel": "How to win against History – Musical (Premiere 14.1.)",
@@ -4755,11 +4858,11 @@
    "kategorie": "Bühne",
    "score": 64,
    "beschreibung": "Seiriol Davies’ schräges Musical über den exzentrischen walisischen Marquess of Anglesey, der sein Erbe für Theater und Kostüme verprasste.",
-   "einordnung": "Das kleine britische Erfolgsmusical vom Edinburgh Fringe kommt als Premiere ins Ernst Deutsch Theater. Vier Termine in Folge, Sonntag am Nachmittag. Vorab gibt es am Sa 9.1. eine Matinee »Auf ein Käffchen mit« dem Team.",
-   "preis": "laut EDT",
+   "einordnung": "Das kleine britische Erfolgsmusical vom Edinburgh Fringe kommt als Premiere ins Ernst Deutsch Theater: vier Termine im Januar, weitere vom 2. bis 6.2. Vorab gibt es am Sa 9.1. eine Matinee »Auf ein Käffchen mit« dem Team.",
+   "preis": "24–44 €",
    "draussen": "drinnen",
    "link": "https://www.ernst-deutsch-theater.de/programm/veranstaltung/how-to-win-against-history-496",
-   "unsicher": "Dauer nicht angegeben, geschätzt; weitere Termine nach dem 24.1. möglich"
+   "unsicher": "Dauer nicht angegeben, geschätzt"
   },
   {
    "id": "orden-ogan-ensiferum-markthalle-2027-01-15",
@@ -5074,11 +5177,16 @@
   {
    "id": "heirat-mich-ein-bisschen-sondheim-premiere-theater-lueneburg",
    "daten": [
-    "2027-01-15"
+    "2027-01-15",
+    "2027-01-24",
+    "2027-01-28",
+    "2027-02-07",
+    "2027-02-13",
+    "2027-02-20"
    ],
    "zeit": "20:00",
    "dauer": 80,
-   "titel": "„Heirat’ mich ein bisschen“ – Sondheim-Kammermusical (Premiere)",
+   "titel": "„Heirat’ mich ein bisschen“ – Sondheim-Kammermusical",
    "ort": "Theater Lüneburg, T.NT Studio",
    "geo": [
     53.24431,
@@ -5093,7 +5201,11 @@
    "draussen": "drinnen",
    "link": "https://www.theater-lueneburg.de/heirat-mich-ein-bisschen",
    "anreise": "Deutschlandticket: Regionalzug ab Hamburg Hbf ca. 30 Min. bis Lüneburg, Theater ca. 15 Min. Fußweg · Auto: ca. 45 Min.",
-   "unsicher": "Dauer geschätzt"
+   "unsicher": "Dauer geschätzt",
+   "zeiten": {
+    "2027-01-24": "18:00",
+    "2027-02-07": "18:00"
+   }
   },
   {
    "id": "nacht-der-5-tenoere-laeiszhalle-2027-01-15",
@@ -5429,11 +5541,12 @@
    "id": "grosse-elbstrasse-275a-premiere-thalia-gaussstrasse",
    "daten": [
     "2027-01-16",
-    "2027-01-22"
+    "2027-01-22",
+    "2027-02-16"
    ],
    "zeit": "20:00",
    "dauer": 100,
-   "titel": "Große Elbstraße 275A (Mazlum Nergiz) – Premiere",
+   "titel": "Große Elbstraße 275A (Mazlum Nergiz)",
    "ort": "Thalia Gaußstraße, Ottensen",
    "geo": [
     53.55932,
@@ -5442,9 +5555,9 @@
    "region": "HH",
    "kategorie": "Bühne",
    "score": 70,
-   "beschreibung": "Uraufführung des Stücks von Mazlum Nergiz in der Regie von Emel Aydoğdu; Premiere mit Party, am 22.1. mit Publikumsgespräch.",
-   "einordnung": "Die einzige Thalia-Premiere in dieser Zeit: ein neues Stück mit Hamburger Adresse im Titel, an der Gaußstraße in Ottensen, ganz in der Nähe der Großen Elbstraße. Nach der Premiere wird gefeiert.",
-   "preis": "laut Thalia",
+   "beschreibung": "Uraufführung des Stücks von Mazlum Nergiz in der Regie von Emel Aydoğdu; am 16.1. Premiere mit Party, am 22.1. und 16.2. mit Publikumsgespräch.",
+   "einordnung": "Ein neues Stück mit Hamburger Adresse im Titel, an der Gaußstraße in Ottensen, ganz in der Nähe der Großen Elbstraße. Nach der Premiere am 16.1. wird gefeiert.",
+   "preis": "ab 28 €, erm. ab 11 €",
    "draussen": "drinnen",
    "link": "https://www.thalia-theater.de/de/stuecke/groe-elbstrae-275a/341",
    "unsicher": "Dauer nicht angegeben, geschätzt"
@@ -5499,11 +5612,17 @@
   {
    "id": "peer-gynt-tanzstueck-premiere-theater-lueneburg",
    "daten": [
-    "2027-01-16"
+    "2027-01-16",
+    "2027-01-20",
+    "2027-01-22",
+    "2027-01-28",
+    "2027-02-05",
+    "2027-02-13",
+    "2027-02-21"
    ],
    "zeit": "20:00",
    "dauer": 120,
-   "titel": "„Peer Gynt“ – Tanzstück (Premiere)",
+   "titel": "„Peer Gynt“ – Tanzstück",
    "ort": "Theater Lüneburg",
    "geo": [
     53.24431,
@@ -5513,12 +5632,15 @@
    "kategorie": "Bühne",
    "score": 58,
    "beschreibung": "Olaf Schmidt choreografiert Ibsens „nordischen Faust“ zu Griegs Schauspielmusik, mit Chor und Lüneburger Symphonikern.",
-   "einordnung": "Neues abendfüllendes Tanzstück der Lüneburger Ballettcompagnie: Ballettdirektor Olaf Schmidt und Boris von Poser erzählen Ibsens Geschichte vom egozentrischen Aufsteiger Peer, der arm und einsam heimkehrt, mit Edvard Griegs originaler Bühnenmusik (Musikalische Leitung Peter Foggitt), Chor und Extrachor. Premierenabend im Großen Haus; Einführung 30 Minuten vorher im Foyer.",
+   "einordnung": "Neues abendfüllendes Tanzstück der Lüneburger Ballettcompagnie: Ballettdirektor Olaf Schmidt und Boris von Poser erzählen Ibsens Geschichte vom egozentrischen Aufsteiger Peer, der arm und einsam heimkehrt, mit Edvard Griegs originaler Bühnenmusik (Musikalische Leitung Peter Foggitt), Chor und Extrachor. Premiere am 16.1. im Großen Haus; Einführung 30 Minuten vorher im Foyer.",
    "preis": "Preis nicht genannt",
    "draussen": "drinnen",
    "link": "https://www.theater-lueneburg.de/peer-gynt",
    "anreise": "Deutschlandticket: Regionalzug ab Hamburg Hbf ca. 30 Min. bis Lüneburg, Theater ca. 15 Min. Fußweg · Auto: ca. 45 Min.",
-   "unsicher": "Dauer geschätzt; weitere Termine noch nicht veröffentlicht"
+   "unsicher": "Dauer geschätzt",
+   "zeiten": {
+    "2027-02-21": "18:00"
+   }
   },
   {
    "id": "prima-facie-suzie-miller-schauspielhaus-kiel",
@@ -6923,7 +7045,7 @@
     "2027-01-23"
    ],
    "zeit": "19:30",
-   "dauer": 150,
+   "dauer": 120,
    "titel": "Figaro (Voraufführung)",
    "ort": "Thalia Theater, Alstertor",
    "geo": [
@@ -6938,15 +7060,15 @@
    "preis": "laut Thalia",
    "draussen": "drinnen",
    "link": "https://www.thalia-theater.de/de/stuecke/figaro/344",
-   "unsicher": "Dauer und Premierentermin nicht ausgelesen"
+   "unsicher": "Dauer aus einem späteren Kalendereintrag (6.3., 20–22 Uhr); Premiere ist am 13.2."
   },
   {
    "id": "sophia-ende-der-humanisten-st-pauli-theater-2027",
    "daten": [
     "2027-01-23",
     "2027-01-24",
+    "2027-01-25",
     "2027-01-26",
-    "2027-01-27",
     "2027-01-28",
     "2027-01-29",
     "2027-01-30"
@@ -6955,7 +7077,7 @@
    "zeiten": {
     "2027-01-24": "18:00"
    },
-   "dauer": 120,
+   "dauer": 145,
    "titel": "Sophia oder Das Ende der Humanisten (Moritz Rinke) mit Herbert Knaup",
    "ort": "St. Pauli Theater, Spielbudenplatz",
    "geo": [
@@ -6967,10 +7089,9 @@
    "score": 72,
    "beschreibung": "Komödie über einen pensionierten Professor, der sich eine Androidin anschafft, die außer Kontrolle gerät – mit Herbert Knaup, Judith Rosmair, Sinja Dieks und Holger Dexne; Regie Ulrich Waller.",
    "einordnung": "Moritz Rinkes KI-Komödie lief zuvor in Berlin und Wien; in Hamburg spielt Herbert Knaup die Hauptrolle, und Ex-Thalia-Schauspielerin Judith Rosmair kehrt als Androidin Sophia zurück. Ulrich Waller, Intendant des St. Pauli Theaters, führt Regie – Starbesetzung im ältesten Privattheater der Stadt.",
-   "preis": "laut St. Pauli Theater",
+   "preis": "So–Do 17,90–54,90 €, Fr/Sa 19,90–59,90 €",
    "draussen": "drinnen",
-   "link": "https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/sophia-oder-das-ende-der-humanisten-2/",
-   "unsicher": "Ob der 23.1. die Premiere ist, steht nicht in der Quelle; Spielplan des St. Pauli Theaters nicht direkt auslesbar (Daten über hamburg-tourism.de); Dauer geschätzt"
+   "link": "https://www.st-pauli-theater.de/programm/sophia-oder-das-ende-der-humanisten/"
   },
   {
    "id": "yael-naim-nochtspeicher-2027-01-23",
@@ -8509,21 +8630,25 @@
    "ort": "Thalia Theater, Alstertor",
    "kategorie": "Bühne",
    "daten": [
+    "2027-02-02",
     "2027-02-03"
    ],
    "zeit": "19:00",
-   "ende": "21:15",
    "beschreibung": "Bildertheater der katalanisch-französischen Compagnie Baro d'evel, seit der Avignon-Premiere auf Tour; deutsche Erstaufführung.",
    "einordnung": "Baro d'evel verbinden Zirkus, Tanz und Bildende Kunst; „Qui som?“ (Wer sind wir?) tourt seit der Premiere beim Festival d'Avignon. Die Erstaufführung am 2.2. endet erst 22:15, der Mittwochstermin um 19:00 endet 21:15 und passt besser. Anschließend Publikumsgespräch.",
-   "preis": "Preise siehe Link",
-   "link": "https://www.thalia-theater.de/en/lessingtage",
+   "preis": "ab 31 €, erm. ab 17 €",
+   "link": "https://www.thalia-theater.de/de/termine?date=2027-02-02",
    "score": 68,
    "region": "HH",
    "draussen": "drinnen",
    "geo": [
     53.55214,
     9.99867
-   ]
+   ],
+   "zeiten": {
+    "2027-02-02": "20:00"
+   },
+   "dauer": 135
   },
   {
    "id": "lessingtage-mephisto-jette-steckel-thalia",
@@ -8630,21 +8755,26 @@
    "kategorie": "Bühne",
    "daten": [
     "2027-02-13",
-    "2027-02-14"
+    "2027-02-14",
+    "2027-02-21"
    ],
    "zeit": "19:00",
-   "beschreibung": "Antú Romero Nunes inszeniert Beaumarchais' „Figaro“ in einer Fassung von Lucien Haug; Premierenabend am 13.2. mit Party.",
-   "einordnung": "Nunes gehört zu den prägenden Regisseuren des Thalia und ist für verspielte, musikalische Klassiker-Abende bekannt. Nach der Voraufführung im Januar listet das Festivalprogramm den 13.2. als Premiere mit anschließender Party, am 14.2. gibt es ein Publikumsgespräch. Dauer noch nicht angegeben.",
+   "beschreibung": "Antú Romero Nunes inszeniert Beaumarchais’ „Figaro“ in einer Fassung von Lucien Haug; Premiere am 13.2. mit Party, am 21.2. nachmittags.",
+   "einordnung": "Nunes gehört zu den prägenden Regisseuren des Thalia und ist für verspielte, musikalische Klassiker-Abende bekannt. Nach der Voraufführung im Januar ist am 13.2. Premiere mit anschließender Party, am 14.2. gibt es ein Publikumsgespräch, am 21.2. beginnt es schon um 15 Uhr.",
    "preis": "Preise siehe Link",
-   "link": "https://www.thalia-theater.de/en/lessingtage",
+   "link": "https://www.thalia-theater.de/de/stuecke/figaro/344",
    "score": 74,
-   "unsicher": "Thalia-Magazin nannte Premiere 23.1.; Festivalseite listet 13.2. als Premiere. Dauer unbekannt",
+   "unsicher": "Dauer aus einem späteren Kalendereintrag (6.3., 20–22 Uhr)",
    "region": "HH",
    "draussen": "drinnen",
    "geo": [
     53.55214,
     9.99867
-   ]
+   ],
+   "zeiten": {
+    "2027-02-21": "15:00"
+   },
+   "dauer": 120
   },
   {
    "id": "medea-in-athen-urauffuehrung-schauspielhaus",
@@ -9429,14 +9559,14 @@
    "ort": "Schmidt Theater, Spielbudenplatz",
    "region": "HH",
    "kategorie": "Comedy",
-   "beschreibung": "Abschluss-Show des Hamburger Comedy Pokals im Schmidt Theater (eine weitere Pokal-Show folgt am 1.2. im Tivoli).",
-   "einordnung": "Nach Hauptrunde und Halbfinale landet der Nachwuchswettbewerb im großen Schmidt Theater auf der Reeperbahn. Wer die Vorrunden verpasst hat, sieht hier die Acts, die sich durchgesetzt haben. Beginn am Sonntag schon um 19 Uhr.",
+   "beschreibung": "Pokal-Show im Schmidt Theater am Abend vor dem Finale (Mo 1.2., 19:30 Uhr, Schmidts Tivoli).",
+   "einordnung": "Zwischen Halbfinale (Sa 30.1.) und Finale (Mo 1.2.) macht der Nachwuchswettbewerb am Sonntag im großen Schmidt Theater auf dem Spielbudenplatz Station. Beginn schon um 19 Uhr.",
    "draussen": "drinnen",
    "link": "https://www.mvp.de/hamburg/veranstaltungen/hamburger-comedy-pokal-schmidt-theater/",
    "score": 50,
    "preis": "siehe Link",
    "dauer": 150,
-   "unsicher": "Ob dies oder die Tivoli-Show am 1.2. das Finale ist, geht aus der Quelle nicht klar hervor",
+   "unsicher": "Wer am 31.1. auftritt, sagt die Quelle nicht; Dauer geschätzt",
    "geo": [
     53.54914,
     9.96387
@@ -15111,16 +15241,18 @@
   {
    "id": "ein-maskenball-verdi-premiere-theater-luebeck",
    "daten": [
-    "2027-01-29"
+    "2027-01-29",
+    "2027-02-06",
+    "2027-02-21"
    ],
    "zeit": "19:30",
    "dauer": 180,
-   "titel": "Ein Maskenball (Verdi) – Premiere",
+   "titel": "Ein Maskenball (Verdi)",
    "ort": "Großes Haus, Theater Lübeck",
    "region": "LUE",
    "kategorie": "Bühne",
-   "beschreibung": "Neuproduktion von Verdis „Un ballo in maschera“ – Premiere im Großen Haus, Einführung 19 Uhr.",
-   "einordnung": "Verdis Oper um König Gustavo, der sich in die Frau seines engsten Vertrauten verliebt und auf einem Maskenball ermordet wird, gehört zu seinen dramatischsten mittleren Werken. Das Theater Lübeck bringt sie als große Musiktheater-Premiere des Winters heraus; am 18.1. gibt es vorab einen kostenlosen Einführungsabend mit öffentlicher Probe. Freitag, ca. 3 Stunden mit Pause.",
+   "beschreibung": "Neuproduktion von Verdis „Un ballo in maschera“ im Großen Haus; Premiere am 29.1.",
+   "einordnung": "Verdis Oper um König Gustavo, der sich in die Frau seines engsten Vertrauten verliebt und auf einem Maskenball ermordet wird. Das Theater Lübeck bringt sie als große Musiktheater-Premiere des Winters heraus. Am Sa 6.2. ist Theatertag für 20 €, am So 21.2. beginnt sie um 18 Uhr; ca. 3 Stunden mit Pause.",
    "draussen": "drinnen",
    "link": "https://www.theaterluebeck.de/produktionen/ein-maskenball_2026-27.html",
    "score": 60,
@@ -15128,7 +15260,11 @@
    "geo": [
     53.87016,
     10.68646
-   ]
+   ],
+   "zeiten": {
+    "2027-02-21": "18:00"
+   },
+   "unsicher": "Dauer geschätzt"
   },
   {
    "id": "ein-maskenball-oeffentliche-probe-theater-luebeck",
@@ -15157,49 +15293,55 @@
   {
    "id": "das-tagebuch-der-anne-frank-oper-frid-premiere-luebeck",
    "daten": [
-    "2027-01-23"
+    "2027-01-23",
+    "2027-02-12",
+    "2027-02-18"
    ],
    "zeit": "20:00",
    "dauer": 75,
-   "titel": "Das Tagebuch der Anne Frank – Mono-Oper von Grigori Frid (Premiere)",
+   "titel": "Das Tagebuch der Anne Frank – Mono-Oper von Grigori Frid",
    "ort": "Studio, Theater Lübeck",
    "region": "LUE",
    "kategorie": "Bühne",
-   "beschreibung": "Kammeroper in zwei Teilen nach Anne Franks Tagebuch, Premiere im Studio (verschoben vom 22.1.).",
-   "einordnung": "Grigori Frids Mono-Oper für eine Sängerin vertont Passagen aus dem Tagebuch – intime Form auf der kleinen Studiobühne. Die Premiere ist ausverkauft; weitere Termine laufen vor allem als mobile Schulvorstellungen.",
+   "beschreibung": "Kammeroper in zwei Teilen nach Anne Franks Tagebuch für eine Sängerin und Klavier, im Studio des Theater Lübeck.",
+   "einordnung": "Grigori Frids Mono-Oper vertont kurze Passagen aus dem Tagebuch – intime Form auf der kleinen Studiobühne. Die Premiere am 23.1. ist ausverkauft; im Februar gibt es zwei weitere Abende, sonst läuft das Stück in Schulen.",
    "draussen": "drinnen",
    "link": "https://www.theaterluebeck.de/produktionen/das-tagebuch-der-anne-frank_2026-27.html",
    "score": 48,
    "anreise": "Deutschlandticket: ca. 45 Min. ab Hamburg Hbf (Regionalexpress bis Lübeck Hbf) · Auto: ca. 50 Min. ab Wandsbek (A1)",
-   "ausverkauft": true,
    "geo": [
     53.86974,
     10.68668
-   ]
+   ],
+   "unsicher": "Dauer geschätzt"
   },
   {
    "id": "hand-in-hand-albrecht-metzger-urauffuehrung-studio-luebeck",
    "daten": [
     "2027-01-10",
-    "2027-01-31"
+    "2027-01-31",
+    "2027-02-20"
    ],
    "zeit": "18:30",
-   "dauer": 90,
+   "dauer": 105,
    "titel": "Hand in Hand (Albrecht Metzger) – Uraufführung",
    "ort": "Studio, Theater Lübeck",
    "region": "LUE",
    "kategorie": "Bühne",
-   "beschreibung": "Neues Stück von Albrecht Metzger im Studio des Theater Lübeck.",
-   "einordnung": "Uraufführung auf der kleinsten Bühne des Hauses – beide Januar-Termine (jeweils Sonntag 18:30) sind bereits ausverkauft, Restkarten allenfalls an der Abendkasse.",
+   "beschreibung": "Solostück von Albrecht Metzger mit Andreas Hutzel im Studio des Theater Lübeck. 1 Std. 45 Min. ohne Pause.",
+   "einordnung": "„Drama, Komik, Slapstick, Stille“ schreiben die Lübecker Nachrichten über den Abend, an dem Andreas Hutzel allein auf der Bühne steht. Die beiden Januar-Sonntage sind ausverkauft, am Samstag, 20.2., geht es weiter.",
    "draussen": "drinnen",
    "link": "https://www.theaterluebeck.de/produktionen/hand-in-hand_2026-27.html",
    "score": 40,
    "anreise": "Deutschlandticket: ca. 45 Min. ab Hamburg Hbf (Regionalexpress bis Lübeck Hbf) · Auto: ca. 50 Min. ab Wandsbek (A1)",
-   "ausverkauft": true,
    "geo": [
     53.86974,
     10.68668
-   ]
+   ],
+   "zeiten": {
+    "2027-02-20": "20:00"
+   },
+   "preis": "Januar ausverkauft; für den 20.2. gab es am 1.1. noch Karten"
   },
   {
    "id": "4-kammerkonzert-haus-eden-luebeck",
@@ -17575,6 +17717,1387 @@
    "draussen": "drinnen",
    "link": "https://molotowclub.com/programm/programm.php?nr=71093",
    "unsicher": "Beginn nicht genannt (Einlass 19:00); Ende geschätzt"
+  },
+  {
+   "id": "rawfather-cola-nur-bis-9-logo-2027",
+   "daten": [
+    "2027-01-30"
+   ],
+   "zeit": "19:30",
+   "dauer": 180,
+   "titel": "Rawfather, Cola nur bis 9 & Good Old Boys",
+   "ort": "Logo, Grindelallee",
+   "geo": [
+    53.56451,
+    9.9836
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 46,
+   "beschreibung": "Drei Hamburger Bands an einem Abend: geradliniger Rock, Punk-Reggae mit Pop und Rock’n’Roll der 50er.",
+   "einordnung": "Das Logo stellt drei lokale Bands vor, die kaum unterschiedlicher sein könnten: Rawfather spielt schnörkellosen Rock mit englischen Texten, Cola nur bis 9 mischt melodischen Rock, Punk-Reggae und Lounge-Hop, die Good Old Boys bringen Rockabilly.",
+   "preis": "VVK 20 €, AK 25 €",
+   "draussen": "drinnen",
+   "link": "https://www.logohamburg.de/event/rawfather_111644694/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "flying-circus-johnny-bob-logo-2027",
+   "daten": [
+    "2027-02-05"
+   ],
+   "zeit": "20:00",
+   "dauer": 165,
+   "titel": "Flying Circus & Johnny Bob",
+   "ort": "Logo, Grindelallee",
+   "geo": [
+    53.56451,
+    9.9836
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 50,
+   "beschreibung": "Hard Rock mit Prog-Einschlag aus dem Rheinland, mit Geige; dazu Johnny Bob.",
+   "einordnung": "Das Magazin Eclipsed vergleicht Flying Circus mit Deep Purple, Black Sabbath, King Crimson und Yes; das aktuelle Album heißt „The Eternal Moment“. Die beiden davor standen je zehn Wochen in den Top 20 der deutschen Rock- und Metal-Charts, der Deutschlandfunk widmete der Band 2022 eine ganze Sendung.",
+   "preis": "VVK 23 €, AK 28 €",
+   "draussen": "drinnen",
+   "link": "https://www.logohamburg.de/event/flying-circus_111575323/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "signs-of-the-swarm-logo-2027",
+   "daten": [
+    "2027-02-06"
+   ],
+   "zeit": "19:00",
+   "dauer": 210,
+   "titel": "Signs of the Swarm – mit Ten56., Oceans Ate Alaska & Face Yourself",
+   "ort": "Logo, Grindelallee",
+   "geo": [
+    53.56451,
+    9.9836
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 40,
+   "beschreibung": "Deathcore aus Pittsburgh, dazu drei weitere Bands – sehr hart.",
+   "einordnung": "Die Band stellt ihr Album „To Rid Myself of Truth“ vor; laut Veranstalter ist sie inzwischen ebenso von Meshuggah, Gojira und Fear Factory geprägt wie vom Deathcore. Vier Bands an einem Samstagabend, Beginn schon um 19 Uhr.",
+   "preis": "VVK 35 €",
+   "draussen": "drinnen",
+   "link": "https://www.logohamburg.de/event/signs-of-the-swarm_111586875/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "bandstand-goes-logo-2027",
+   "daten": [
+    "2027-02-12"
+   ],
+   "zeit": "20:00",
+   "dauer": 150,
+   "titel": "Bandstand goes Logo – Bands der Jugendmusikschule",
+   "ort": "Logo, Grindelallee",
+   "geo": [
+    53.56451,
+    9.9836
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 40,
+   "beschreibung": "Bands der Staatlichen Jugendmusikschule spielen einen Abend lang Pop, Rock und Jazz.",
+   "einordnung": "Von der Jazz-Combo bis zur Rockband zeigt der Fachbereich Jazz/Rock/Pop der Staatlichen Jugendmusikschule den Hamburger Nachwuchs auf einer richtigen Clubbühne. Kostet nur 8 €.",
+   "preis": "8 €",
+   "draussen": "drinnen",
+   "link": "https://www.logohamburg.de/event/bandstand-goes-logo_111633088/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "surfits-molly-hope-braszta-logo-2027",
+   "daten": [
+    "2027-02-13"
+   ],
+   "zeit": "20:00",
+   "dauer": 180,
+   "titel": "Surfits, Molly Hope & Braszta – Ska-Punk-Abend",
+   "ort": "Logo, Grindelallee",
+   "geo": [
+    53.56451,
+    9.9836
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 54,
+   "beschreibung": "Drei Bands mit Bläsern: Skapunk aus Elmshorn, Ska und Punk aus Hamburg und Ska mit etwas Polka.",
+   "einordnung": "Die Surfits spielen seit 1998 Ska-Punk mit Surf-Einschlag, Molly Hope Ska und Punk auf Deutsch und Englisch, Braszta Ska mit neun Leuten und dicker Bläserfraktion. Das Logo verspricht, dass auch die lässigsten Tanzmuffel mitmachen.",
+   "preis": "VVK 15 €, AK 18 €",
+   "draussen": "drinnen",
+   "link": "https://www.logohamburg.de/event/surfits_111622825/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "emergenza-logo-2027-02-19",
+   "daten": [
+    "2027-02-19"
+   ],
+   "zeit": "18:30",
+   "dauer": 210,
+   "titel": "Emergenza – Bandwettbewerb",
+   "ort": "Logo, Grindelallee",
+   "geo": [
+    53.56451,
+    9.9836
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 38,
+   "beschreibung": "Runde des internationalen Nachwuchswettbewerbs: mehrere Bands, Publikum und Fachjury entscheiden.",
+   "einordnung": "Emergenza gibt es seit 1992 in vielen Ländern. Publikum und Jury schicken die Besten weiter; das Deutschlandfinale ist im SO36 in Berlin, das Weltfinale beim Taubertal-Festival. Beginn schon um 18:30 Uhr.",
+   "preis": "VVK 18 €, AK 20 €",
+   "draussen": "drinnen",
+   "link": "https://www.logohamburg.de/event/emergenza_111614736/",
+   "unsicher": "Welche Bands spielen, steht noch nicht fest; Ende geschätzt"
+  },
+  {
+   "id": "mode-machine-depeche-mode-tribute-logo-2027",
+   "daten": [
+    "2027-02-20"
+   ],
+   "zeit": "20:00",
+   "dauer": 150,
+   "titel": "Mode Machine – Depeche Mode Tribute",
+   "ort": "Logo, Grindelallee",
+   "geo": [
+    53.56451,
+    9.9836
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 58,
+   "beschreibung": "Italienische Depeche-Mode-Tribute-Band mit Synthesizern, Gitarre und Live-Schlagzeug.",
+   "einordnung": "Mode Machine gibt es seit 2018; der Schlagzeuger orientiert sich an Christian Eigner, der auf den Welttourneen von Depeche Mode trommelt. Die Band tourt damit durch Clubs und Festivals in Italien, Deutschland, Österreich und Osteuropa.",
+   "preis": "VVK 25 €",
+   "draussen": "drinnen",
+   "link": "https://www.logohamburg.de/event/mode-machine_111606323/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "festival-for-the-masses-markthalle-2027",
+   "daten": [
+    "2027-01-29"
+   ],
+   "zeit": "20:00",
+   "dauer": 210,
+   "titel": "Festival for the Masses: Beborn Beton, Melotron & S.P.O.C.K",
+   "ort": "Markthalle Hamburg, Hauptbahnhof",
+   "geo": [
+    53.54901,
+    10.00681
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 54,
+   "beschreibung": "Drei Bands live zum 50. Geburtstag der Markthalle, danach Party.",
+   "einordnung": "Die Markthalle feiert 50 Jahre Haus und 35 Jahre „Party for the Masses“ mit zwei Abenden: Am Freitag spielen Beborn Beton, Melotron und S.P.O.C.K, am Samstag folgt die große Depeche-Mode-Party. Es gibt Einzel- und Kombitickets.",
+   "preis": "VVK ab 43,43 €",
+   "draussen": "drinnen",
+   "link": "https://markthalle-hamburg.de/konzerte/festival-for-the-masses/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "party-for-the-masses-markthalle-2027",
+   "daten": [
+    "2027-01-30"
+   ],
+   "zeit": "21:00",
+   "dauer": 300,
+   "titel": "Party for the Masses – Depeche-Mode-Party",
+   "ort": "Markthalle Hamburg, Hauptbahnhof",
+   "geo": [
+    53.54901,
+    10.00681
+   ],
+   "region": "HH",
+   "kategorie": "Party",
+   "score": 50,
+   "beschreibung": "Jährliche Depeche-Mode-Party auf zwei Floors: großer Saal und „Universe“-Floor im MarX.",
+   "einordnung": "Laut Markthalle kommen Fans dafür aus ganz Europa. Im großen Saal läuft „101 % Depeche Mode“, im MarX legt ein zweites DJ-Team auf. Am Abend davor spielen zum 35-jährigen Bestehen drei Bands live.",
+   "preis": "VVK 21,69 €",
+   "draussen": "drinnen",
+   "link": "https://markthalle-hamburg.de/konzerte/party-for-the-masses-18/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "grave-digger-markthalle-2027",
+   "daten": [
+    "2027-02-05"
+   ],
+   "zeit": "20:00",
+   "dauer": 210,
+   "titel": "Grave Digger – Legends Never Die Tour",
+   "ort": "Markthalle Hamburg, Hauptbahnhof",
+   "geo": [
+    53.54901,
+    10.00681
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 46,
+   "beschreibung": "Deutscher Heavy Metal mit Klassikern aus vier Jahrzehnten; dazu Motorjesus und Warwolf.",
+   "einordnung": "Grave Digger spielen Stücke aus über vier Jahrzehnten, darunter „Heavy Metal Breakdown“, „Rebellion“ und „Excalibur“, dazu neues Material. Warwolf eröffnen den Abend, danach kommen Motorjesus als Gäste.",
+   "preis": "VVK 48,25 €",
+   "draussen": "drinnen",
+   "link": "https://markthalle-hamburg.de/konzerte/grave-digger-2/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "goetz-widmann-markthalle-2027",
+   "daten": [
+    "2027-02-06"
+   ],
+   "zeit": "20:00",
+   "dauer": 150,
+   "titel": "Götz Widmann – 50 Jahre erster Vollrausch",
+   "ort": "Markthalle Hamburg, Hauptbahnhof",
+   "geo": [
+    53.54901,
+    10.00681
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 56,
+   "beschreibung": "Liedermacher mit direkten, oft sehr lustigen deutschen Texten.",
+   "einordnung": "Jubiläumstour; die Hymne dazu heißt „Verkacken mit Verstand“. Die Markthalle nennt Widmann einen der lustigsten deutschsprachigen Songwriter. Dasselbe Programm spielt er am 16.1. auch in der Pumpe in Kiel.",
+   "preis": "VVK 29,30 €",
+   "draussen": "drinnen",
+   "link": "https://markthalle-hamburg.de/konzerte/goetz-widmann-5/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "rue-oberkampf-markthalle-2027",
+   "daten": [
+    "2027-02-13"
+   ],
+   "zeit": "21:00",
+   "dauer": 120,
+   "titel": "Rue Oberkampf",
+   "ort": "Markthalle Hamburg, Hauptbahnhof",
+   "geo": [
+    53.54901,
+    10.00681
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 46,
+   "beschreibung": "Elektronische Band aus der Wave-Szene, 2016 von drei DJs gegründet.",
+   "einordnung": "Inzwischen ist Rue Oberkampf Headliner, zum Beispiel beim Wave-Gotik-Treffen, und tourt durch Europa und Kanada. Davor war sie Vorband von Molchat Doma, Lebanon Hanover und DAF. Später Beginn um 21 Uhr.",
+   "preis": "VVK 32 €",
+   "draussen": "drinnen",
+   "link": "https://markthalle-hamburg.de/konzerte/rue-oberkampf/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "metalchor-northern-ravens-markthalle-2027",
+   "daten": [
+    "2027-02-19"
+   ],
+   "zeit": "20:00",
+   "dauer": 150,
+   "titel": "Metalchor: Northern Ravens & Tunes of Darkness",
+   "ort": "Markthalle Hamburg, Hauptbahnhof",
+   "geo": [
+    53.54901,
+    10.00681
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 56,
+   "beschreibung": "Mehrstimmiger Chor singt Metal- und Hardrock-Hymnen, begleitet von einer Band.",
+   "einordnung": "Die 2024 gegründeten Northern Ravens singen Songs von Ghost, Megadeth, Powerwolf und Metallica in Chorarrangements mit Bandbegleitung. Der Abend wurde vom 15.1. verlegt, Karten gelten weiter.",
+   "preis": "VVK 22,70 €",
+   "draussen": "drinnen",
+   "link": "https://markthalle-hamburg.de/konzerte/metalchor-e-v-northern-ravens-tunes-of-darkness/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "wxw-dead-end-wrestling-markthalle-2027",
+   "daten": [
+    "2027-02-20",
+    "2027-02-21"
+   ],
+   "zeit": "19:00",
+   "zeiten": {
+    "2027-02-21": "18:00"
+   },
+   "dauer": 180,
+   "titel": "wXw Dead End 2027 – Wrestling",
+   "ort": "Markthalle Hamburg, Hauptbahnhof",
+   "geo": [
+    53.54901,
+    10.00681
+   ],
+   "region": "HH",
+   "kategorie": "Sport",
+   "score": 48,
+   "beschreibung": "Zwei Abende Live-Wrestling der Liga wXw: Samstag ab 19 Uhr, Sonntag ab 18 Uhr.",
+   "einordnung": "„Dead End“ füllt in der Markthalle ein ganzes Wochenende, jeder Abend hat ein eigenes Ticket. Einlass ist jeweils eine Stunde vorher.",
+   "preis": "39,55 € pro Abend",
+   "draussen": "drinnen",
+   "link": "https://markthalle-hamburg.de/konzerte/wrestling/",
+   "unsicher": "Kämpfe noch nicht angekündigt; Ende geschätzt"
+  },
+  {
+   "id": "wizthemc-mojo-club-2027",
+   "daten": [
+    "2027-02-20"
+   ],
+   "zeit": "19:00",
+   "dauer": 120,
+   "titel": "WizTheMc",
+   "ort": "Mojo Club, Reeperbahn",
+   "geo": [
+    53.54968,
+    9.96761
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 60,
+   "beschreibung": "Gitarren-Indie trifft Rap, Amapiano und Afropop; der Sänger ist in Lüneburg aufgewachsen.",
+   "einordnung": "Geboren in Kapstadt, aufgewachsen in Lüneburg, seit 2017 in Toronto: Mit „Show Me Love“ stand WizTheMc 2025 auf Platz 3 der deutschen Singlecharts, danach erschien die EP „Yebo“. Zuletzt war er vor drei Jahren im Mojo.",
+   "preis": "VVK 29,45 €",
+   "draussen": "drinnen",
+   "link": "https://www.mojo.de/programm/wizthemc-2/",
+   "unsicher": "Genannt ist nur der Einlass um 18 Uhr; Beginn und Ende geschätzt"
+  },
+  {
+   "id": "queer-poetry-slam-kampnagel-2027",
+   "daten": [
+    "2027-02-19"
+   ],
+   "zeit": "19:30",
+   "dauer": 150,
+   "titel": "Queer Poetry Slam",
+   "ort": "Kampnagel, k6, Winterhude",
+   "geo": [
+    53.5833,
+    10.02217
+   ],
+   "region": "HH",
+   "kategorie": "Lesung",
+   "score": 48,
+   "beschreibung": "Queere Stimmen auf der großen Bühne: persönlich, politisch, komisch, laut oder leise. Ca. 150 Minuten mit Pause.",
+   "einordnung": "„Keine Schubladen, keine Boxen. Nur starke Texte und Geschichten“, so kündigt Kampnagel den Slam an. Texte und Performances auf Deutsch, der Saal ist rollstuhlgerecht.",
+   "preis": "22 €, AK 24 €",
+   "draussen": "drinnen",
+   "link": "https://kampnagel.de/produktionen/grosseb%C3%BChne-queer-poetry-slam"
+  },
+  {
+   "id": "brokeback-mountain-altonaer-theater-2027",
+   "daten": [
+    "2027-01-24",
+    "2027-01-28",
+    "2027-01-29",
+    "2027-01-30",
+    "2027-01-31",
+    "2027-02-03",
+    "2027-02-04",
+    "2027-02-05",
+    "2027-02-06",
+    "2027-02-11",
+    "2027-02-12",
+    "2027-02-13",
+    "2027-02-18",
+    "2027-02-19",
+    "2027-02-21"
+   ],
+   "zeit": "19:30",
+   "zeiten": {
+    "2027-01-24": "19:00",
+    "2027-01-31": "18:00",
+    "2027-02-21": "18:00"
+   },
+   "dauer": 120,
+   "titel": "Brokeback Mountain – Schauspiel mit Songs",
+   "ort": "Altonaer Theater, Museumstraße",
+   "geo": [
+    53.54848,
+    9.93426
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 66,
+   "beschreibung": "Die Liebesgeschichte zweier Cowboys nach Annie Proulx, mit Songs von Dan Gillespie Sells. Premiere am 24.1., bis 28.2.",
+   "einordnung": "Ennis und Jack hüten in den Bergen von Wyoming eine Saison lang Schafe und kommen ihr Leben lang nicht voneinander los. Ashley Robinsons Fassung wurde 2023 in London uraufgeführt; die Songs stehen laut Theater in der Tradition amerikanischer Singer-Songwriter. Im Ensemble ist Helen Schneider, Regie führt Michael Schachermaier.",
+   "preis": "Preis siehe Theater",
+   "draussen": "drinnen",
+   "link": "https://www.altonaer-theater.de/programm/brokeback-mountain-2/",
+   "unsicher": "Dauer nicht angegeben, geschätzt"
+  },
+  {
+   "id": "achtsam-morden-altonaer-theater-2027",
+   "daten": [
+    "2027-01-27"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Achtsam morden (nach Karsten Dusse)",
+   "ort": "Altonaer Theater, Museumstraße",
+   "geo": [
+    53.54848,
+    9.93426
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 52,
+   "beschreibung": "Krimikomödie nach dem Bestseller: Ein Anwalt lernt Achtsamkeit und räumt damit in der Unterwelt auf. Ca. 2 Std. mit Pause.",
+   "einordnung": "Drei Leute spielen neunzehn Rollen: Anwalt Björn Diemel muss zum Achtsamkeitsseminar und wendet das Gelernte auf einen brutalen Mandanten an. Regie Axel Schneider. Mit zwei Stunden ab 19:30 Uhr auch mittwochs gut zu schaffen.",
+   "preis": "Preis siehe Theater",
+   "draussen": "drinnen",
+   "link": "https://www.altonaer-theater.de/programm/achtsam-morden/"
+  },
+  {
+   "id": "achtsam-morden-am-rande-der-welt-altonaer-theater-2027",
+   "daten": [
+    "2027-01-03",
+    "2027-02-14",
+    "2027-02-17"
+   ],
+   "zeit": "15:00",
+   "zeiten": {
+    "2027-02-14": "18:00",
+    "2027-02-17": "19:30"
+   },
+   "dauer": 120,
+   "titel": "Achtsam morden am Rande der Welt (nach Karsten Dusse)",
+   "ort": "Altonaer Theater, Museumstraße",
+   "geo": [
+    53.54848,
+    9.93426
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 54,
+   "beschreibung": "Finale der „Achtsam morden“-Reihe: Anwalt Björn Diemel pilgert auf dem Jakobsweg, und wieder gibt es Leichen.",
+   "einordnung": "Uraufführung nach dem Roman von Karsten Dusse, Premiere war am 28.11. Axel Schneider inszeniert den Mix aus Krimi, Satire und Selbstfindungstrip mit drei Darstellern. Der erste Teil läuft am 27.1. im selben Haus.",
+   "preis": "Preis siehe Theater",
+   "draussen": "drinnen",
+   "link": "https://www.altonaer-theater.de/programm/achtsam-morden-am-rande-der-welt/",
+   "unsicher": "Dauer nicht angegeben, geschätzt"
+  },
+  {
+   "id": "bestie-mensch-buehne-cipolla-altonaer-theater-2027",
+   "daten": [
+    "2027-02-07"
+   ],
+   "zeit": "18:00",
+   "dauer": 90,
+   "titel": "Bestie Mensch – Figurentheater mit Livemusik (Bühne Cipolla)",
+   "ort": "Altonaer Theater, Museumstraße",
+   "geo": [
+    53.54848,
+    9.93426
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 54,
+   "beschreibung": "Puppen, Masken und Livemusik nach Émile Zolas Krimi „La Bête Humaine“; nur an diesem Abend.",
+   "einordnung": "Die Bühne Cipolla erzählt Weltliteratur als Figurentheater. Zolas Roman von 1890 handelt von einem Eisenbahner, seiner Frau und ihrem Geliebten, die Eifersucht und Gier bis zum Mord treiben. Entstanden mit dem Theater Duisburg und der Shakespeare Company.",
+   "preis": "Preis siehe Theater",
+   "draussen": "drinnen",
+   "link": "https://www.altonaer-theater.de/programm/buehne-cipolla-2/",
+   "unsicher": "Dauer nicht angegeben, geschätzt"
+  },
+  {
+   "id": "division-katja-riemann-st-pauli-theater-2027",
+   "daten": [
+    "2027-02-02",
+    "2027-02-03",
+    "2027-02-04",
+    "2027-02-05",
+    "2027-02-06",
+    "2027-02-07"
+   ],
+   "zeit": "19:30",
+   "zeiten": {
+    "2027-02-07": "18:00"
+   },
+   "dauer": 120,
+   "titel": "Di•vi•si•on – mit Katja Riemann",
+   "ort": "St. Pauli Theater, Spielbudenplatz",
+   "geo": [
+    53.5491,
+    9.96299
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 64,
+   "beschreibung": "Katja Riemann solo als Genforscherin, deren Serum das Altern von Frauen stoppt und die 2045 dafür vor Gericht steht. Ca. 2 Std. mit Pause.",
+   "einordnung": "Katja Riemann hat das Stück mit ihrer Tochter Paula Romy geschrieben, die auch Regie führt. Sie spielt, singt und tanzt allein auf der Bühne; die Berliner Morgenpost schreibt von einem „sehr unterhaltsamen, manchmal saukomischen“ Abend. Gastspiel vom Renaissance-Theater Berlin.",
+   "preis": "19–54 €",
+   "draussen": "drinnen",
+   "link": "https://www.st-pauli-theater.de/programm/division/"
+  },
+  {
+   "id": "geheimnisse-bezzel-otto-st-pauli-theater-2027",
+   "daten": [
+    "2027-02-09",
+    "2027-02-10",
+    "2027-02-11",
+    "2027-02-12",
+    "2027-02-13",
+    "2027-02-14",
+    "2027-02-16",
+    "2027-02-17",
+    "2027-02-18",
+    "2027-02-19",
+    "2027-02-20",
+    "2027-02-21"
+   ],
+   "zeit": "19:30",
+   "zeiten": {
+    "2027-02-14": "18:00",
+    "2027-02-21": "18:00"
+   },
+   "dauer": 80,
+   "titel": "Geheimnisse – Komödie mit Sebastian Bezzel & Götz Otto",
+   "ort": "St. Pauli Theater, Spielbudenplatz",
+   "geo": [
+    53.5491,
+    9.96299
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 64,
+   "beschreibung": "Französische Komödie von Sébastien Blanc: Sebastian Bezzel spielt verfeindete Zwillinge, Götz Otto den Freund, der zu viel weiß. 80 Minuten ohne Pause.",
+   "einordnung": "Zwei Brüder vertrauen demselben Freund nacheinander ein Geheimnis an, das jeweils den anderen betrifft, und er soll schweigen. Bezzel kennt man als Eberhofer aus den Krimikomödien, Otto als Bösewicht aus einem Bond-Film. Der Abend ist auch unter der Woche vor 21 Uhr vorbei. Bis 25.2.",
+   "preis": "So–Do 12–59 €, Fr/Sa 17–65 €",
+   "draussen": "drinnen",
+   "link": "https://www.st-pauli-theater.de/programm/geheimnisse/",
+   "unsicher": "Das Theater nennt nur „9. bis 25. Februar“; dass montags frei ist, ist angenommen"
+  },
+  {
+   "id": "die-kleine-meerjungfrau-bastian-kraft-thalia-2027",
+   "daten": [
+    "2027-01-26",
+    "2027-02-19"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Die kleine Meerjungfrau – A Fluid Fairy Fantasy",
+   "ort": "Thalia Theater, Alstertor",
+   "geo": [
+    53.55214,
+    9.99867
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 70,
+   "beschreibung": "Bastian Kraft macht aus Andersens Märchen eine Drag-Show über Verwandlung; Deutsch und Englisch mit Übertiteln, 2 Std. ohne Pause.",
+   "einordnung": "Victoria Trauttmansdorff bekam für ihre Rolle den Rolf-Mares-Preis 2026. Die Meerjungfrau, die ihren Fischschwanz loswerden will, trifft auf Glitzer, Pailletten und die Frage, wer man sein darf. Am Fr 19.2. läuft das Stück zum 25. Mal, der 26.1. ist ausverkauft.",
+   "preis": "Preis siehe Theater (26.1. ausverkauft)",
+   "draussen": "drinnen",
+   "link": "https://www.thalia-theater.de/de/stuecke/die-kleine-meerjungfrau/176"
+  },
+  {
+   "id": "der-zerbrochne-krug-rupprecht-thalia-2027",
+   "daten": [
+    "2027-01-28",
+    "2027-02-17"
+   ],
+   "zeit": "19:30",
+   "zeiten": {
+    "2027-02-17": "20:00"
+   },
+   "dauer": 110,
+   "titel": "Der zerbrochne Krug (Kleist)",
+   "ort": "Thalia Theater, Alstertor",
+   "geo": [
+    53.55214,
+    9.99867
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 60,
+   "beschreibung": "Kleists böse Komödie über einen Dorfrichter, der die Wahrheit vertuschen will; Regie Lilja Rupprecht, 1 Std. 50 Min. ohne Pause.",
+   "einordnung": "Richter Adam will den Fall ohne Prüfung vom Tisch haben, doch Frau Marthe besteht auf Aufklärung. Am Do 28.1. ist Theatertag mit halben Preisen, und um 21:20 Uhr ist Schluss. Am 17.2. gibt es um 19:30 Uhr eine Einführung.",
+   "preis": "28.1. ab 12,50 €, sonst ab 25 €, erm. ab 14 €",
+   "draussen": "drinnen",
+   "link": "https://www.thalia-theater.de/de/stuecke/der-zerbrochne-krug/172"
+  },
+  {
+   "id": "between-the-river-and-the-sea-lessingtage-thalia-2027",
+   "daten": [
+    "2027-02-05",
+    "2027-02-11"
+   ],
+   "zeit": "20:30",
+   "dauer": 60,
+   "titel": "Lessingtage: Between the River and the Sea (Yousef Sweid)",
+   "ort": "Thalia Theater, Alstertor",
+   "geo": [
+    53.55214,
+    9.99867
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 60,
+   "beschreibung": "Solo des palästinensisch-israelischen Schauspielers Yousef Sweid über ein Leben zwischen zwei Welten; Englisch mit deutschen Übertiteln, 60 Minuten.",
+   "einordnung": "Sweid, geboren in Haifa, erzählt persönlich und mit Humor von Berlin und von seiner Kindheit als arabisches Kind im jüdischen Kindergarten. Das Solo ist seit der Premiere im April 2025 international unterwegs. Am 5.2. danach Publikumsgespräch und Party, am 11.2. Publikumsgespräch.",
+   "preis": "ab 17 €, erm. ab 11 €",
+   "draussen": "drinnen",
+   "link": "https://www.thalia-theater.de/de/stuecke/between-the-river-and-the-sea/385"
+  },
+  {
+   "id": "make-love-not-war-orit-nahmias-nachtasyl-2027",
+   "daten": [
+    "2027-02-05",
+    "2027-02-11"
+   ],
+   "zeit": "22:00",
+   "dauer": 60,
+   "titel": "Lessingtage: Make Love Not War (Orit Nahmias)",
+   "ort": "Nachtasyl im Thalia Theater, Alstertor",
+   "geo": [
+    53.55214,
+    9.99867
+   ],
+   "region": "HH",
+   "kategorie": "Comedy",
+   "score": 50,
+   "beschreibung": "Stand-up der israelischen Schauspielerin Orit Nahmias über Todesangst und Lebenslust; auf Englisch, 60 Minuten.",
+   "einordnung": "Nahmias prägt viele Inszenierungen von Yael Ronen. In ihrer Show geht es mit viel Selbstironie um Liebe, Sex, Trauma und Politik. Das Thalia empfiehlt sie direkt nach „Between the River and the Sea“ im selben Haus.",
+   "preis": "ab 22 €, erm. ab 11 €",
+   "draussen": "drinnen",
+   "link": "https://www.thalia-theater.de/de/stuecke/make-love-not-war/394"
+  },
+  {
+   "id": "school-of-seduction-lessingtage-thalia-gaussstrasse-2027",
+   "daten": [
+    "2027-02-06",
+    "2027-02-07"
+   ],
+   "zeit": "20:00",
+   "zeiten": {
+    "2027-02-07": "19:00"
+   },
+   "dauer": 75,
+   "titel": "Lessingtage: School of Seduction (Magda Szpecht)",
+   "ort": "Thalia Gaußstraße, Ottensen",
+   "geo": [
+    53.55932,
+    9.92546
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 58,
+   "beschreibung": "Investigativer Theaterabend über einen russischen „Verführungs-Guru“ in Warschau; Englisch mit deutschen Übertiteln, 75 Minuten.",
+   "einordnung": "Eine wahre Geschichte: Einer der Kursteilnehmer war der Schauspieler des Abends. Die polnische Regisseurin Magda Szpecht mischt Theater und Film und folgt den Spuren von Incels und Influencern bis zu Verbindungen zum Kreml. Am Samstag Deutschlandpremiere mit Einführung um 19:30 Uhr, am Sonntag Publikumsgespräch.",
+   "preis": "ab 35 €, erm. ab 17 €",
+   "draussen": "drinnen",
+   "link": "https://www.thalia-theater.de/de/stuecke/school-of-seduction/397"
+  },
+  {
+   "id": "handle-with-care-ontroerend-goed-thalia-box-2027",
+   "daten": [
+    "2027-02-11",
+    "2027-02-12"
+   ],
+   "zeit": "20:00",
+   "dauer": 70,
+   "titel": "Lessingtage: Handle with Care (Ontroerend Goed)",
+   "ort": "Thalia Gaußstraße Box, Ottensen",
+   "geo": [
+    53.55932,
+    9.92546
+   ],
+   "region": "HH",
+   "kategorie": "Erlebnis",
+   "score": 66,
+   "beschreibung": "Theater in einem Paket: keine Schauspieler, keine Technik – das Publikum packt aus und gestaltet den Abend selbst. Ca. 70 Minuten.",
+   "einordnung": "Mitten auf der Bühne steht ein Paket, irgendwann steht jemand auf und öffnet es, der Rest entsteht gemeinsam. Das Konzept der Gruppe Ontroerend Goed bekam von der Columbia University den Breakthroughs in Storytelling Award. Am 1.1. gab es nur noch wenige Karten.",
+   "preis": "ab 22 €, erm. ab 11 €",
+   "draussen": "drinnen",
+   "link": "https://www.thalia-theater.de/de/stuecke/handle-with-care/391"
+  },
+  {
+   "id": "to-my-little-boy-caren-jess-thalia-gaussstrasse-2027",
+   "daten": [
+    "2027-02-19"
+   ],
+   "zeit": "20:00",
+   "dauer": 100,
+   "titel": "To My Little Boy – Held aus Polyester (Caren Jeß)",
+   "ort": "Thalia Gaußstraße, Ottensen",
+   "geo": [
+    53.55932,
+    9.92546
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 72,
+   "beschreibung": "Porträt eines Geologen um die vierzig, der nicht erwachsen werden will; 1 Std. 40 Min. ohne Pause.",
+   "einordnung": "„Theater heute“ wählte den Text zum Stück des Jahres 2026, die Inszenierung von Marie Bues war zu den Mülheimer Theatertagen eingeladen. Aaron kümmert sich lieber um die Erde als um Menschen; sein wichtigster Gesprächspartner ist das Plüschschwein Tupper.",
+   "preis": "ab 28 €, erm. ab 11 €",
+   "draussen": "drinnen",
+   "link": "https://www.thalia-theater.de/de/stuecke/to-my-little-boy/174"
+  },
+  {
+   "id": "deutsches-haus-annette-hess-thalia-2027",
+   "daten": [
+    "2027-02-20"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "Deutsches Haus (nach Annette Hess)",
+   "ort": "Thalia Theater, Alstertor",
+   "geo": [
+    53.55214,
+    9.99867
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 64,
+   "beschreibung": "Eine junge Dolmetscherin übersetzt im Prozess über Auschwitz; Regie Jorinde Dröse, 2 Std. ohne Pause.",
+   "einordnung": "Eva hört im Gericht zum ersten Mal, was in Auschwitz geschehen ist, und fragt sich, ob wirklich niemand davon gewusst hat. Annette Hess schrieb auch „Ku’damm“ und „Weissensee“; die Uraufführung war im September 2026. Einführung um 19:30 Uhr.",
+   "preis": "ab 23 €, erm. ab 11 €",
+   "draussen": "drinnen",
+   "link": "https://www.thalia-theater.de/de/stuecke/deutsches-haus/336"
+  },
+  {
+   "id": "no-body-mable-preach-thalia-gaussstrasse-2027",
+   "daten": [
+    "2027-01-26"
+   ],
+   "zeit": "19:00",
+   "dauer": 70,
+   "titel": "No Body (Mable Preach)",
+   "ort": "Thalia Gaußstraße, Ottensen",
+   "geo": [
+    53.55932,
+    9.92546
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 52,
+   "beschreibung": "Eine Studentin findet nach einem rassistischen Vorfall Verbündete und sich selbst; mit Popkultur und Comic-Bildern, ab 12. 1 Std. 10 Min.",
+   "einordnung": "Die Hamburger Regisseurin Mable Preach stellt Fragen nach Solidarität, erzählt sie aber verspielt. Uraufführung war im Mai 2026. Ab 19 Uhr und nach 70 Minuten vorbei, also auch am Dienstag gut zu schaffen.",
+   "preis": "ab 28 €, erm. ab 11 €",
+   "draussen": "drinnen",
+   "link": "https://www.thalia-theater.de/de/stuecke/no-body/178"
+  },
+  {
+   "id": "boogie-woogie-brothers-zwingenberger-ernst-deutsch-theater-2027",
+   "daten": [
+    "2027-02-07"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Boogie Woogie Brothers – Axel & Torsten Zwingenberger",
+   "ort": "Ernst Deutsch Theater, Mundsburg",
+   "geo": [
+    53.56924,
+    10.0262
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 60,
+   "beschreibung": "Boogie-Woogie zu zweit: Axel Zwingenberger am Klavier, sein Bruder Torsten am Schlagzeug.",
+   "einordnung": "Axel Zwingenberger hat die Renaissance des Boogie-Woogie geprägt, Torsten spielt mit seinem eigenen „Drumming 5.1“. Die Brüder standen noch mit den großen Jazz- und Bluespionieren auf der Bühne.",
+   "preis": "30 €, erm. 15 €",
+   "draussen": "drinnen",
+   "link": "https://www.ernst-deutsch-theater.de/programm/veranstaltung/boogie-woogie-brothers-553",
+   "unsicher": "Dauer geschätzt"
+  },
+  {
+   "id": "effi-ach-effi-briest-ernst-deutsch-theater-2027",
+   "daten": [
+    "2027-02-18",
+    "2027-02-19",
+    "2027-02-20"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Effi, ach, Effi Briest (Moritz Franz Beichl)",
+   "ort": "Ernst Deutsch Theater, Mundsburg",
+   "geo": [
+    53.56924,
+    10.0262
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 56,
+   "beschreibung": "Komische, gesellschaftskritische Überschreibung „sehr frei nach Fontane“; Premiere am Do 18.2.",
+   "einordnung": "„Mit fast keinem Satz von Fontane“ kündigt das Theater den Abend an: Moritz Franz Beichl holt Effi aus ihrer Passivität und stellt ihre Sehnsüchte in den Mittelpunkt. Regie führt Anna Tenti. Am Sa 6.2. um 11 Uhr gibt es im Foyer eine kostenlose Matinee zum Stück.",
+   "preis": "24–44 €",
+   "draussen": "drinnen",
+   "link": "https://www.ernst-deutsch-theater.de/programm/veranstaltung/effi-ach-effi-briest-497",
+   "unsicher": "Dauer nicht angegeben, geschätzt"
+  },
+  {
+   "id": "the-last-five-years-komoedie-winterhude-2027",
+   "daten": [
+    "2027-02-05",
+    "2027-02-13",
+    "2027-02-14",
+    "2027-02-19",
+    "2027-02-20"
+   ],
+   "zeit": "19:30",
+   "zeiten": {
+    "2027-02-14": "18:00"
+   },
+   "dauer": 90,
+   "titel": "The Last Five Years – Kammermusical im Kleinen Saal",
+   "ort": "Komödie Winterhuder Fährhaus",
+   "geo": [
+    53.59372,
+    9.99425
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 52,
+   "beschreibung": "Jason Robert Browns Musical über fünf Jahre Liebe: Sie erzählt vom Ende her, er vom Anfang. Premiere am 5.2., bis 24.3.",
+   "einordnung": "Nur einmal treffen sich die beiden Zeitlinien. Alexandra Kurzeja führt Regie und spielt Cathy, am Klavier sitzt Anke Pan. Gespielt wird auf Deutsch in einem reduzierten Bühnenraum; dasselbe Stück läuft auch im Theater Lübeck.",
+   "preis": "Preis siehe Theater",
+   "draussen": "drinnen",
+   "link": "https://komoedie-hamburg.de/komoedien/the-last-five-years",
+   "unsicher": "Dauer nicht angegeben, geschätzt"
+  },
+  {
+   "id": "salut-salon-heimat-komoedie-winterhude-2027",
+   "daten": [
+    "2027-02-08",
+    "2027-02-15"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Salut Salon: Heimat",
+   "ort": "Komödie Winterhuder Fährhaus",
+   "geo": [
+    53.59372,
+    9.99425
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 58,
+   "beschreibung": "Das Hamburger Quartett mit zwei Geigen, Cello und Klavier verbindet Klassik mit Komik, Tango und Tatort.",
+   "einordnung": "Salut Salon treten seit über 20 Jahren in Konzerthäusern weltweit auf, die New York Times schrieb von „classical comedy“. „Heimat“ ist nach „Liebe“ und „Träume“ der letzte Teil einer Trilogie und kommt wegen des Erfolgs noch einmal in die Komödie.",
+   "preis": "Preis siehe Theater",
+   "draussen": "drinnen",
+   "link": "https://komoedie-hamburg.de/komoedie-extra/salut-salon-heimat",
+   "unsicher": "Dauer nicht angegeben, geschätzt"
+  },
+  {
+   "id": "love-letters-schudt-hartmann-komoedie-winterhude-2027",
+   "daten": [
+    "2027-02-14"
+   ],
+   "zeit": "11:30",
+   "dauer": 90,
+   "titel": "Love Letters – mit Anna Schudt & Jörg Hartmann",
+   "ort": "Komödie Winterhuder Fährhaus",
+   "geo": [
+    53.59372,
+    9.99425
+   ],
+   "region": "HH",
+   "kategorie": "Lesung",
+   "score": 62,
+   "beschreibung": "Das Ermittlerpaar Bönisch und Faber aus dem Dortmunder „Tatort“ liest Gurneys Liebesgeschichte in Briefen.",
+   "einordnung": "Andy und Melissa schreiben sich von der Schulbank an ihr Leben lang und finden doch nicht zusammen. Anna Schudt bekam 2018 einen Emmy, Jörg Hartmann den Grimme-Preis für „Weissensee“. Sonntagvormittag am Valentinstag.",
+   "preis": "Preis siehe Theater",
+   "draussen": "drinnen",
+   "link": "https://komoedie-hamburg.de/komoedie-extra/anna-schudt-joerg-hartmann-love-letters",
+   "unsicher": "Dauer nicht angegeben, geschätzt"
+  },
+  {
+   "id": "berta-das-ei-ist-hart-loriot-komoedie-winterhude-2027",
+   "daten": [
+    "2027-02-21"
+   ],
+   "zeit": "11:30",
+   "dauer": 90,
+   "titel": "„Berta, das Ei ist hart!“ – Loriot-Lesung mit Musik",
+   "ort": "Komödie Winterhuder Fährhaus",
+   "geo": [
+    53.59372,
+    9.99425
+   ],
+   "region": "HH",
+   "kategorie": "Lesung",
+   "score": 56,
+   "beschreibung": "Martin Brambach und Christine Sommer lesen Loriots Ehe-Dialoge, Dietmar Loeffler macht die Musik.",
+   "einordnung": "Vom zu lang gekochten Frühstücksei bis zur Eheberatung: Die beiden Schauspieler spielen die bekanntesten Dialoge von Vicco von Bülow als musikalische Lesung am Sonntagvormittag.",
+   "preis": "Preis siehe Theater",
+   "draussen": "drinnen",
+   "link": "https://komoedie-hamburg.de/komoedie-extra/berta-das-ei-ist-hart-musikalische-lesung-nach-loriot",
+   "unsicher": "Dauer nicht angegeben, geschätzt"
+  },
+  {
+   "id": "feel-hamburg-podcast-mary-roos-komoedie-winterhude-2027",
+   "daten": [
+    "2027-02-07"
+   ],
+   "zeit": "11:30",
+   "dauer": 90,
+   "titel": "NDR-Podcast „Feel Hamburg“ live – Gast: Mary Roos",
+   "ort": "Komödie Winterhuder Fährhaus",
+   "geo": [
+    53.59372,
+    9.99425
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 40,
+   "beschreibung": "Daniel Kaiser nimmt seinen NDR-Podcast vor Publikum auf; zu Gast ist die Schlagersängerin Mary Roos.",
+   "einordnung": "Der Podcast fragt Persönlichkeiten der Stadt, wie sich Hamburg anfühlt. Mary Roos, bekannt durch „Arizona Man“ und „Aufrecht geh’n“, erzählt von ihrer Karriere und ihrer Beziehung zu Hamburg.",
+   "preis": "Preis siehe Theater",
+   "draussen": "drinnen",
+   "link": "https://komoedie-hamburg.de/komoedie-extra/ndr-feel-hamburg-podcast-gast-mary-roos",
+   "unsicher": "Dauer nicht angegeben, geschätzt"
+  },
+  {
+   "id": "offene-zweierbeziehung-theater-lueneburg-2027",
+   "daten": [
+    "2027-02-04",
+    "2027-02-14",
+    "2027-02-21"
+   ],
+   "zeit": "18:00",
+   "zeiten": {
+    "2027-02-04": "20:00"
+   },
+   "dauer": 110,
+   "titel": "Offene Zweierbeziehung (Franca Rame & Dario Fo)",
+   "ort": "Theater Lüneburg, T.NT Studio",
+   "geo": [
+    53.24431,
+    10.40645
+   ],
+   "region": "LG",
+   "kategorie": "Bühne",
+   "score": 48,
+   "beschreibung": "Beziehungskomödie mit Isabel Arlt und „Rote Rosen“-Darsteller Gerry Hungbauer; 1 Std. 50 Min. mit Pause.",
+   "einordnung": "Das Zwei-Personen-Stück von 1983 gehört zu den meistgespielten in Deutschland. Das Paar pendelt zwischen offener Beziehung und langjähriger Ehe und bezieht das Publikum immer wieder ein. Gespielt wird im kleinen Studio, Regie Gerhard Weber.",
+   "preis": "Preis nicht genannt",
+   "draussen": "drinnen",
+   "link": "https://www.theater-lueneburg.de/offene-zweierbeziehung",
+   "anreise": "Deutschlandticket: Regionalzug ab Hamburg Hbf ca. 30 Min. bis Lüneburg, Theater ca. 15 Min. Fußweg · Auto: ca. 45 Min."
+  },
+  {
+   "id": "herkunft-sasa-stanisic-theater-lueneburg-2027",
+   "daten": [
+    "2027-02-19"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "Herkunft (nach Saša Stanišić) – Premiere",
+   "ort": "Theater Lüneburg",
+   "geo": [
+    53.24431,
+    10.40645
+   ],
+   "region": "LG",
+   "kategorie": "Bühne",
+   "score": 60,
+   "beschreibung": "Der Roman über Flucht, Erinnerung und Zufall als Schauspiel mit Livemusik; Regie Jakob Arnold.",
+   "einordnung": "Stanišić floh mit seiner Familie aus Višegrad nach Heidelberg und lebt heute in Hamburg. Sein Buch handelt vom „ersten Zufall unserer Biographie: irgendwo geboren werden“ und von der Großmutter, die ihre Erinnerung verliert. Einführung 30 Minuten vorher im Foyer.",
+   "preis": "Preis nicht genannt",
+   "draussen": "drinnen",
+   "link": "https://www.theater-lueneburg.de/herkunft",
+   "anreise": "Deutschlandticket: Regionalzug ab Hamburg Hbf ca. 30 Min. bis Lüneburg, Theater ca. 15 Min. Fußweg · Auto: ca. 45 Min.",
+   "unsicher": "Dauer nicht angegeben, geschätzt"
+  },
+  {
+   "id": "mare-balticum-rechercheprojekt-theater-luebeck-2027",
+   "daten": [
+    "2027-02-06",
+    "2027-02-12"
+   ],
+   "zeit": "20:00",
+   "dauer": 100,
+   "titel": "Mare Balticum – Rechercheprojekt über die Ostsee",
+   "ort": "Kammerspiele, Theater Lübeck",
+   "geo": [
+    53.86975,
+    10.68617
+   ],
+   "region": "LUE",
+   "kategorie": "Bühne",
+   "score": 54,
+   "beschreibung": "Helge Schmidt und sein Team erzählen von der Ostsee zwischen Umweltschutz, Urlaub und Kriegsgefahr, mit Videointerviews.",
+   "einordnung": "Große Zusammenhänge und kleine Geschichten: Munition am Meeresgrund, schlechter werdendes Wasser und die neue politische Spannung seit Russlands Angriff auf die Ukraine. Am Sa 6.2. ist Premiere, am Fr 12.2. Theatertag für 15 €.",
+   "preis": "12.2. 15 € (Theatertag), sonst Preis nicht geprüft",
+   "draussen": "drinnen",
+   "link": "https://www.theaterluebeck.de/produktionen/mare-balticum_2026-27.html",
+   "anreise": "Deutschlandticket: ca. 45 Min. ab Hamburg Hbf (Regionalexpress bis Lübeck Hbf), dann ca. 10–20 Min. zu Fuß/Bus · Auto: ca. 50–60 Min. (A1)",
+   "hohwacht": true,
+   "unsicher": "Dauer nicht angegeben, geschätzt"
+  },
+  {
+   "id": "die-nibelungen-hildensaga-theater-luebeck-2027",
+   "daten": [
+    "2027-02-13"
+   ],
+   "zeit": "19:30",
+   "dauer": 150,
+   "titel": "Die Nibelungen – hildensaga. ein königinnendrama (Premiere)",
+   "ort": "Großes Haus, Theater Lübeck",
+   "geo": [
+    53.87016,
+    10.68646
+   ],
+   "region": "LUE",
+   "kategorie": "Bühne",
+   "score": 56,
+   "beschreibung": "Ferdinand Schmalz erzählt das Heldenepos neu: Kriemhild und Brünhild als Verbündete statt als Rivalinnen.",
+   "einordnung": "Tilo Nest inszeniert die Neufassung im Großen Haus, nach seinem „Besuch der alten Dame“ an derselben Bühne. Beide Frauen behaupten sich in einer Welt aus Gewalt, Intrigen und Zwängen. Samstag, Premierenabend.",
+   "preis": "Karten, Preis nicht geprüft",
+   "draussen": "drinnen",
+   "link": "https://www.theaterluebeck.de/produktionen/die-nibelungen-hildensaga-ein-koeniginnendrama_2026-27.html",
+   "anreise": "Deutschlandticket: ca. 45 Min. ab Hamburg Hbf (Regionalexpress bis Lübeck Hbf), dann ca. 10–20 Min. zu Fuß/Bus · Auto: ca. 50–60 Min. (A1)",
+   "hohwacht": true,
+   "unsicher": "Dauer nicht angegeben, geschätzt"
+  },
+  {
+   "id": "ulla-meinecke-bessere-zeiten-theater-luebeck-2027",
+   "daten": [
+    "2027-02-07"
+   ],
+   "zeit": "19:00",
+   "dauer": 120,
+   "titel": "Ulla Meinecke – Bessere Zeiten! (mit Reinmar Henschke)",
+   "ort": "Kammerspiele, Theater Lübeck",
+   "geo": [
+    53.86975,
+    10.68617
+   ],
+   "region": "LUE",
+   "kategorie": "Konzert",
+   "score": 46,
+   "beschreibung": "Liedermacherin Ulla Meinecke mit alten Hits, neuen Liedern und Geschichten über die Liebe.",
+   "einordnung": "Die selbsternannte „Hardcore-Romantikerin“ singt und erzählt mit Ironie vom Alltag und von der Liebe, begleitet von Reinmar Henschke. Sie ist seit über dreißig Jahren dabei und hat mehr als eine Million Alben verkauft.",
+   "preis": "Preis nicht geprüft",
+   "draussen": "drinnen",
+   "link": "https://www.theaterluebeck.de/produktionen/ulla-meinecke-bessere-zeiten-tour-25-26_2026-27.html",
+   "anreise": "Deutschlandticket: ca. 45 Min. ab Hamburg Hbf (Regionalexpress bis Lübeck Hbf), dann ca. 10–20 Min. zu Fuß/Bus · Auto: ca. 50–60 Min. (A1)",
+   "hohwacht": true,
+   "unsicher": "Dauer nicht angegeben, geschätzt"
+  },
+  {
+   "id": "harald-schmidt-bernadette-schoog-theater-luebeck-2027",
+   "daten": [
+    "2027-02-17"
+   ],
+   "zeit": "19:30",
+   "dauer": 110,
+   "titel": "Harald Schmidt im Gespräch mit Bernadette Schoog",
+   "ort": "Großes Haus, Theater Lübeck",
+   "geo": [
+    53.87016,
+    10.68646
+   ],
+   "region": "LUE",
+   "kategorie": "Comedy",
+   "score": 54,
+   "beschreibung": "Talkabend mit dem früheren Late-Night-Moderator, grob entlang seiner Biografie.",
+   "einordnung": "Jeder Abend verläuft anders, je nachdem, was gerade los ist und wie Schoog das Gespräch eröffnet. Das Theater verspricht es scharfsinnig und witzig, böse und nachdenklich.",
+   "preis": "Karten, Preis nicht geprüft",
+   "draussen": "drinnen",
+   "link": "https://www.theaterluebeck.de/produktionen/harald-schmidt-und-bernadette-schoog.html",
+   "anreise": "Deutschlandticket: ca. 45 Min. ab Hamburg Hbf (Regionalexpress bis Lübeck Hbf), dann ca. 10–20 Min. zu Fuß/Bus · Auto: ca. 50–60 Min. (A1)",
+   "hohwacht": true,
+   "unsicher": "Dauer nicht angegeben, geschätzt"
+  },
+  {
+   "id": "simone-solga-empore-buchholz-2027",
+   "daten": [
+    "2027-02-05"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "Simone Solga: Sie kennen mich!",
+   "ort": "EMPORE Buchholz",
+   "geo": [
+    53.32717,
+    9.87867
+   ],
+   "region": "LG",
+   "kategorie": "Comedy",
+   "score": 42,
+   "beschreibung": "Politisches Kabarett über Inkompetenz, Größenwahn und Doppelmoral.",
+   "einordnung": "Solga nimmt sich in ihrem neuen Programm die deutsche Politik vor. Die Süddeutsche Zeitung schreibt, ihre Salven träfen „ziemlich oft ins Schwarze“.",
+   "preis": "32,20–36,60 €",
+   "draussen": "drinnen",
+   "link": "https://empore-buchholz.de/veranstaltung/simone-solga/",
+   "anreise": "Deutschlandticket: ca. 35 Min. ab Hamburg Hbf (Regionalzug bis Buchholz) · Auto: ca. 40 Min. ab Wandsbek (A1)",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "gospel-train-empore-buchholz-2027",
+   "daten": [
+    "2027-02-06"
+   ],
+   "zeit": "19:00",
+   "dauer": 130,
+   "titel": "Gospel Train – Lebensfreude pur",
+   "ort": "EMPORE Buchholz",
+   "geo": [
+    53.32717,
+    9.87867
+   ],
+   "region": "LG",
+   "kategorie": "Konzert",
+   "score": 46,
+   "beschreibung": "Hamburger Gospelchor mit Band unter Peter Schuldt, mit der neuen Live-CD.",
+   "einordnung": "Der Chor kommt nach ausverkauften Konzerten in Hamburg zurück nach Buchholz. Laut Ankündigung hält es das Publikum mit der Band nicht lange auf den Sitzen. Beginn schon um 19 Uhr.",
+   "preis": "25,60–30 €",
+   "draussen": "drinnen",
+   "link": "https://empore-buchholz.de/veranstaltung/gospel-train/",
+   "anreise": "Deutschlandticket: ca. 35 Min. ab Hamburg Hbf (Regionalzug bis Buchholz) · Auto: ca. 40 Min. ab Wandsbek (A1)",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "the-queen-kings-empore-buchholz-2027",
+   "daten": [
+    "2027-02-12"
+   ],
+   "zeit": "20:00",
+   "dauer": 150,
+   "titel": "The Queen Kings – Bohemian Rhapsody",
+   "ort": "EMPORE Buchholz",
+   "geo": [
+    53.32717,
+    9.87867
+   ],
+   "region": "LG",
+   "kategorie": "Konzert",
+   "score": 60,
+   "beschreibung": "Queen-Tribute mit den Songs aus dem Film „Bohemian Rhapsody“ und dem Live-Aid-Set.",
+   "einordnung": "Die Band um Sänger Sascha Krebs tourt seit vielen Jahren durch Europa. Mitglieder haben schon mit Brian May und Roger Taylor gearbeitet und im Musical „We Will Rock You“ gespielt. Es gibt Sitz- und Stehplätze.",
+   "preis": "Sitzplatz 35,50 €, Stehplatz 30 €, AK 40/35 €",
+   "draussen": "drinnen",
+   "link": "https://empore-buchholz.de/veranstaltung/the-queen-kings/",
+   "anreise": "Deutschlandticket: ca. 35 Min. ab Hamburg Hbf (Regionalzug bis Buchholz) · Auto: ca. 40 Min. ab Wandsbek (A1)",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "vocaldente-empore-buchholz-2027",
+   "daten": [
+    "2027-02-14"
+   ],
+   "zeit": "18:00",
+   "dauer": 120,
+   "titel": "Vocaldente – Best of aus 20 Jahren",
+   "ort": "EMPORE Buchholz",
+   "geo": [
+    53.32717,
+    9.87867
+   ],
+   "region": "LG",
+   "kategorie": "Konzert",
+   "score": 44,
+   "beschreibung": "Fünf Sänger a cappella mit dem Besten aus 20 Jahren.",
+   "einordnung": "Vocaldente feiern ihr Bühnenjubiläum mit den Höhepunkten ihrer Programme, ganz ohne Instrumente. Der Sonntagabend beginnt schon um 18 Uhr.",
+   "preis": "31,10–35,50 €",
+   "draussen": "drinnen",
+   "link": "https://empore-buchholz.de/veranstaltung/vocaldente/",
+   "anreise": "Deutschlandticket: ca. 35 Min. ab Hamburg Hbf (Regionalzug bis Buchholz) · Auto: ca. 40 Min. ab Wandsbek (A1)",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "rock4-music-of-queen-empore-buchholz-2027",
+   "daten": [
+    "2027-02-19"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "Rock4 – The Music of Queen: A Night at the Opera",
+   "ort": "EMPORE Buchholz",
+   "geo": [
+    53.32717,
+    9.87867
+   ],
+   "region": "LG",
+   "kategorie": "Konzert",
+   "score": 58,
+   "beschreibung": "Vier Niederländer singen Queens Album „A Night at the Opera“ komplett a cappella.",
+   "einordnung": "Alle Songs des Albums nur mit Stimmen, am Ende „Bohemian Rhapsody“, dazu Hits wie „Killer Queen“ und „Innuendo“. Am 1.1. gab es nur noch wenige Karten.",
+   "preis": "30–35,50 €",
+   "draussen": "drinnen",
+   "link": "https://empore-buchholz.de/veranstaltung/rock-4-2/",
+   "anreise": "Deutschlandticket: ca. 35 Min. ab Hamburg Hbf (Regionalzug bis Buchholz) · Auto: ca. 40 Min. ab Wandsbek (A1)",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "lalelu-urlaub-vom-hirn-empore-buchholz-2027",
+   "daten": [
+    "2027-02-20"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "LaLeLu: Urlaub vom Hirn",
+   "ort": "EMPORE Buchholz",
+   "geo": [
+    53.32717,
+    9.87867
+   ],
+   "region": "LG",
+   "kategorie": "Comedy",
+   "score": 48,
+   "beschreibung": "A-cappella-Comedy aus Hamburg mit Parodien und Satire.",
+   "einordnung": "Zwei Stunden „ohne Geräte, ohne Stecker und ohne Empfang“ verspricht das Quartett in seinem neuen Programm. Am 1.1. waren nur noch wenige Karten da.",
+   "preis": "33,30–36,60 €",
+   "draussen": "drinnen",
+   "link": "https://empore-buchholz.de/veranstaltung/lalelu/",
+   "anreise": "Deutschlandticket: ca. 35 Min. ab Hamburg Hbf (Regionalzug bis Buchholz) · Auto: ca. 40 Min. ab Wandsbek (A1)"
+  },
+  {
+   "id": "le-nozze-di-figaro-mhl-kub-bad-oldesloe-2027",
+   "daten": [
+    "2027-01-30",
+    "2027-01-31"
+   ],
+   "zeit": "19:00",
+   "zeiten": {
+    "2027-01-31": "17:00"
+   },
+   "dauer": 180,
+   "titel": "Le nozze di Figaro – Musikhochschule Lübeck",
+   "ort": "KuB Bad Oldesloe",
+   "geo": [
+    53.81048,
+    10.37262
+   ],
+   "region": "AHR",
+   "kategorie": "Bühne",
+   "score": 50,
+   "beschreibung": "Mozarts Oper mit jungen Sängerinnen, Sängern und Musikern der Musikhochschule Lübeck.",
+   "einordnung": "In der Reihe „Junges Musiktheater“ bringen Hochschule und KuB die Oper um Liebe, Eifersucht und Verwechslungen gemeinsam auf die Bühne. Am Sonntag beginnt sie schon um 17 Uhr.",
+   "preis": "VVK 19,50 €, erm. 13,50 €, AK 21,50 €",
+   "draussen": "drinnen",
+   "link": "https://www.kub-badoldesloe.de/veranstaltungen/veranstaltung/le-nozze-di-figaro.html",
+   "anreise": "Deutschlandticket: ca. 30 Min. mit RE8 ab Hamburg Hbf (RB81 ca. 45 Min.), KuB ca. 5 Min. zu Fuß vom Bahnhof · Auto: ca. 35 Min. ab Wandsbek",
+   "unsicher": "Dauer nicht angegeben, geschätzt"
+  },
+  {
+   "id": "plewka-schmedtje-between-the-lights-kub-bad-oldesloe-2027",
+   "daten": [
+    "2027-02-05"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "Jan Plewka & Marco Schmedtje: Between the Lights",
+   "ort": "KuB Bad Oldesloe",
+   "geo": [
+    53.81048,
+    10.37262
+   ],
+   "region": "AHR",
+   "kategorie": "Konzert",
+   "score": 58,
+   "beschreibung": "Ruhiges Konzert zu zweit mit Liedern über Abschied und das Leben, von „Killing Me Softly“ bis „Wonderful Life“.",
+   "einordnung": "„Mal in Dur, mal in Moll“, mit Humor und ausdrücklich zum Mitsingen: Plewka und Schmedtje sind seit Jahren Stammgäste im KuB. Einen Tag später spielen die beiden im Nochtspeicher auf St. Pauli.",
+   "preis": "Preis nicht geprüft",
+   "draussen": "drinnen",
+   "link": "https://www.kub-badoldesloe.de/veranstaltungen/veranstaltung/jan-plewka-marco-schmedtje-between-the-lights-2.html",
+   "anreise": "Deutschlandticket: ca. 30 Min. mit RE8 ab Hamburg Hbf (RB81 ca. 45 Min.), KuB ca. 5 Min. zu Fuß vom Bahnhof · Auto: ca. 35 Min. ab Wandsbek",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "werner-momsen-tiere-sensationen-kub-bad-oldesloe-2027",
+   "daten": [
+    "2027-02-06"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "Werner Momsen: Momsen, Tiere, Sensationen",
+   "ort": "KuB Bad Oldesloe",
+   "geo": [
+    53.81048,
+    10.37262
+   ],
+   "region": "AHR",
+   "kategorie": "Comedy",
+   "score": 42,
+   "beschreibung": "Streifzug durch die absurde Welt der Tiere, von kopflosen Küchenschaben bis zum Stachelproblem der Igel.",
+   "einordnung": "Seit Milliarden Jahren wird munter experimentiert, sagt Momsen und fragt, was eigentlich der Plan ist. Ein Comedy-Abend, der Lust auf die Natur vor der Haustür macht.",
+   "preis": "Preis nicht geprüft",
+   "draussen": "drinnen",
+   "link": "https://www.kub-badoldesloe.de/veranstaltungen/veranstaltung/werner-momsen-momsen-tiere-sensationen.html",
+   "anreise": "Deutschlandticket: ca. 30 Min. mit RE8 ab Hamburg Hbf (RB81 ca. 45 Min.), KuB ca. 5 Min. zu Fuß vom Bahnhof · Auto: ca. 35 Min. ab Wandsbek",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "lol-comedy-blind-date-kub-bad-oldesloe-2027",
+   "daten": [
+    "2027-02-19"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "LOL: Das Comedy Blind Date",
+   "ort": "KuB Bad Oldesloe",
+   "geo": [
+    53.81048,
+    10.37262
+   ],
+   "region": "AHR",
+   "kategorie": "Comedy",
+   "score": 44,
+   "beschreibung": "Stand-up als Wundertüte: Wer auftritt, bleibt bis zum Abend geheim.",
+   "einordnung": "Drei bis vier aufstrebende Comedians spielen ihr bestes Material. Die Mixed-Show läuft deutschlandweit und macht hier in Bad Oldesloe Station.",
+   "preis": "Preis nicht geprüft",
+   "draussen": "drinnen",
+   "link": "https://www.kub-badoldesloe.de/veranstaltungen/veranstaltung/lol-das-comedy-blind-date-3.html",
+   "anreise": "Deutschlandticket: ca. 30 Min. mit RE8 ab Hamburg Hbf (RB81 ca. 45 Min.), KuB ca. 5 Min. zu Fuß vom Bahnhof · Auto: ca. 35 Min. ab Wandsbek",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "the-joni-project-joni-mitchell-kub-bad-oldesloe-2027",
+   "daten": [
+    "2027-02-20"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "The Joni Project: Celebrating Joni Mitchell",
+   "ort": "KuB Bad Oldesloe",
+   "geo": [
+    53.81048,
+    10.37262
+   ],
+   "region": "AHR",
+   "kategorie": "Konzert",
+   "score": 64,
+   "beschreibung": "Drei Singer-Songwriterinnen spielen Songs von Joni Mitchell und erzählen die Geschichten dahinter.",
+   "einordnung": "„Both Sides Now“, „Woodstock“, „River“: Die drei Musikerinnen interpretieren Joni Mitchell mit Solostimmen und Harmoniegesang, mal warm, mal wild. Für Tobi ein Folk-Abend zum Ausprobieren in kleinerem Rahmen, am Samstag und mit der Regionalbahn gut zu erreichen.",
+   "preis": "Preis nicht geprüft",
+   "draussen": "drinnen",
+   "link": "https://www.kub-badoldesloe.de/veranstaltungen/veranstaltung/the-joni-project-celebrating-joni-mitchell-free-darling-tour.html",
+   "anreise": "Deutschlandticket: ca. 30 Min. mit RE8 ab Hamburg Hbf (RB81 ca. 45 Min.), KuB ca. 5 Min. zu Fuß vom Bahnhof · Auto: ca. 35 Min. ab Wandsbek",
+   "unsicher": "Ende geschätzt",
+   "tipp": true
+  },
+  {
+   "id": "hamburger-comedy-pokal-2027-brakula",
+   "daten": [
+    "2027-01-29",
+    "2027-01-30"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "24. Hamburger Comedy Pokal im Brakula",
+   "ort": "Brakula, Bramfeld",
+   "geo": [
+    53.61524,
+    10.07575
+   ],
+   "region": "HH",
+   "kategorie": "Comedy",
+   "score": 50,
+   "beschreibung": "Freitag Hauptrunde, Samstag Halbfinale: Je zwei Comedians treten an, das Publikum entscheidet, wer weiterkommt.",
+   "einordnung": "Am Freitag spielen an zehn Orten in Hamburg gleichzeitig je zwei Comedians gegeneinander, im Brakula Jurij Belenkiy und Fabian Lampert. Am Samstag geht es um den Einzug ins Finale am 1.2. in Schmidts Tivoli.",
+   "preis": "VVK 20 € zzgl. Gebühren, AK 25 €",
+   "draussen": "drinnen",
+   "link": "https://www.brakula.de/programm/24-hamburger-comedy-pokal/29120272000/",
+   "unsicher": "Preis vom Halbfinale; Ende geschätzt"
   }
  ],
  "laufend": [
@@ -19319,7 +20842,7 @@
   },
   {
    "titel": "Nach 21:30: große Abende in Hamburg",
-   "text": "Vor Arbeitstagen und nicht vor 21:30 zu Ende, darum im Programm ausgeblendet oder nicht enthalten: Fanta 4 (13./14.1.), Jan Böhmermann mit dem Tanzorchester (26.1.), Five Finger Death Punch (27.1.) und André Rieu (28.1.) in der Barclays Arena · Elbphilharmonie-Geburtstag mit Meute (11.1.), London Symphony mit Víkingur Ólafsson (24.1.) und Helge Schneider (16.2.) in der Elbphilharmonie · Loriot mit Senta Berger (19.1.) in der Laeiszhalle · Holly Humberstone (13.1.) im Gruenspan · Get Well Soon (24.1.) und Lee Fields (16.2.) im Mojo · Kyles Tolone (17.1.), The Mary Wallopers (2.2.), Madra Salach (7.2.), Samiam (17.2.), Seafret (28.2.) und Jonah Kagen (2.3.) im Knust · Donkey Kid (20.1.) im Hafenklang · Tommy Lefroy (11.2.) und Medium Build (16.3.) im Molotow · Deep Purple (9.2.), Cage the Elephant (11.2.) und The Australian Pink Floyd Show (10.3.) in der Sporthalle · Warhaus (18.2.) in der Fabrik · Joshua Radin (18.2.) im Nochtspeicher · Towers gegen Ulm (18.1.) und Oldenburg (17.2.)."
+   "text": "Vor Arbeitstagen und nicht vor 21:30 zu Ende, darum im Programm ausgeblendet oder nicht enthalten: Fanta 4 (13./14.1.), Jan Böhmermann mit dem Tanzorchester (26.1.), Five Finger Death Punch (27.1.) und André Rieu (28.1.) in der Barclays Arena · Elbphilharmonie-Geburtstag mit Meute (11.1.), London Symphony mit Víkingur Ólafsson (24.1.) und Helge Schneider (16.2.) in der Elbphilharmonie · Loriot mit Senta Berger (19.1.) in der Laeiszhalle · Holly Humberstone (13.1.) im Gruenspan · Get Well Soon (24.1.) und Lee Fields (16.2.) im Mojo · Jesse Welles (10.2.) und Uncle Acid & the Deadbeats (16.2.) in der Markthalle · The Intersphere (10.2.) und Theory of a Deadman (17.2.) im Logo · NDR Bigband mit Norma Winstone (21.2.) auf Kampnagel · Kyles Tolone (17.1.), The Mary Wallopers (2.2.), Madra Salach (7.2.), Samiam (17.2.), Seafret (28.2.) und Jonah Kagen (2.3.) im Knust · Donkey Kid (20.1.) im Hafenklang · Tommy Lefroy (11.2.) und Medium Build (16.3.) im Molotow · Deep Purple (9.2.), Cage the Elephant (11.2.) und The Australian Pink Floyd Show (10.3.) in der Sporthalle · Warhaus (18.2.) in der Fabrik · Joshua Radin (18.2.) im Nochtspeicher · Towers gegen Ulm (18.1.) und Oldenburg (17.2.)."
   },
   {
    "titel": "Nach 21:30: Kino-Klassiker",

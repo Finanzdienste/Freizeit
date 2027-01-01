@@ -664,6 +664,45 @@ eine Vorstellung, die vor Arbeitstagen bis 21:30 endet. Die Wertung holt
 `node werkzeug/imdb-wertung.mjs "Titel:Jahr"` aus IMDbs offiziellen Daten.
 Ablauf in CLAUDE.md („Kino der Woche“).
 
+**Häuser, kleine Clubs und Reihen:** Beim Lauf vom 1.1.2027 fehlten die
+kleinen Clubs, und für viele Häuser endete das Programm am 24.1., also genau
+dort, wo der vorige Zeitraum aufgehört hatte – der ganze Februar war leer.
+Darum in jedem Lauf:
+
+- Jede Reihe, die es schon gibt, an ihrer Quelle bis `bis` weiterführen
+  (gleiche `id`, neue Tage dazu), nicht nur neue Termine suchen. Dabei
+  Vergangenes aus den Texten nehmen und `ausverkauft` prüfen: Ein neuer Abend
+  kann wieder Karten haben.
+- Zum Schluss die `HINWEIS`-Zeilen von `test-daten` lesen. Sie nennen Häuser,
+  die in den letzten drei Wochen leer sind, und Reihen, die abreißen. Die
+  Prüfung bleibt dabei grün, denn manchmal stimmt es.
+- Diese Spielpläne ließen sich am 1.1.2027 lesen. Mit einem einfachen Abruf:
+  Knust `knusthamburg.de/programm/`, Molotow
+  `molotowclub.com/programm/programm.php?m=JJJJ-MM`, Hafenklang
+  `hafenklang.com/programm/`, Freundlich + Kompetent
+  `freundlichundkompetent.de/vorschau/`, Nica
+  `nica-jazzclub.de/de/events?timeFilter=future`, Pony Bar
+  `ponybar.de/programm/`, Haus 73 `dreiundsiebzig.de/programm`, Stubnitz
+  `stubnitz.com`.
+- Nur mit Browser (Playwright), weil erst ein Skript die Termine lädt: Thalia
+  `thalia-theater.de/de/termine?date=JJJJ-MM-TT` (je Seite gut eine Woche, mit
+  Ende), Theater Lübeck `theaterluebeck.de/spielplan/kalender.html`, Theater
+  Lüneburg `theater-lueneburg.de/spielplan/spielplan` (Monat anklicken),
+  Komödie Winterhude `komoedie-hamburg.de/spielplan?month=JJJJ-M` (mehrere
+  Seiten), Ernst Deutsch Theater `ernst-deutsch-theater.de/spielplan`,
+  Altonaer Theater `altonaer-theater.de/theater/spielplan/`, St. Pauli Theater
+  `st-pauli-theater.de/spielplan/` (der nächste Monat steht oft erst auf der
+  Startseite), Kampnagel `kampnagel.de/kalender`, Markthalle
+  `markthalle-hamburg.de/konzerte/`, Logo `logohamburg.de/programm/`, Mojo
+  `mojo.de/programme/`, Brakula `brakula.de/programm/`, Empore Buchholz
+  `empore-buchholz.de/karten-termine/?empore_termin=JJJJ-MM` (mehrere Seiten),
+  Stadeum `stadeum.de/veranstaltungen`, KuB Bad Oldesloe
+  `kub-badoldesloe.de/veranstaltungen/veranstaltungen-im-kub.html` (mit
+  `start_Date` und `end_Date`).
+- Vor Arbeitstagen blendet die App aus, was nach 21:30 endet. Neu lohnen sich
+  also vor allem Freitage, Samstage, frühe Sonntage und kurze Abende; starke
+  späte Konzerte unter der Woche gehören in den Hinweis „Nach 21:30“.
+
 Der Lauf schreibt **nur diese beiden Dateien**, prüft sie mit
 `node tests/test-daten.mjs` (ohne `npm ci`, nur Node) und committet sie
 direkt auf `main` („Freizeit: Programm ab KW 45“). Die Daten stehen bewusst

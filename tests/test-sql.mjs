@@ -780,7 +780,9 @@ async function pruefen() {
     'mit p_neu: Kim teilt – im Stand steht ihr eigener Standort, mit Genauigkeit und Zeitpunkt');
   check(gleich(wo(await alles(), KIM), wo(s, KIM)), 'Tobi sieht genau den');
   s = await lesen(A, JO);
-  check(!kennt(s, 'standort', '53.55', KIM) && !kennt(await lesen(A), 'standort', '53.55') && !kennt(await lesen(A, NIEMAND), 'standort'),
+  // Die ganze Koordinate, nicht nur „53.55“: So kann auch ein Zeitstempel enden (08:59:53.55…).
+  const breite = String(PUNKT.geo[0]);
+  check(!kennt(s, 'standort', breite, KIM) && !kennt(await lesen(A), 'standort', breite) && !kennt(await lesen(A, NIEMAND), 'standort'),
     'Jo sieht davon nichts, wer nicht im Raum ist auch nicht');
   check((await alles()).personen.filter((p) => p.standort).length === 1, 'nur bei Kim steht einer – wer nicht teilt, hat keinen');
   const zone = [];

@@ -343,11 +343,15 @@ async function einmalAbgleichen() {
     let s = await standortSenden(g, abgelehnt);
     if (st.gemeinsam !== g) return;
     if (offenMelden && !offenFehlt) {
+      // Schon vor dem Aufruf zurückgesetzt: Wer zurückkommt, während die Meldung noch unterwegs ist, wird eigens gemeldet.
+      offenMelden = false;
       try {
         s = normal(await rpc('freizeit_offen', ichImPlan(g)));
-        offenMelden = false;
       } catch (e) {
-        if (!(e instanceof ServerFehler && e.einrichtung)) throw e;
+        if (!(e instanceof ServerFehler && e.einrichtung)) {
+          offenMelden = true;
+          throw e;
+        }
         offenFehlt = true;
       }
     }

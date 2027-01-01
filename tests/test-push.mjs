@@ -98,6 +98,8 @@ await (await karteAm(A, DI, 'Theater früh')).locator('[data-bock]').click();
 await leer(A);
 check(kurz().length === 7, 'Tobis eigener Haken meldet nichts');
 // Kim kommt nach über einer Stunde zurück in die App – das meldet „offen“, gleich danach noch einmal nicht.
+// Die Antwort auf das erste Mal ist dabei noch unterwegs: Auch das zweite Mal erfährt der Server.
+server.langsam.freizeit_offen = 500;
 raum().personen.find((x) => x.name === 'Kim').gemeldet = new Date(Date.now() - 2 * 3600000).toISOString();
 const offenAufrufe = () => server.aufrufe.filter((a) => a.name === 'freizeit_offen').length;
 let vorherOffen = offenAufrufe();
@@ -108,6 +110,7 @@ await B.page.evaluate(() => document.dispatchEvent(new window.Event('visibilityc
 await bis(() => offenAufrufe() > vorherOffen);
 check(offenAufrufe() === vorherOffen + 1 && kurz().length === 8 && kurz()[7] === 'offen:Kim',
   `Kim kommt nach über einer Stunde zurück in die App: offen – beim zweiten Mal gleich danach nicht (${kurz().slice(7).join(' | ')})`);
+delete server.langsam.freizeit_offen;
 await B.reiter('wir');
 await B.aktion('verlassen');
 await B.page.click('[data-aktion="verlassen-ja"]');

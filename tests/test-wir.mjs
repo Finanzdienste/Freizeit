@@ -228,6 +228,13 @@ await B.page.evaluate(() => document.dispatchEvent(new window.Event('visibilityc
 check(await bisServer(() => offenVonKim() === offenVorher + 1), 'Kim kommt zurück in die App: ihre App sagt es dem Server (freizeit_offen)');
 await synchron(B);
 check(offenVonKim() === offenVorher + 1 && server.aufrufe.at(-1).name === 'freizeit_lesen', '„Jetzt abgleichen“ liest nur – das zählt nicht als Öffnen');
+server.offline = true;
+const ohneNetz = B.page.waitForEvent('requestfailed', (r) => r.url().includes('/rpc/freizeit_offen'));
+await B.page.evaluate(() => document.dispatchEvent(new window.Event('visibilitychange')));
+await ohneNetz;
+server.offline = false;
+await synchron(B);
+check(offenVonKim() === offenVorher + 2, 'ohne Netz zurückgekommen: gemeldet wird es, sobald wieder Netz da ist');
 await synchron(A);
 const kimOben = () => kimZeile.locator('summary').innerText();
 check(/zuletzt in der App: vor 4[4-6] Min\./.test(await kimOben()), `Tobi sieht bei Kim: zuletzt in der App vor 45 Min. (${(await kimOben()).replace(/\s+/g, ' ')})`);

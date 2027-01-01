@@ -228,7 +228,8 @@ export function testNatur(mehr = {}) {
  * `jetzt()` – ein Test stellt sie, damit sie zur festen Uhr der App passt;
  * `ohneOffen = true` spielt einen Server, der freizeit_offen noch nicht kennt,
  * `ohneStandort = true` einen ohne freizeit_standort.
- * `offline = true` lässt jede Anfrage scheitern wie ohne Netz.
+ * `offline = true` lässt jede Anfrage scheitern wie ohne Netz,
+ * `langsam.<Funktion> = 500` beantwortet eine erst nach 500 ms.
  */
 /**
  * Push, nachgebaut: Im Test gibt es keinen Service Worker (und ohne
@@ -288,7 +289,7 @@ export function fakeServer() {
   const aufrufe = [];
   // Der öffentliche VAPID-Schlüssel, den die Edge Function herausgibt (65 Byte base64url).
   const s = {
-    offline: false, ohneOffen: false, ohneStandort: false, aufrufe, raeume, vapid: `B${'A'.repeat(86)}`, jetzt: () => new Date().toISOString(),
+    offline: false, ohneOffen: false, ohneStandort: false, langsam: {}, aufrufe, raeume, vapid: `B${'A'.repeat(86)}`, jetzt: () => new Date().toISOString(),
   };
   const melden = (r, art, person, daten = null) => {
     if (!r || !r.push || !r.push.size) return;
@@ -339,6 +340,7 @@ export function fakeServer() {
     const name = route.request().url().split('/rpc/')[1];
     const p = route.request().postDataJSON() || {};
     aufrufe.push({ name, p });
+    if (s.langsam[name]) await new Promise((r) => { setTimeout(r, s.langsam[name]); });
     const antwort = (status, body) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
     const fehler = (message) => antwort(400, { code: 'P0001', message });
     const code = String(p.p_code || '').toLowerCase();

@@ -1,6 +1,6 @@
 {
  "version": 2,
- "stand": "2027-01-01T07:11",
+ "stand": "2027-01-01T10:22",
  "von": "2026-12-28",
  "bis": "2027-02-21",
  "infos": [
@@ -452,26 +452,31 @@
   {
    "id": "f-k-live-sounds-open-stage-freundlich-kompetent",
    "daten": [
-    "2026-12-29"
+    "2026-12-29",
+    "2027-01-05",
+    "2027-01-12",
+    "2027-01-19",
+    "2027-01-26"
    ],
    "zeit": "19:00",
-   "ende": "23:30",
+   "ende": "21:00",
    "titel": "F+K Live Sounds & Open Stage",
-   "ort": "Freundlich + Kompetent, Barmbek-Nord",
+   "ort": "Freundlich + Kompetent, Barmbek-Süd",
    "geo": [
-    53.59038,
-    10.043
+    53.57116,
+    10.02821
    ],
    "region": "HH",
    "kategorie": "Konzert",
    "tipp": true,
    "score": 46,
-   "beschreibung": "Dienstags um 19 Uhr ein Live-Act, ab 21 Uhr Open Stage: Anna Katarina & Band (17.11., Folk/Pop, CAN/USA), Chrissy Lou (24.11., Releaseshow), La Rony (1.12., Singer-Songwriter), Huemind (8.12., Indie/Pop), SeventyThirty5 (22.12., Indie/Rock), Sylverhead (29.12., Reggae). Am 15.12. gibt es stattdessen eine Jam Session mit The Exchange zum 19. Geburtstag des F+K.",
-   "einordnung": "Das F+K an der Hamburger Straße ist eine Bar mit kleiner Bühne, auf der fast jeden Abend etwas läuft: Quiz, Bingo, Karaoke und eben Livemusik. Dienstags folgt auf das Konzert eine offene Bühne. Von Wandsbek ist es nicht weit. Zum Ausprobieren: wechselnde Acts von Folk bis Indie-Rock; am nächsten an Tobis Gitarren-Indie liegen Anna Katarina & Band (17.11.) und SeventyThirty5 (22.12.).",
-   "preis": "Eintritt auf der Seite nicht angegeben",
+   "beschreibung": "Dienstags um 19 Uhr ein Live-Act, ab etwa 21 Uhr Open Stage: Sylverhead (29.12., Reggae), Kaisa Rya (5.1., Latin-Deutschpop), KRY (12.1., Pop), LESS (19.1., Queer-Hyperpop und New Wave), Joe Gloomy (26.1., Pop).",
+   "einordnung": "Das F+K an der Hamburger Straße ist eine Bar mit kleiner Bühne, auf der fast jeden Abend etwas läuft: Quiz, Bingo, Karaoke und eben Livemusik. Dienstags folgt auf das Konzert eine offene Bühne. Der Eintritt ist unter der Woche und bei Konzerten immer frei. Zum Ausprobieren nach Feierabend: kurz, klein und ohne Risiko. Von Wandsbek ist es nicht weit.",
+   "preis": "Eintritt frei",
    "draussen": "drinnen",
-   "link": "https://www.freundlichundkompetent.de/",
-   "unsicher": "Eintritt nicht angegeben; die Open Stage steht nur als „ab 21:00“ da; Ende geschätzt"
+   "link": "https://www.freundlichundkompetent.de/januar/",
+   "unsicher": "Ende des Konzerts geschätzt, danach Open Stage",
+   "kostenlos": true
   },
   {
    "id": "i-feel-you-antje-pfundtner-thalia-gaussstrasse",
@@ -579,7 +584,11 @@
    "daten": [
     "2026-12-30",
     "2027-01-06",
-    "2027-01-20"
+    "2027-01-20",
+    "2027-01-27",
+    "2027-02-03",
+    "2027-02-10",
+    "2027-02-17"
    ],
    "zeit": "19:00",
    "zeiten": {
@@ -1016,7 +1025,11 @@
     "2027-01-03",
     "2027-01-10",
     "2027-01-17",
-    "2027-01-24"
+    "2027-01-24",
+    "2027-01-31",
+    "2027-02-07",
+    "2027-02-14",
+    "2027-02-21"
    ],
    "zeit": "05:00",
    "dauer": 180,
@@ -16505,6 +16518,1063 @@
     53.54129,
     9.98421
    ]
+  },
+  {
+   "id": "f-k-live-sounds-samstag-freundlich-kompetent",
+   "daten": [
+    "2027-01-09",
+    "2027-01-16",
+    "2027-01-23",
+    "2027-01-30"
+   ],
+   "zeit": "20:00",
+   "ende": "22:00",
+   "titel": "F+K Live Sounds am Samstag",
+   "ort": "Freundlich + Kompetent, Barmbek-Süd",
+   "geo": [
+    53.57116,
+    10.02821
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 48,
+   "beschreibung": "Samstags um 20 Uhr ein Live-Act, ab 22 Uhr legt ein DJ auf: Clausy (9.1., Rap), Mac Cormac (16.1., Indie/Pop), ESHi (23.1., Pop/Soul), Neeve (30.1., Indie-Rock).",
+   "einordnung": "Kleine Bühne in einer Bar an der Hamburger Straße, geöffnet ab 18 Uhr, der Eintritt ist bei Konzerten frei. Am nächsten an Tobis Gitarren-Indie liegen Mac Cormac (16.1.) und Neeve (30.1.). Wer nach dem Konzert bleibt, bekommt einen DJ dazu.",
+   "preis": "Eintritt frei",
+   "kostenlos": true,
+   "draussen": "drinnen",
+   "link": "https://www.freundlichundkompetent.de/januar/"
+  },
+  {
+   "id": "todd-kessler-trio-freundlich-kompetent-2027-02-06",
+   "daten": [
+    "2027-02-06"
+   ],
+   "zeit": "20:00",
+   "ende": "22:00",
+   "titel": "Todd Kessler Trio",
+   "ort": "Freundlich + Kompetent, Barmbek-Süd",
+   "geo": [
+    53.57116,
+    10.02821
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 60,
+   "beschreibung": "Folk-Rock aus den USA: Der Songwriter Todd Kessler spielt mit seinem Trio auf der kleinen Bühne des F+K.",
+   "einordnung": "Todd Kessler kommt aus Chicago, war in der dritten Staffel der US-Ausgabe von „The Voice“ dabei und hat 2026 das Album „Here Is All We Have“ veröffentlicht. Ein amerikanischer Folk-Songwriter in einer kleinen Bar, und der Eintritt ist frei: Das liegt nah an Mighty Oaks und Band of Horses, nur ohne Halle.",
+   "preis": "Eintritt frei",
+   "kostenlos": true,
+   "draussen": "drinnen",
+   "link": "https://www.freundlichundkompetent.de/vorschau/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "rob-clamp-the-ashmen-freundlich-kompetent-2027-02-20",
+   "daten": [
+    "2027-02-20"
+   ],
+   "zeit": "20:00",
+   "ende": "22:00",
+   "titel": "Rob Clamp & The Ashmen",
+   "ort": "Freundlich + Kompetent, Barmbek-Süd",
+   "geo": [
+    53.57116,
+    10.02821
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 62,
+   "beschreibung": "Folk und Americana aus Südengland, mit Geige, Mandoline, Banjo und Klavier.",
+   "einordnung": "Die Band aus Southampton spielte schon im Vorprogramm von Frank Turner, 2024 erschien ihr Album „Lost Soul“. Akustischer Folk mit voller Besetzung, in einer kleinen Bar und bei freiem Eintritt: genau die Ecke von Mighty Oaks, zum Entdecken.",
+   "preis": "Eintritt frei",
+   "kostenlos": true,
+   "draussen": "drinnen",
+   "link": "https://www.freundlichundkompetent.de/vorschau/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "35-jahre-fidel-bastro-hafenklang-2027-01-09",
+   "daten": [
+    "2027-01-09"
+   ],
+   "zeit": "21:00",
+   "ende": "00:30",
+   "titel": "35 Jahre Fidel Bastro: Max Müller, High Quality Girls, Blurred Twin, Potato Fritz",
+   "ort": "Hafenklang, Große Elbstraße",
+   "geo": [
+    53.54458,
+    9.94795
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 46,
+   "beschreibung": "Geburtstagsabend des Hamburger Labels Fidel Bastro mit vier Acts und einem Quiz. Einlass 20 Uhr.",
+   "einordnung": "Das Label feiert sich selbst: vier Acts an einem Abend, dazu zwei DJs am Plattenspieler. Durch den Abend führt Harry Carrera von der Band Boy Division „mit Quiz und Quatsch“. Das Hafenklang liegt an der Großen Elbstraße, direkt an der Elbe.",
+   "preis": "VVK 10 €, AK 12 €",
+   "draussen": "drinnen",
+   "link": "https://www.hafenklang.com/programm/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "feel-jazz-festival-hafenklang-2027",
+   "daten": [
+    "2027-02-12",
+    "2027-02-13"
+   ],
+   "zeit": "20:00",
+   "ende": "01:00",
+   "titel": "feel.jazz Festival Vol. X",
+   "ort": "Hafenklang, Große Elbstraße",
+   "geo": [
+    53.54458,
+    9.94795
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 62,
+   "beschreibung": "Zehnte Ausgabe mit zehn Bands auf zwei Bühnen. Fr 12.2.: Clara Lucas, Bahamut, SO SORRY, Salomea. Sa 13.2.: Tabea Schrenk Quartett, Hamburg Art Ensemble, Calamite, Robine, Skilbeck.",
+   "einordnung": "Das Festival feiert sein zehnjähriges Bestehen, mit Lichtkunst, Installationen, Performances und Aftershow. An der Abendkasse entscheidet jeder selbst, was ihm der Abend wert ist; im Vorverkauf gibt es nur 50 Karten je Abend. Die Bands mischen Jazz mit Soul, Pop, R&B und psychedelischem Rock und spielen je eine Stunde, abwechselnd im Saal und im Goldenen Salon. Gut zum Ausprobieren, auch wenn man mit Jazz sonst wenig anfängt.",
+   "preis": "AK: zahl, was du willst (empfohlen ab 30 €)",
+   "draussen": "drinnen",
+   "link": "https://www.feeljazz.de/",
+   "unsicher": "Ende ungefähr, danach Aftershow"
+  },
+  {
+   "id": "sexto-sol-knust-2027-01-22",
+   "daten": [
+    "2027-01-22"
+   ],
+   "zeit": "21:00",
+   "ende": "23:30",
+   "titel": "Sexto Sol",
+   "ort": "Knust, St. Pauli",
+   "geo": [
+    53.55814,
+    9.96793
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 46,
+   "beschreibung": "Latin-Ska und Punk aus Kiel, mit neuen Songs. Einlass 20 Uhr.",
+   "einordnung": "Seit 25 Jahren unterwegs, gegründet an einem Kieler Kneipentresen: Die Band mischt Latin-Ska mit Punk und singt über Migration, Alltagsrassismus und soziale Ungerechtigkeit. Laut Ankündigung stehen sie für „schweißtreibende Konzerte“; in Hamburg spielten sie schon in der ausverkauften Markthalle und als Vorband von Panteón Rococó in der Fabrik.",
+   "preis": "Preis siehe Knust-Seite",
+   "draussen": "drinnen",
+   "link": "https://knusthamburg.de/event/sexto-sol_111696513/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "dilettanten-gala-knust-2027-01-23",
+   "daten": [
+    "2027-01-23"
+   ],
+   "zeit": "20:00",
+   "ende": "23:30",
+   "titel": "Dilettanten-Gala 2027",
+   "ort": "Knust, St. Pauli",
+   "geo": [
+    53.55814,
+    9.96793
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 50,
+   "beschreibung": "Sechs Acts bekommen je 30 Minuten Bühne – von Musik bis Zauberei. 14. Auflage, Einlass 19 Uhr.",
+   "einordnung": "Hier geht es ausdrücklich nicht darum, der Beste zu sein, sondern sein Bestes zu geben: virtuos, skurril, genial oder peinlich, alles war schon dabei. Dieses Jahr unter anderem mit Soul- und Folk-Songs, Fingerstyle-Gitarre und einer sehr jungen Punkband aus Bergedorf. Ein Überraschungsabend als Gegenprogramm zu Castingshows.",
+   "preis": "Preis siehe Knust-Seite",
+   "draussen": "drinnen",
+   "link": "https://knusthamburg.de/event/dilettanten-gala-2027_111710271/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "fake-names-knust-2027-02-05",
+   "daten": [
+    "2027-02-05"
+   ],
+   "zeit": "21:00",
+   "ende": "23:00",
+   "titel": "Fake Names",
+   "ort": "Knust, St. Pauli",
+   "geo": [
+    53.55814,
+    9.96793
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 50,
+   "beschreibung": "Punk-Supergroup mit Mitgliedern von Minor Threat, Bad Religion, Refused und Girls Against Boys. Einlass 20 Uhr.",
+   "einordnung": "Brian Baker (Minor Threat, Bad Religion), Dennis Lyxzén (Refused), Michael Hampton, Johnny Temple und Mario Rubalcaba (Rocket From the Crypt) stellen ihr drittes Album „Punk Ruins“ vor: Washingtoner Post-Hardcore mit eingängigem Power-Pop. Wer Punk der alten Schule mag, sieht hier viel Geschichte auf einer kleinen Bühne.",
+   "preis": "Preis siehe Knust-Seite",
+   "draussen": "drinnen",
+   "link": "https://knusthamburg.de/event/fake-names_111693304/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "hiss-knust-2027-02-06",
+   "daten": [
+    "2027-02-06"
+   ],
+   "zeit": "21:00",
+   "ende": "23:30",
+   "titel": "Hiss – Für eine Handvoll Cent",
+   "ort": "Knust, St. Pauli",
+   "geo": [
+    53.55814,
+    9.96793
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 48,
+   "beschreibung": "Polka, Rock ’n’ Roll, Tex-Mex, Balkan-Blues, Ska und Country von einer Band, die seit 1995 tourt. Einlass 20 Uhr.",
+   "einordnung": "Hiss singen über Liebe, Sucht, Fernreisen und das Wetter und liefern dazu den Rhythmus für einen ausgelassenen Tanzabend. Das neue Album „Für eine Handvoll Cent“ erschien zum 30-jährigen Bestehen. Als Lohn reichen ihnen laut Ankündigung „tosender Applaus, etwas Wein, eine Brotzeit und ein paar Münzen“.",
+   "preis": "Preis siehe Knust-Seite",
+   "draussen": "drinnen",
+   "link": "https://knusthamburg.de/event/hiss_111664010/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "brunke-knust-2027-02-12",
+   "daten": [
+    "2027-02-12"
+   ],
+   "zeit": "21:00",
+   "ende": "23:00",
+   "titel": "Brunke",
+   "ort": "Knust, St. Pauli",
+   "geo": [
+    53.55814,
+    9.96793
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 54,
+   "beschreibung": "Indie-Pop vom Inselkind: Brunke wuchs auf Juist auf und lebt in Berlin. Einlass 20 Uhr.",
+   "einordnung": "Brunke macht vieles selbst, hat ein eigenes Label und produziert auch für KAYEF und Esther Graf. Auf das Debüt „Sonnenbrand“ (2025) folgten ausverkaufte Shows, auch in Hamburg. Die Tour durch fünf Städte ist der Auftakt zum zweiten Album, es gibt also neue Songs zu hören.",
+   "preis": "Preis siehe Knust-Seite",
+   "draussen": "drinnen",
+   "link": "https://knusthamburg.de/event/brunke_111657055/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "pierre-ferdinand-et-les-charmeurs-knust-2027-02-13",
+   "daten": [
+    "2027-02-13"
+   ],
+   "zeit": "21:00",
+   "ende": "23:30",
+   "titel": "Pierre Ferdinand et les Charmeurs",
+   "ort": "Knust, St. Pauli",
+   "geo": [
+    53.55814,
+    9.96793
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 58,
+   "beschreibung": "Pop, Rock und Chanson mit französischem Flair und siebenköpfiger Band, am Samstag vor dem Valentinstag. Einlass 20 Uhr.",
+   "einordnung": "Die Songs heißen „Ganz Paris ist eine Disco“ oder „Austern“, und die wilden Shows im Knust haben bei den Fans Kultstatus. Nach einem Jahr Pause kommt die Band zurück. Zum „Wochenende der Liebe“ soll das Knust diesmal „zum Baguette“ werden. Gut zu zweit oder mit Freunden.",
+   "preis": "Preis siehe Knust-Seite",
+   "draussen": "drinnen",
+   "link": "https://knusthamburg.de/event/pierre-ferdinand-et-les-charmeurs_111665964/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "ray-collins-hot-club-knust-2027-02-20",
+   "daten": [
+    "2027-02-20"
+   ],
+   "zeit": "20:00",
+   "ende": "22:30",
+   "titel": "Ray Collins’ Hot Club",
+   "ort": "Knust, St. Pauli",
+   "geo": [
+    53.55814,
+    9.96793
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 54,
+   "beschreibung": "Swing und Rock ’n’ Roll wie aus dem Nachtleben der 50er, danach legt DJ Twistin Sharky auf. Einlass 19 Uhr.",
+   "einordnung": "Jede Show ist wie ein Film angelegt: Diesmal geht es durch die Bars der 50er, vom plüschigen Burlesque-Club bis zum Hinterhofschuppen. Dazwischen gibt es Lounge, etwas Country und sogar ein Stück der Cramps. Gut zum Tanzen.",
+   "preis": "Preis siehe Knust-Seite",
+   "draussen": "drinnen",
+   "link": "https://knusthamburg.de/event/ray-collins-hot-club_111695142/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "agent-side-grinder-then-comes-silence-molotow-2027-01-08",
+   "daten": [
+    "2027-01-08"
+   ],
+   "zeit": "20:00",
+   "ende": "23:00",
+   "titel": "Agent Side Grinder + Then Comes Silence",
+   "ort": "Molotow, Nobistor",
+   "geo": [
+    53.54969,
+    9.95954
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 46,
+   "beschreibung": "Gemeinsame Tour zweier Bands aus Stockholm zwischen Post-Punk, Darkwave und Synthesizern, im Vorprogramm Von Rohbau.",
+   "einordnung": "Then Comes Silence spielen Goth und Post-Punk mit einer Vorliebe für Horror und Okkultes, Agent Side Grinder verbinden Post-Punk, Industrial und Minimal Synth. Versprochen sind neue Stücke und Klassiker beider Bands. Zum Ausprobieren für einen Freitag auf dem Kiez: dunkel, aber tanzbar.",
+   "preis": "VVK 25 € zzgl. Gebühren, AK 29 €",
+   "draussen": "drinnen",
+   "link": "https://molotowclub.com/programm/programm.php?nr=67274",
+   "unsicher": "Beginn nicht genannt (Einlass 19:00); Ende geschätzt"
+  },
+  {
+   "id": "corduroy-county-molotow-2027-01-09",
+   "daten": [
+    "2027-01-09"
+   ],
+   "zeit": "20:00",
+   "ende": "22:30",
+   "titel": "Corduroy County – Two-Night-Stand",
+   "ort": "Molotow, Nobistor",
+   "geo": [
+    53.54969,
+    9.95954
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 48,
+   "beschreibung": "Die vierköpfige deutsche Rockband spielt ihre bekannten Songs zum Mitsingen und zum ersten Mal neue Musik.",
+   "einordnung": "Die Band gibt es seit 2023, das Motto des Abends heißt „Angel’s Motel“. Wer kommt, gehört zu den Ersten, die die neuen Stücke hören. Im kleinen Molotow steht man nah an der Bühne: ein Samstagabend zum Entdecken einer jungen Band.",
+   "preis": "VVK 18,07 € inkl. Gebühren, AK 25 €",
+   "draussen": "drinnen",
+   "link": "https://molotowclub.com/programm/programm.php?nr=67281",
+   "unsicher": "Beginn nicht genannt (Einlass 19:00); Ende geschätzt"
+  },
+  {
+   "id": "mr-brightside-2000er-party-molotow",
+   "daten": [
+    "2027-01-16"
+   ],
+   "zeit": "23:00",
+   "ende": "05:00",
+   "titel": "Mr. Brightside – Die 2000er Party",
+   "ort": "Molotow, Nobistor",
+   "geo": [
+    53.54969,
+    9.95954
+   ],
+   "region": "HH",
+   "kategorie": "Party",
+   "score": 58,
+   "beschreibung": "Indie- und Alternative-Hits der 2000er mit DJ Starry Eyes und DJ Mary Eleni.",
+   "einordnung": "Benannt nach dem Killers-Song: Am 1. Juli 2004 spielten die Killers zum ersten Mal in Hamburg, im Molotow und vor rund 40 Leuten. Die Party feiert Indie, Britpop-Nachfolger und Alternative der 2000er, also genau Tobis Ecke.",
+   "preis": "AK 9 €",
+   "draussen": "drinnen",
+   "link": "https://molotowclub.com/programm/programm.php?nr=67330",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "hinnerk-koehn-improshow-molotow-2026-12-16",
+   "daten": [
+    "2027-01-20"
+   ],
+   "zeit": "20:00",
+   "ende": "21:15",
+   "titel": "Hinnerk Köhn @ Molotow – Improshow",
+   "ort": "Molotow, Nobistor",
+   "geo": [
+    53.54969,
+    9.95954
+   ],
+   "region": "HH",
+   "kategorie": "Comedy",
+   "score": 50,
+   "beschreibung": "Hinnerk Köhn und Ana Lucia improvisieren 60 Minuten – „wenn es gut läuft auch mehr“ – in der Top Ten Bar.",
+   "einordnung": "Stand-up, Spiele und Theater, alles ohne Skript und jedes Mal neu: absurd, mal geschmacklos, vor allem lustig. Einlass 19 Uhr, kurz und günstig – passt unter der Woche.",
+   "preis": "VVK 14 € zzgl. Gebühren, AK 18 €",
+   "draussen": "drinnen",
+   "link": "https://molotowclub.com/programm/programm.php?nr=67360",
+   "unsicher": "Beginn nicht genannt (Einlass 19:00); Ende geschätzt"
+  },
+  {
+   "id": "dont-stop-me-now-60s-90s-molotow",
+   "daten": [
+    "2027-01-29"
+   ],
+   "zeit": "21:00",
+   "ende": "03:00",
+   "titel": "Don’t Stop Me Now – From 60s to 90s (Early Start)",
+   "ort": "Molotow, Nobistor",
+   "geo": [
+    53.54969,
+    9.95954
+   ],
+   "region": "HH",
+   "kategorie": "Party",
+   "score": 44,
+   "beschreibung": "Frühe Party mit Musik der 60er bis 90er mit DJ Starry Eyes und DJ Herr Brandt in der Top Ten Bar.",
+   "einordnung": "Für alle, denen Partys zu spät losgehen: Start schon um 21 Uhr, gespielt werden Klassiker aus vier Jahrzehnten. Günstig und unkompliziert.",
+   "preis": "AK 6 €",
+   "draussen": "drinnen",
+   "link": "https://molotowclub.com/programm/programm.php?nr=67423",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "joy-bogat-nica-jazz-club-2027-01-15",
+   "daten": [
+    "2027-01-15"
+   ],
+   "zeit": "20:00",
+   "ende": "22:00",
+   "titel": "Joy Bogat",
+   "ort": "Nica Jazz Club, Hamburg",
+   "geo": [
+    53.55074,
+    9.99058
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 50,
+   "beschreibung": "Sängerin aus Hannover zwischen Soul, R&B und Indie, mit Band. Einlass 18:30 Uhr.",
+   "einordnung": "Joy Bogats Musik lebt von einer klaren, warmen Stimme, Spoken Word und groovenden Beats. 2024 erschien ihr Debüt „Fabric of Dreams“, danach die EP „What It Means To…“. Ihren Konzerten wird laut Club eine „geradezu heilende Wirkung“ nachgesagt. Soul und Indie statt Jazz, also auch etwas für Leute, die mit Jazz sonst wenig anfangen.",
+   "preis": "Preis siehe Nica-Seite",
+   "draussen": "drinnen",
+   "link": "https://nica-jazzclub.de/de/events/joy-bogat-572",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "cosmo-klein-purple-4-life-nica-jazz-club-2027-01-16",
+   "daten": [
+    "2027-01-16"
+   ],
+   "zeit": "20:00",
+   "ende": "22:30",
+   "titel": "Cosmo Klein: Purple 4 Life – A Tribute 2 Prince",
+   "ort": "Nica Jazz Club, Hamburg",
+   "geo": [
+    53.55074,
+    9.99058
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 60,
+   "beschreibung": "Achtköpfige Band mit drei Bläsern spielt Prince: von „Kiss“ über „Sign o’ the Times“ bis „Purple Rain“. Einlass 18:30 Uhr.",
+   "einordnung": "Keine Kopie, sondern eigene, bei jedem Konzert neue Arrangements zwischen Funk, Rock und Jazz. Aus den ersten Abenden ist im Nica eine feste Reihe geworden, und laut Club bleibt dabei niemand auf dem Stuhl. Wer gute Coverbands mag, ist hier richtig.",
+   "preis": "Preis siehe Nica-Seite",
+   "draussen": "drinnen",
+   "link": "https://nica-jazzclub.de/de/events/cosmo-klein-purple-4-life-a-tribute-2-prince-599",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "lance-lopez-nica-jazz-club-2027-01-17",
+   "daten": [
+    "2027-01-17"
+   ],
+   "zeit": "18:00",
+   "ende": "20:00",
+   "titel": "Lance Lopez",
+   "ort": "Nica Jazz Club, Hamburg",
+   "geo": [
+    53.55074,
+    9.99058
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 54,
+   "beschreibung": "Texas-Blues und Bluesrock im Trio, schon am Sonntagabend um 18 Uhr. Einlass 17 Uhr.",
+   "einordnung": "Lopez spielte mit 14 in den Bars des French Quarter von New Orleans, war Gitarrist im Buddy Miles Express und hat Billy Gibbons von ZZ Top als Mentor. Seine Vorbilder sind Hendrix, B.B. King und Stevie Ray Vaughan. Kräftige Gitarrenmusik, und man ist früh wieder zuhause.",
+   "preis": "Preis siehe Nica-Seite",
+   "draussen": "drinnen",
+   "link": "https://nica-jazzclub.de/de/events/lance-lopez-654",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "albie-donnellys-supercharge-nica-jazz-club-2027-01-23",
+   "daten": [
+    "2027-01-23"
+   ],
+   "zeit": "20:00",
+   "ende": "22:15",
+   "titel": "Albie Donnelly’s Supercharge",
+   "ort": "Nica Jazz Club, Hamburg",
+   "geo": [
+    53.55074,
+    9.99058
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 52,
+   "beschreibung": "Rhythm and Blues, Soul und Funk mit Bläsersatz und Hammondorgel, geleitet vom Liverpooler Saxofonisten Albie Donnelly. Einlass 18:30 Uhr.",
+   "einordnung": "Donnelly gründete die Band 1973 in Liverpool als Gegenstück zum Mersey-Beat; später standen sie mit Chuck Berry, Ray Charles, B. B. King und Queen auf der Bühne. Gute-Laune-Musik mit viel englischem Humor, gespielt von einer eingespielten siebenköpfigen Band.",
+   "preis": "Preis siehe Nica-Seite",
+   "draussen": "drinnen",
+   "link": "https://nica-jazzclub.de/de/events/albie-donnellys-supercharge-573",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "emma-rawicz-nica-jazz-club-2027-01-30",
+   "daten": [
+    "2027-01-30"
+   ],
+   "zeit": "20:00",
+   "ende": "22:00",
+   "titel": "Emma Rawicz – Inkyra",
+   "ort": "Nica Jazz Club, Hamburg",
+   "geo": [
+    53.55074,
+    9.99058
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 52,
+   "beschreibung": "Die 24-jährige Saxofonistin aus England stellt mit Band ihr Album „Inkyra“ vor. Einlass 18:30 Uhr.",
+   "einordnung": "Rawicz gilt als eine der spannendsten jungen Stimmen des britischen Jazz. Sie sieht beim Komponieren Farben und hat vier Jahre an diesem Album gearbeitet; als Vorbild nennt sie die knappen Texte von Joni Mitchell. Dazu spielen Gitarre, E-Bass, Klavier mit Synthesizer und Schlagzeug.",
+   "preis": "Preis siehe Nica-Seite",
+   "draussen": "drinnen",
+   "link": "https://nica-jazzclub.de/de/events/emma-rawicz-575",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "fola-dada-valentinskonzert-nica-jazz-club-2027-02-14",
+   "daten": [
+    "2027-02-14"
+   ],
+   "zeit": "18:00",
+   "ende": "20:00",
+   "titel": "Fola Dada – Valentinskonzert",
+   "ort": "Nica Jazz Club, Hamburg",
+   "geo": [
+    53.55074,
+    9.99058
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 56,
+   "beschreibung": "Soul, Jazz und Afrobeat am Valentinstag, schon um 18 Uhr. Einlass 16:30 Uhr.",
+   "einordnung": "Das Konzert am 14. Februar ist im Nica schon Tradition, gedacht für Paare und alle, die noch suchen. Fola Dada sang bei den Söhnen Mannheims und Joy Denalane und bekam 2022 den Deutschen Jazzpreis als Vokalistin. Am Sonntagabend früh genug, um danach noch essen zu gehen.",
+   "preis": "Preis siehe Nica-Seite",
+   "draussen": "drinnen",
+   "link": "https://nica-jazzclub.de/de/events/fola-dada-valentines-special-578",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "vkb-band-tom-waits-nica-jazz-club-2027-02-20",
+   "daten": [
+    "2027-02-20"
+   ],
+   "zeit": "20:00",
+   "ende": "22:00",
+   "titel": "VKB Band – Vicki Kristina Barcelona Band: Songs von Tom Waits",
+   "ort": "Nica Jazz Club, Hamburg",
+   "geo": [
+    53.55074,
+    9.99058
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 60,
+   "beschreibung": "Drei New Yorker Songwriterinnen singen Tom Waits dreistimmig, mit Banjo, Akkordeon, Harmonium und Waschbrett. Einlass 18:30 Uhr.",
+   "einordnung": "Rachelle Garniez, Amanda Homi und Kirsten Thien wollen ausdrücklich keine Tribute-Band sein, sondern die Songs neu dekorieren: mal schräg, mal zärtlich, zwischen Blues, Folk und Weltmusik. Ihr neues, viertes Album bringen sie mit. Wer mehrstimmigen Gesang mag, wie bei Mighty Oaks, ist hier richtig.",
+   "preis": "Preis siehe Nica-Seite",
+   "draussen": "drinnen",
+   "link": "https://nica-jazzclub.de/de/events/vkb-band-vicki-kristina-barcelona-band-new-york-614",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "the-flower-kings-nica-jazz-club-2027-02-21",
+   "daten": [
+    "2027-02-21"
+   ],
+   "zeit": "19:00",
+   "ende": "21:15",
+   "titel": "The Flower Kings",
+   "ort": "Nica Jazz Club, Hamburg",
+   "geo": [
+    53.55074,
+    9.99058
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 54,
+   "beschreibung": "Progressive Rock aus Schweden: Die Band um Roine Stolt ist seit 1994 unterwegs. Einlass 18 Uhr.",
+   "einordnung": "Lange, melodische Stücke zwischen Rock, Klassik und Filmmusik; 2025 erschien „Love“, dazu kommt das 18. Studioalbum „Hope“. Mit Gästen wie Steve Hackett und Jon Anderson standen sie schon auf der Bühne. Sonntag um 19 Uhr, also früh genug vor der Arbeitswoche.",
+   "preis": "Preis siehe Nica-Seite",
+   "draussen": "drinnen",
+   "link": "https://nica-jazzclub.de/de/events/the-flower-kings-681",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "live-jazz-am-mittwoch-pony-bar",
+   "daten": [
+    "2027-01-06",
+    "2027-01-13",
+    "2027-01-20",
+    "2027-01-27"
+   ],
+   "zeit": "20:30",
+   "ende": "23:00",
+   "titel": "Live-Jazz am Mittwoch",
+   "ort": "Pony Bar, Rotherbaum",
+   "geo": [
+    53.56725,
+    9.98225
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 44,
+   "beschreibung": "Jeden Mittwoch Jazz in der Pony Bar: Lajos Meinberg Trio feat. Frank Delle (6.1.), JP Meyer Group (13.1.), Daniel Scholz & Friends (20.1.), Leo Volsky Group (27.1.). Einlass 20 Uhr.",
+   "einordnung": "Laut Programm gehört die Pony Bar jeden Mittwoch dem Jazz. Es spielen wechselnde Musikerinnen und Musiker, die „keine Unbekannten“ seien, und je nach Stil wird zugehört oder gefeiert. Zum Ausprobieren als Feierabend unter der Woche, mit Bier und Live-Band ohne Eintritt.",
+   "preis": "Eintritt frei",
+   "kostenlos": true,
+   "draussen": "drinnen",
+   "link": "https://www.ponybar.de/programm/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "35-is-just-a-number-pony-bar-2027-01-09",
+   "daten": [
+    "2027-01-09"
+   ],
+   "zeit": "19:00",
+   "ende": "01:00",
+   "titel": "35 Is Just a Number – Konzert und DJ-Abend",
+   "ort": "Pony Bar, Rotherbaum",
+   "geo": [
+    53.56725,
+    9.98225
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 50,
+   "beschreibung": "Ab 19:30 Uhr stehen „bekannte Gesichter“ auf der Bühne, ab 21 Uhr kommen die Stühle weg und vier DJs übernehmen. Einlass 18:30 Uhr.",
+   "einordnung": "Zum sechsten Mal als Lichtblick im Januar angekündigt: erst kleine Live-Auftritte, dann Tanzen zu Post-Punk, 80er-Indie, 2000er-Hits und Tech-House. Eine Bar an der Uni statt Club, und der Eintritt ist frei.",
+   "preis": "Eintritt frei",
+   "kostenlos": true,
+   "draussen": "drinnen",
+   "link": "https://www.ponybar.de/programm/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "bring-your-own-song-night-pony-bar",
+   "daten": [
+    "2027-01-18",
+    "2027-02-01",
+    "2027-02-15"
+   ],
+   "zeit": "20:00",
+   "ende": "23:00",
+   "titel": "Bring Your Own Song Night",
+   "ort": "Pony Bar, Rotherbaum",
+   "geo": [
+    53.56725,
+    9.98225
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 46,
+   "beschreibung": "Songwriter-Open-Stage in der Pony Bar am ersten und dritten Montag im Monat: Jede und jeder spielt bis zu zwei eigene Songs.",
+   "einordnung": "Der Folk- und Soul-Musiker Jon Kenzie aus Manchester eröffnet und moderiert. Gespielt wird in der Reihenfolge der Anmeldung vor Ort ab 18:30 Uhr, nur eigene Songs und keine Cover; Duos und Trios dürfen auf die Bühne, Bands mit Schlagzeug nicht. Das Publikum wird gebeten, sitzen zu bleiben und zuzuhören. Zum Ausprobieren: Wer akustische Songwriter wie Mighty Oaks mag, hört hier viele neue Stimmen, in wechselnder Qualität und ohne Eintritt.",
+   "preis": "Eintritt frei",
+   "kostenlos": true,
+   "draussen": "drinnen",
+   "link": "https://www.ponybar.de/programm/",
+   "unsicher": "Ende geschätzt; man kann jederzeit gehen"
+  },
+  {
+   "id": "birte-pony-bar-2027-01-19",
+   "daten": [
+    "2027-01-19"
+   ],
+   "zeit": "20:00",
+   "ende": "21:30",
+   "titel": "Birte",
+   "ort": "Pony Bar, Rotherbaum",
+   "geo": [
+    53.56725,
+    9.98225
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 56,
+   "beschreibung": "Hamburger Indie-Pop-Band mit frischem Debütalbum „Liste“. Einlass 19:30 Uhr.",
+   "einordnung": "Fünf Leute zwischen selbst aufgenommenem Indierock und Powerpop, benannt nach einer eigentlich namenlosen Katze. Olli Schulz hat die Band bei „Fest & Flauschig“ empfohlen und den Song „Trost“ auf die Podcast-Playlist gesetzt. Kleine Bar, freier Eintritt: gut zum Entdecken, bevor es größer wird.",
+   "preis": "Eintritt frei",
+   "kostenlos": true,
+   "draussen": "drinnen",
+   "link": "https://www.ponybar.de/programm/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "like-mint-pony-bar-2027-01-25",
+   "daten": [
+    "2027-01-25"
+   ],
+   "zeit": "20:00",
+   "ende": "21:30",
+   "titel": "Like Mint",
+   "ort": "Pony Bar, Rotherbaum",
+   "geo": [
+    53.56725,
+    9.98225
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 62,
+   "beschreibung": "Indie-Folk einer Berliner Songwriterin aus dem Erzgebirge. Einlass 19:30 Uhr.",
+   "einordnung": "Die Bar vergleicht sie mit Phoebe Bridgers und Lucy Rose und stellt sie in die Nähe von Bon Iver und Sufjan Stevens: melancholisch, aber nicht schwer. Ihre Auftritte sind eher Gespräch als Show, dazu gibt es die EP „On Second Thought“. Das ist ziemlich genau Tobis Ecke, im Hinterzimmer einer Bar und ohne Eintritt.",
+   "preis": "Eintritt frei",
+   "kostenlos": true,
+   "draussen": "drinnen",
+   "link": "https://www.ponybar.de/programm/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "cosima-pony-bar-2027-01-26",
+   "daten": [
+    "2027-01-26"
+   ],
+   "zeit": "20:00",
+   "ende": "21:30",
+   "titel": "Cosima",
+   "ort": "Pony Bar, Rotherbaum",
+   "geo": [
+    53.56725,
+    9.98225
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 56,
+   "beschreibung": "Indie-Folk und Dream-Pop einer 23-jährigen Songwriterin aus Düsseldorf. Einlass 19:30 Uhr.",
+   "einordnung": "Warme Stimme, verträumte Gitarren und persönliche Texte über Nähe, Nostalgie und Vergänglichkeit; die Stimmung liegt laut Ankündigung zwischen Wohnzimmerkonzert und Indie-Club. Ein leiser Dienstagabend mit freiem Eintritt.",
+   "preis": "Eintritt frei",
+   "kostenlos": true,
+   "draussen": "drinnen",
+   "link": "https://www.ponybar.de/programm/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "leonore-lilja-pony-bar-2027-02-11",
+   "daten": [
+    "2027-02-11"
+   ],
+   "zeit": "20:00",
+   "ende": "21:30",
+   "titel": "Leonore Lilja",
+   "ort": "Pony Bar, Rotherbaum",
+   "geo": [
+    53.56725,
+    9.98225
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 46,
+   "beschreibung": "Junge Hamburger Liedermacherin am Klavier, zwischen Pop, Chanson und Kabarett. Einlass 19:30 Uhr.",
+   "einordnung": "Mit Songs wie „Ich bin neu“ ging sie in den sozialen Netzwerken viral, ihr Debüt heißt „Es geht doch nur um Geld“. Schwarzer Humor über Geld, Gier und Gerechtigkeit, dazu leise Stücke. Der Eintritt ist frei.",
+   "preis": "Eintritt frei",
+   "kostenlos": true,
+   "draussen": "drinnen",
+   "link": "https://www.ponybar.de/programm/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "schnack-auf-zack-stand-up-haus-73",
+   "daten": [
+    "2027-01-08",
+    "2027-01-15",
+    "2027-01-22",
+    "2027-01-29",
+    "2027-02-05",
+    "2027-02-12",
+    "2027-02-19"
+   ],
+   "zeit": "19:00",
+   "ende": "20:00",
+   "titel": "Stand-up Comedy: Schnack auf Zack",
+   "ort": "Haus 73, Sternschanze",
+   "geo": [
+    53.56232,
+    9.96102
+   ],
+   "region": "HH",
+   "kategorie": "Comedy",
+   "score": 40,
+   "beschreibung": "Kompakte Stand-up-Show mit drei Comedians im Haus 73 am Schulterblatt, eine Stunde lang, jeden Freitag.",
+   "einordnung": "Kurzes Comedy-Format zum Start in den Freitagabend – um 20 Uhr ist man wieder draußen im Schanzenviertel.",
+   "preis": "20 € (Abendkasse)",
+   "draussen": "drinnen",
+   "link": "https://www.dreiundsiebzig.de/programm"
+  },
+  {
+   "id": "united-sounds-benefizkonzert-haus-73-2027-01-18",
+   "daten": [
+    "2027-01-18"
+   ],
+   "zeit": "19:00",
+   "ende": "22:00",
+   "titel": "United Sounds – Benefizkonzert mit howtokope. und Veigh Malow",
+   "ort": "Haus 73, Sternschanze",
+   "geo": [
+    53.56232,
+    9.96102
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 52,
+   "beschreibung": "Zwei Hamburger Bands: groovige Psychedelia und verträumter Indie-Pop. Spenden gehen an ein Therapiezentrum für Kinder mit Behinderung.",
+   "einordnung": "Der Hauptact howtokope. erinnert an Khruangbin, der NDR lobt „eine Band, die die Ruhe weg hat und live großen Spaß macht“. Davor spielt Veigh Malow im Duo mit Gitarre und Gesang. Organisiert von Studierenden der SAE Hamburg, der Eintritt ist frei.",
+   "preis": "Eintritt frei, Spende erwünscht",
+   "kostenlos": true,
+   "draussen": "drinnen",
+   "link": "https://www.dreiundsiebzig.de/programm/2027-01-18-united-sounds-benefizkonzert-mit-howtokope-und-veigh-malow"
+  },
+  {
+   "id": "sunday-stomp-swing-haus-73",
+   "daten": [
+    "2027-02-07"
+   ],
+   "zeit": "16:00–20:00",
+   "titel": "Sunday Stomp – Swing-Tanznachmittag",
+   "ort": "Haus 73, Sternschanze",
+   "geo": [
+    53.56232,
+    9.96102
+   ],
+   "region": "HH",
+   "kategorie": "Party",
+   "score": 34,
+   "beschreibung": "Swing-Tanz am Sonntagnachmittag im Haus 73, immer am ersten Sonntag im Monat.",
+   "einordnung": "Nach eigener Auskunft Hamburgs dienstälteste Swingtanzparty: entspannter Tanznachmittag für Lindy-Hop- und Swing-Fans, rechtzeitig vor der neuen Woche vorbei. Der Termin am 3.1. ist abgesagt.",
+   "preis": "Preis nicht angegeben",
+   "draussen": "drinnen",
+   "link": "https://www.dreiundsiebzig.de/programm"
+  },
+  {
+   "id": "song-slam-haus-73",
+   "daten": [
+    "2027-01-20",
+    "2027-02-17"
+   ],
+   "zeit": "20:00",
+   "ende": "22:00",
+   "titel": "Song Slam",
+   "ort": "Haus 73, Sternschanze",
+   "geo": [
+    53.56232,
+    9.96102
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 52,
+   "beschreibung": "Acht Hamburger Newcomer spielen je einen selbstgeschriebenen Song, das Publikum kürt die beste Performance. Im Saal von Haus 73, Einlass 19:15 Uhr.",
+   "einordnung": "Acht kleine Konzerte in einer Show. Die Bandbreite reicht von Singer-Songwritern über Rap bis zu Bands, es gibt viele Wechsel und kaum Leerlauf. Zum Ausprobieren: wie ein Poetry Slam mit Gitarre, gut zum Entdecken neuer Hamburger Acts in der Schanze.",
+   "preis": "AK 12 €",
+   "draussen": "drinnen",
+   "link": "https://www.dreiundsiebzig.de/programm"
+  },
+  {
+   "id": "sonic-hibernation-shoegaze-night-ms-stubnitz-2027-01-30",
+   "daten": [
+    "2027-01-30"
+   ],
+   "zeit": "20:30",
+   "ende": "23:45",
+   "titel": "Sonic Hibernation – Shoegaze-Nacht: Attic Ocean, The First Eloi, Catch The Breeze",
+   "ort": "MS Stubnitz, HafenCity",
+   "geo": [
+    53.53724,
+    10.00841
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 68,
+   "beschreibung": "Drei Bands zwischen Shoegaze und Dream-Pop im Bauch des alten Kühlschiffs. Einlass 19:30 Uhr.",
+   "einordnung": "Attic Ocean aus Düsseldorf gelten als Aushängeschild der deutschen Shoegaze-Szene, The First Eloi kommen aus Hamburg, Catch The Breeze aus Dänemark klingen nach Slowdive und Warpaint. Flirrende Gitarren und melancholische Texte, an einem Winterabend auf einem Schiff in der HafenCity. Attic Ocean und The First Eloi spielen im März auch beim New Colossus Festival in New York. Wer Mazzy Star oder die ruhigen Radiohead-Stücke mag, ist hier richtig.",
+   "preis": "VVK 16 €, AK 20 €, erm. 10 €",
+   "draussen": "drinnen",
+   "link": "https://www.stubnitz.com/events/2027/jan/30-atticocean.html",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "voodoo-beach-ms-stubnitz-2027-02-05",
+   "daten": [
+    "2027-02-05"
+   ],
+   "zeit": "20:30",
+   "ende": "23:00",
+   "titel": "Voodoo Beach",
+   "ort": "MS Stubnitz, HafenCity",
+   "geo": [
+    53.53724,
+    10.00841
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 54,
+   "beschreibung": "Berliner Trio mit Pop-Melodien, verzerrten Gitarren und düsteren Texten. Einlass 19:30 Uhr.",
+   "einordnung": "Voodoo Beach bewegen sich zwischen Garage, Krautrock und Shoegaze und stellen ihr zweites Album vor, drei Jahre nach „Wonderful Life“. Sängerin und Gitarristin Heike Rädeker hat mit 18th Dye ein Stück Indie-Geschichte geschrieben. Laut, dunkel und trotzdem eingängig, unterstützt von ByteFM.",
+   "preis": "VVK 18 €, AK 24 €, erm. 10 €",
+   "draussen": "drinnen",
+   "link": "https://www.stubnitz.com/events/2027/feb/05-voodoobeach.html",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "matze-rossi-band-knust-2027-02-26",
+   "daten": [
+    "2027-02-26"
+   ],
+   "zeit": "21:00",
+   "ende": "23:15",
+   "titel": "Matze Rossi & Band",
+   "ort": "Knust, St. Pauli",
+   "geo": [
+    53.55814,
+    9.96793
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 62,
+   "beschreibung": "Der Songwriter spielt mit voller Band, eine von nur acht Shows dieser Tour. Einlass 20 Uhr.",
+   "einordnung": "In dieser Besetzung entstand auch das Live-Album „Solange wir singen, ist es für immer“ (Mai 2026): Akustikgitarre, Keyboard, E-Gitarre, Bass und Schlagzeug. Die Abende schwanken zwischen sehr leisen Momenten und Refrains, die der ganze Raum mitsingt.",
+   "preis": "Preis siehe Knust-Seite",
+   "draussen": "drinnen",
+   "link": "https://knusthamburg.de/event/matze-rossi-band_111666125/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "seafret-knust-2027-02-28",
+   "daten": [
+    "2027-02-28"
+   ],
+   "zeit": "20:00",
+   "ende": "22:00",
+   "titel": "Seafret – 10 Jahre „Tell Me It’s Real“",
+   "ort": "Knust, St. Pauli",
+   "geo": [
+    53.55814,
+    9.96793
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 76,
+   "beschreibung": "Britisches Indie-Folk-Duo mit dem Hit „Atlantis“, eines von fünf Konzerten in Deutschland. Einlass 19 Uhr.",
+   "einordnung": "Jack Sedman und Harry Draper lernten sich bei einer offenen Bühne im englischen Bridlington kennen. Raue Stimme, gefühlvolle Gitarre, Melancholie und große Refrains: Das liegt sehr nah an Mighty Oaks. „Atlantis“ hat über eine Milliarde Streams, trotzdem spielen sie in einem Club wie dem Knust. Gefeiert werden zehn Jahre Debütalbum.",
+   "preis": "Preis siehe Knust-Seite",
+   "draussen": "drinnen",
+   "link": "https://knusthamburg.de/event/seafret_111712786/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "jonah-kagen-knust-2027-03-02",
+   "daten": [
+    "2027-03-02"
+   ],
+   "zeit": "20:30",
+   "ende": "22:30",
+   "titel": "Jonah Kagen",
+   "ort": "Knust, St. Pauli",
+   "geo": [
+    53.55814,
+    9.96793
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 74,
+   "beschreibung": "Songwriter aus Savannah, Georgia, mit dem Hit „God Needs the Devil“. Einlass 19:30 Uhr.",
+   "einordnung": "Kagen verbindet Fingerstyle-Gitarre mit Folk und Country in der Tradition von Townes Van Zandt und Jason Isbell. Sein Debüt „Sunflowers and Leather“ nahm er auf einer einjährigen Reise durch die USA in einem umgebauten Airstream-Wohnwagen auf, inzwischen gibt es das zweite Album „Eternity of Anything“. In den USA war er Nummer eins im Alternative-Radio, hier spielt er noch in einem Club.",
+   "preis": "Preis siehe Knust-Seite",
+   "draussen": "drinnen",
+   "link": "https://knusthamburg.de/event/jonah-kagen_111716716/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "abramowicz-molotow-2026-12-19",
+   "daten": [
+    "2027-03-06"
+   ],
+   "zeit": "20:00",
+   "ende": "23:00",
+   "titel": "Abramowicz – „Joy of Missing Out“ Hometown Show",
+   "ort": "Molotow, Nobistor",
+   "geo": [
+    53.54969,
+    9.95954
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 74,
+   "beschreibung": "Heimspiel der Hamburger Band nach sechs Jahren Albumpause, mit The Deadnotes als Gästen. Nachholtermin für den 19.12.",
+   "einordnung": "Heartland-Rock aus Hamburg mit Indie und Folk, dazu drei Gitarren, Synthesizer, Bläser und Streicher: Das liegt nah bei Springsteen, The War On Drugs und Band of Horses. Das Molotow ist klein und eng, die Hometown-Show nach langer Pause dürfte voll werden.",
+   "preis": "VVK 20 € zzgl. Gebühren",
+   "draussen": "drinnen",
+   "link": "https://molotowclub.com/programm/programm.php?nr=68623",
+   "unsicher": "Beginn nicht genannt (Einlass 19:00); Ende geschätzt"
+  },
+  {
+   "id": "marika-hackman-molotow-2027-03-12",
+   "daten": [
+    "2027-03-12"
+   ],
+   "zeit": "20:00",
+   "ende": "22:30",
+   "titel": "Marika Hackman",
+   "ort": "Molotow, Nobistor",
+   "geo": [
+    53.54969,
+    9.95954
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 64,
+   "beschreibung": "Britische Songwriterin mit melancholischem Indie-Folk und ihrem fünften Album „False Dogs“.",
+   "einordnung": "Das Album erscheint am 19. Februar, drei Wochen später spielt sie es im kleinen Molotow. Es geht ums Erwachsenwerden, das sich anders anfühlt als erwartet, mit tiefer Stimme, feinem Gitarrenspiel und sehr persönlichen Texten. Produktion, Songs und Arrangements stammen diesmal ganz von ihr.",
+   "preis": "VVK 28 € zzgl. Gebühren",
+   "draussen": "drinnen",
+   "link": "https://molotowclub.com/programm/programm.php?nr=68665",
+   "unsicher": "Beginn nicht genannt (Einlass 19:00); Ende geschätzt"
+  },
+  {
+   "id": "medium-build-molotow-2027-03-16",
+   "daten": [
+    "2027-03-16"
+   ],
+   "zeit": "20:00",
+   "ende": "22:30",
+   "titel": "Medium Build",
+   "ort": "Molotow, Nobistor",
+   "geo": [
+    53.54969,
+    9.95954
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "tipp": true,
+   "score": 64,
+   "beschreibung": "Indie-Rock und Country-Songwriting aus den USA, mit neuem Album „King of Having Fun“.",
+   "einordnung": "Hinter Medium Build steckt Nick Carpenter, der direkt und selbstironisch von Liebe, Einsamkeit und Selbstzweifeln erzählt. Das Album entstand live im Studio und mischt Indie, Rock und 90er-Country. In Deutschland spielt er nur in Köln, Berlin und Hamburg.",
+   "preis": "VVK 27 € zzgl. Gebühren",
+   "draussen": "drinnen",
+   "link": "https://molotowclub.com/programm/programm.php?nr=71093",
+   "unsicher": "Beginn nicht genannt (Einlass 19:00); Ende geschätzt"
   }
  ],
  "laufend": [
@@ -18249,7 +19319,7 @@
   },
   {
    "titel": "Nach 21:30: große Abende in Hamburg",
-   "text": "Vor Arbeitstagen und nicht vor 21:30 zu Ende, darum nicht im Programm: Fanta 4 (13./14.1.), Jan Böhmermann mit dem Tanzorchester (26.1.), Five Finger Death Punch (27.1.) und André Rieu (28.1.) in der Barclays Arena · Elbphilharmonie-Geburtstag mit Meute (11.1.), London Symphony mit Víkingur Ólafsson (24.1.) und Helge Schneider (16.2.) in der Elbphilharmonie · Loriot mit Senta Berger (19.1.) in der Laeiszhalle · Holly Humberstone (13.1.) im Gruenspan · Get Well Soon (24.1.) und Lee Fields (16.2.) im Mojo · The Mary Wallopers (2.2.) im Knust · Deep Purple (9.2.), Cage the Elephant (11.2.) und The Australian Pink Floyd Show (10.3.) in der Sporthalle · Warhaus (18.2.) in der Fabrik · Joshua Radin (18.2.) im Nochtspeicher · Towers gegen Ulm (18.1.) und Oldenburg (17.2.)."
+   "text": "Vor Arbeitstagen und nicht vor 21:30 zu Ende, darum im Programm ausgeblendet oder nicht enthalten: Fanta 4 (13./14.1.), Jan Böhmermann mit dem Tanzorchester (26.1.), Five Finger Death Punch (27.1.) und André Rieu (28.1.) in der Barclays Arena · Elbphilharmonie-Geburtstag mit Meute (11.1.), London Symphony mit Víkingur Ólafsson (24.1.) und Helge Schneider (16.2.) in der Elbphilharmonie · Loriot mit Senta Berger (19.1.) in der Laeiszhalle · Holly Humberstone (13.1.) im Gruenspan · Get Well Soon (24.1.) und Lee Fields (16.2.) im Mojo · Kyles Tolone (17.1.), The Mary Wallopers (2.2.), Madra Salach (7.2.), Samiam (17.2.), Seafret (28.2.) und Jonah Kagen (2.3.) im Knust · Donkey Kid (20.1.) im Hafenklang · Tommy Lefroy (11.2.) und Medium Build (16.3.) im Molotow · Deep Purple (9.2.), Cage the Elephant (11.2.) und The Australian Pink Floyd Show (10.3.) in der Sporthalle · Warhaus (18.2.) in der Fabrik · Joshua Radin (18.2.) im Nochtspeicher · Towers gegen Ulm (18.1.) und Oldenburg (17.2.)."
   },
   {
    "titel": "Nach 21:30: Kino-Klassiker",

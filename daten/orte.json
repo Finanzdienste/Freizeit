@@ -2273,9 +2273,9 @@
       53.54716,
       9.96128
     ],
-    "Freundlich + Kompetent, Barmbek-Nord": [
-      53.59038,
-      10.043
+    "Freundlich + Kompetent, Barmbek-Süd": [
+      53.57116,
+      10.02821
     ],
     "CinemaxX Wandsbek": [
       53.57261,
@@ -2748,6 +2748,10 @@
     "Mehrzweckhalle „Backgarden Palace“, Barsbüttel": [
       53.58771,
       10.23321
+    ],
+    "Hafenklang, Große Elbstraße": [
+      53.54458,
+      9.94795
     ]
   }
 }

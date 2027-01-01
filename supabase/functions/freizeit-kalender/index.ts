@@ -11,11 +11,12 @@
  * zufällig und gelten einmal, und wer den Lauf anstößt, löst nur aus, was
  * ohnehin anstünde – höchstens alle zwei Minuten.
  *
- * Aus der Google Cloud braucht sie GOOGLE_CLIENT_ID (öffentlich, dieselbe wie
- * in js/config.js) und GOOGLE_CLIENT_SECRET – beides unter Supabase → Edge
- * Functions → Secrets, das Geheimnis trägt der Betreiber selbst ein (README
- * „Kalender teilen einrichten“). Solange eins fehlt, tut sie nichts.
+ * Aus der Google Cloud braucht sie die Client-ID (öffentlich, in js/config.js)
+ * und GOOGLE_CLIENT_SECRET – das trägt der Betreiber selbst ein, bei Supabase
+ * unter Edge Functions → Secrets (README „Kalender teilen einrichten“).
+ * Solange eins fehlt, tut sie nichts.
  */
+import { GOOGLE } from '../../../js/config.js';
 import { verbinden, wer, kalenderLauf, Absage } from './kalender.js';
 
 const KOPF = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'content-type' };
@@ -26,7 +27,7 @@ Deno.serve(async (req: Request) => {
   const o = {
     url: Deno.env.get('SUPABASE_URL') || '',
     schluessel: Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '',
-    kunde: (Deno.env.get('GOOGLE_CLIENT_ID') || '').trim(),
+    kunde: GOOGLE.kunde,
     geheimnis: (Deno.env.get('GOOGLE_CLIENT_SECRET') || '').trim(),
   };
   if (!o.url || !o.schluessel || !o.kunde || !o.geheimnis) return antwort({ fehler: 'Kalender teilen ist noch nicht eingerichtet.' }, 503);

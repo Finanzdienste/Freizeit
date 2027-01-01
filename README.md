@@ -550,9 +550,11 @@ davon.
    `https://finanzdienste.github.io/Freizeit/kalender.html`.
 5. Den **Clientschlüssel** bei Supabase eintragen: *Edge Functions → Secrets*,
    Name `GOOGLE_CLIENT_SECRET`. Nie ins Repo, nie in einen Chat.
-6. Die **Client-ID** ist öffentlich: bei Supabase als `GOOGLE_CLIENT_ID`
-   eintragen und in `js/config.js`, dann eine neue Fassung veröffentlichen.
-   Das macht Claude; Tobi schickt nur die ID.
+6. Die **Client-ID** ist öffentlich: in `js/config.js` eintragen, die Function
+   neu einspielen (`node werkzeug/push-buendeln.mjs freizeit-kalender`) und
+   eine neue Fassung veröffentlichen. Das macht Claude; Tobi schickt nur die ID.
+
+Eingerichtet am 1.1.2027; das Recht steht bei Google unter „nicht vertraulich“.
 
 **iPhone:** Die App auf dem Home-Bildschirm hat einen eigenen Speicher,
 getrennt von Safari – sie kennt den Link nicht. Deshalb zeigt die Einladung

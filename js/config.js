@@ -12,9 +12,9 @@ export const SERVER = {
 
 /*
  * Google Kalender teilen (kalender-teilen.js): die Client-ID aus der Google
- * Cloud – öffentlich, sie steht in jeder Anfrage an Google. Dieselbe
- * steht bei Supabase als GOOGLE_CLIENT_ID für die Edge Function. Das Geheimnis
+ * Cloud – öffentlich, sie steht in jeder Anfrage an Google. Auch die
+ * Edge Function freizeit-kalender nimmt sie von hier (neu einspielen!). Das Geheimnis
  * dazu liegt nur bei Supabase (README „Kalender teilen einrichten“). Leer:
  * In der App steht nichts davon.
  */
-export const GOOGLE = { kunde: '' };
+export const GOOGLE = { kunde: '733516888371-l0fd8pbhgar17ft0h8q7qc1r4prd73ni.apps.googleusercontent.com' };

@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 const FUNKTIONEN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'supabase', 'functions');
 const REIHE = {
   'freizeit-push': ['webpush.js', 'nachricht.js', 'highlights.js', 'lauf.js', 'index.ts'],
-  'freizeit-kalender': ['../../../js/zeiten-rechnen.js', 'kalender.js', 'index.ts'],
+  'freizeit-kalender': ['../../../js/config.js', '../../../js/zeiten-rechnen.js', 'kalender.js', 'index.ts'],
 };
 const name = process.argv[2] || 'freizeit-push';
 if (!REIHE[name]) {

@@ -138,7 +138,7 @@ export function kalenderZeilen(g) {
     ${kalenderUi.fehler ? `<div class="e-zeile"><p class="standort-fehler" role="alert">${esc(kalenderUi.fehler)}</p></div>` : ''}`;
 }
 
-export const kalenderFussnote = () => `Nur ${esc(gastgeber())} sieht es, und nur, wann du belegt bist – nicht, was du vorhast. Es zählt der Hauptkalender deines Google-Kontos. Beim Einschalten fragt Google dich einmal; danach aktualisiert es sich alle paar Minuten, auch wenn die App zu ist. Ausschalten löscht die Zeiten und die Freigabe bei Google.`;
+export const kalenderFussnote = () => `Nur ${esc(gastgeber())} sieht es, und nur, wann du belegt bist – nicht, was du vorhast. Es zählt der Hauptkalender deines Google-Kontos. Beim Einschalten fragt Google dich einmal; danach aktualisiert es sich alle paar Minuten, auch wenn die App zu ist. Ausschalten löscht die Zeiten und die Freigabe bei Google. <a href="datenschutz.html#google-kalender">Datenschutz</a>`;
 
 /** „Wir“, für Eingeladene: teilen – oder dass es an ist, mit „Beenden“. Nicht eingerichtet und nicht an: nichts. */
 export function kalenderZeile(g) {

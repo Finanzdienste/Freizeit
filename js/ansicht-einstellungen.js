@@ -208,6 +208,7 @@ function appTeil(p, ideenStand, datenFehler, installierbar) {
     <div class="e-zeile" id="stand"><span>Programm</span><span class="fein">${programm}</span></div>
     ${ideenStand ? `<div class="e-zeile"><span>Ideen („Was immer geht“)</span><span class="fein">Stand ${esc(standText(ideenStand))}</span></div>` : ''}
     ${bildnachweise()}
+    <div class="e-zeile"><a href="datenschutz.html">Datenschutz</a></div>
     ${fehler}`, 'Das neue Programm kommt am Ersten jedes Monats gegen 7 Uhr.');
 }
 

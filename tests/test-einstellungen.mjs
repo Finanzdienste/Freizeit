@@ -39,6 +39,8 @@ check((await page.locator('#e-app .datenfehler summary').innerText()) === 'Hinwe
 await A.reiter('karte');
 check(JSON.stringify(await markiert()) === '["karte"]' && !page.url().includes('#einstellungen'), 'zurück geht es über die Reiter – etwa auf die Karte');
 
+check(await (await A.einstellungen(), page.locator('#e-app a[href="datenschutz.html"]')).count() === 1, 'unter „App“: der Weg zur Datenschutzseite');
+
 // --- Direkt über die Adresse, auch nach dem Neuladen
 await A.einstellungen();
 await page.reload({ waitUntil: 'networkidle' });

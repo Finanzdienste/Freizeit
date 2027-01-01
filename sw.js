@@ -41,7 +41,7 @@
  * soll sie schreiben können, ohne an diese Datei zu müssen.
  */
 
-const VERSION = 'v58';
+const VERSION = 'v59';
 const CACHE = `freizeit-${VERSION}`;
 // Absichtlich nicht „freizeit-…“: activate räumt alles mit diesem Anfang weg
 const KACHELN = 'kacheln-freizeit-v1';
@@ -52,6 +52,7 @@ const SHELL = [
   './',
   './index.html',
   './kalender.html',
+  './datenschutz.html',
   './css/styles.css',
   './js/app.js',
   './js/config.js',

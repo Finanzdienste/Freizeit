@@ -195,9 +195,9 @@ dann von selbst; bis dahin bleibt der Weg über die Übergabe.
    aufräumen, bis `FREIZEIT_DATEN=<ordner> node tests/test-daten.mjs` grün ist
    (meldet auch Reihen unter neuer `id`, doppelte Abende, zu viele Kinos oder
    Hinweise und Privates) und die `HINWEIS`-Zeilen geklärt sind: Häuser ohne
-   Termine im hinteren Teil und abgerissene Reihen ergänzen (Adressen in
-   README „Woher die Daten kommen“). Stichproben gegen die Quellen, dann nach
-   daten/ kopieren; nur die drei Dateien committen („Freizeit: Programm ab <TT.MM.>
+   Termine im hinteren Teil, ganz verschwundene Häuser und abgerissene Reihen
+   ergänzen (Adressen in README „Woher die Daten kommen“). Stichproben gegen
+   die Quellen, dann nach daten/ kopieren; nur die drei Dateien committen („Freizeit: Programm ab <TT.MM.>
    (KW <n>)“), pushen, CI und live prüfen, die App kurz in Handybreite ansehen.
 4. Ortsfotos: Die Action „Ortsbilder“ (.github/workflows/ortsbilder.yml)
    startet nach jedem Push, der daten/programm.json ändert, und von Hand

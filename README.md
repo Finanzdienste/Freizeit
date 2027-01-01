@@ -667,6 +667,7 @@ Ablauf in CLAUDE.md („Kino der Woche“).
 **Häuser, kleine Clubs und Reihen:** Beim Lauf vom 1.1.2027 fehlten die
 kleinen Clubs, und für viele Häuser endete das Programm am 24.1., also genau
 dort, wo der vorige Zeitraum aufgehört hatte – der ganze Februar war leer.
+Acht Häuser, die im Dezember noch dabei waren, hatten gar keinen Termin mehr.
 Darum in jedem Lauf:
 
 - Jede Reihe, die es schon gibt, an ihrer Quelle bis `bis` weiterführen
@@ -674,8 +675,11 @@ Darum in jedem Lauf:
   Vergangenes aus den Texten nehmen und `ausverkauft` prüfen: Ein neuer Abend
   kann wieder Karten haben.
 - Zum Schluss die `HINWEIS`-Zeilen von `test-daten` lesen. Sie nennen Häuser,
-  die in den letzten drei Wochen leer sind, und Reihen, die abreißen. Die
-  Prüfung bleibt dabei grün, denn manchmal stimmt es.
+  die in den letzten drei Wochen leer sind, Häuser, die seit dem vorigen
+  Programm ganz verschwunden sind, und Reihen, die abreißen. Die Prüfung
+  bleibt dabei grün, denn manchmal stimmt es (Weihnachtskonzerte in Kirchen).
+- Kommt etwas nach einer Pause wieder, bekommt es seine alte `id` zurück
+  (`git show <commit>:daten/programm.json`).
 - Diese Spielpläne ließen sich am 1.1.2027 lesen. Mit einem einfachen Abruf:
   Knust `knusthamburg.de/programm/`, Molotow
   `molotowclub.com/programm/programm.php?m=JJJJ-MM`, Hafenklang
@@ -683,7 +687,12 @@ Darum in jedem Lauf:
   `freundlichundkompetent.de/vorschau/`, Nica
   `nica-jazzclub.de/de/events?timeFilter=future`, Pony Bar
   `ponybar.de/programm/`, Haus 73 `dreiundsiebzig.de/programm`, Stubnitz
-  `stubnitz.com`.
+  `stubnitz.com`, Hebebühne `die-hebebuehne.com/termine`, Kulturkirche Altona
+  `kulturkirche.de/termine/`, BiM Meiendorf `bim-hamburg.de/calendar/`,
+  Ohnsorg `ohnsorg.de/spielplan-kalender-grosses-haus/?page=N` und
+  `…-studio/?page=N`, English Theatre
+  `englishtheatre-shop.comfortticket.de/en` (alle Tage auf der Seite des
+  Stücks, Datum als Monat/Tag/Jahr).
 - Nur mit Browser (Playwright), weil erst ein Skript die Termine lädt: Thalia
   `thalia-theater.de/de/termine?date=JJJJ-MM-TT` (je Seite gut eine Woche, mit
   Ende), Theater Lübeck `theaterluebeck.de/spielplan/kalender.html`, Theater
@@ -691,10 +700,16 @@ Darum in jedem Lauf:
   Komödie Winterhude `komoedie-hamburg.de/spielplan?month=JJJJ-M` (mehrere
   Seiten), Ernst Deutsch Theater `ernst-deutsch-theater.de/spielplan`,
   Altonaer Theater `altonaer-theater.de/theater/spielplan/`, St. Pauli Theater
-  `st-pauli-theater.de/spielplan/` (der nächste Monat steht oft erst auf der
-  Startseite), Kampnagel `kampnagel.de/kalender`, Markthalle
-  `markthalle-hamburg.de/konzerte/`, Logo `logohamburg.de/programm/`, Mojo
-  `mojo.de/programme/`, Brakula `brakula.de/programm/`, Empore Buchholz
+  `st-pauli-theater.de/spielplan/` (nur der laufende Monat; was später kommt,
+  steht auf den Seiten der Stücke unter `/programm/`), Theaterschiff
+  `theaterschiff.de/kalender/` (die Seiten der Stücke nennen alle Termine),
+  Opernloft `opernloft.de/vorstellungstermine/` („Mehr laden“), JazzHall
+  `hfmt-hamburg.de/hochschule/aktuelles/veranstaltungen` (Sparte „Jazz“, zwei
+  Seiten), Candlelight `feverup.com/de/hamburg/venue/kulturkirche-altona` (die
+  Uhrzeit steht nur in den strukturierten Daten der Seiten), Kampnagel
+  `kampnagel.de/kalender`, Markthalle `markthalle-hamburg.de/konzerte/`, Logo
+  `logohamburg.de/programm/`, Mojo `mojo.de/programme/`, Brakula
+  `brakula.de/programm/`, Empore Buchholz
   `empore-buchholz.de/karten-termine/?empore_termin=JJJJ-MM` (mehrere Seiten),
   Stadeum `stadeum.de/veranstaltungen`, KuB Bad Oldesloe
   `kub-badoldesloe.de/veranstaltungen/veranstaltungen-im-kub.html` (mit

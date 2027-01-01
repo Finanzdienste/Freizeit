@@ -90,12 +90,12 @@ const einesImAnderen = (a, b) => {
 const haus = (e) => worte(e.ort).join(' ');
 const beginnAm = (e, tag) => beginn((e.zeiten && e.zeiten[tag]) || e.zeit || '');
 /** Der Stand des vorigen Laufs – null ohne Git und im flachen Klon der CI, dort fehlt die Geschichte. */
-function vorigerStand(stand) {
+function vorigerStand(anders) {
   const git = (...a) => execFileSync('git', ['-C', REPO, ...a], { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] });
   try {
-    for (const h of git('log', '-n', '30', '--format=%H', '--', 'daten/programm.json').trim().split('\n')) {
+    for (const h of git('log', '-n', '60', '--format=%H', '--', 'daten/programm.json').trim().split('\n')) {
       const alt = JSON.parse(git('show', `${h}:daten/programm.json`));
-      if (alt.stand !== stand) return alt;
+      if (anders(alt)) return alt;
     }
   } catch { /* kein Git – dann ohne Vergleich */ }
   return null;
@@ -185,7 +185,7 @@ if (p) {
   // Sport bleibt bei den nächsten beiden außen vor: Zwei Heimspiele gegen denselben Gegner sind zwei Termine.
   const alles = [...termine, ...laufend];
   const kulturVorOrt = (liste) => liste.filter((e) => !istOnline(e) && e.kategorie !== 'Sport');
-  const vorher = vorigerStand(p.stand);
+  const vorher = vorigerStand((alt) => alt.stand !== p.stand);
   const ids = new Set(alles.map((e) => e.id));
   const altes = vorher ? [...(vorher.termine || []), ...(vorher.laufend || [])] : [];
   const altIds = new Set(altes.map((e) => e.id));
@@ -323,15 +323,18 @@ if (existsSync(path.join(ORDNER, 'orte.json'))) {
 }
 
 // Was dem Lauf leicht entgeht, ohne dass die Datei falsch wäre – darum nur ein Hinweis: Am 1.1.2027 fehlte vielen
-// Häusern der ganze Februar, und Reihen endeten genau dort, wo der vorige Zeitraum aufgehört hatte.
+// Häusern der ganze Februar, Reihen endeten genau dort, wo der vorige Zeitraum aufgehört hatte, und einige Häuser
+// (Ohnsorg, Opernloft, JazzHall …) waren ganz verschwunden.
 if (p && istListe(p.termine) && echtesDatum(p.von || '') && echtesDatum(p.bis || '')) {
-  const vorOrt = p.termine.filter((t) => t && !istOnline(t) && t.kategorie !== 'Kino' && text(t.ort) && istListe(t.daten));
+  const aufBuehnen = (termine) => termine.filter((t) => t && !istOnline(t) && t.kategorie !== 'Kino' && text(t.ort) && istListe(t.daten));
+  // „Kammerspiele, Theater Lübeck“ zählt zum Theater Lübeck, „Logo, Grindelallee“ zum Logo.
+  const hausVon = (ort) => (ort.match(/Theater Lübeck|Theater Lüneburg/) || [ort.split(/[,(]/)[0].trim()])[0];
+  const vorOrt = aufBuehnen(p.termine);
   const vorn = plusTage(p.von, 27);
   const hinten = plusTage(p.bis, -20);
   const haeuser = new Map();
   for (const t of vorOrt) {
-    // „Kammerspiele, Theater Lübeck“ zählt zum Theater Lübeck, „Logo, Grindelallee“ zum Logo.
-    const haus = (t.ort.match(/Theater Lübeck|Theater Lüneburg/) || [t.ort.split(/[,(]/)[0].trim()])[0];
+    const haus = hausVon(t.ort);
     const h = haeuser.get(haus) || { vorn: new Set(), hinten: 0 };
     for (const d of t.daten) {
       if (d >= p.von && d <= vorn) h.vorn.add(d);
@@ -342,6 +345,19 @@ if (p && istListe(p.termine) && echtesDatum(p.von || '') && echtesDatum(p.bis ||
   const leer = [...haeuser].filter(([, h]) => h.vorn.size >= 4 && !h.hinten).sort((a, b) => b[1].vorn.size - a[1].vorn.size);
   if (leer.length) {
     console.log(`HINWEIS In den letzten drei Wochen ohne Termin: ${leer.map(([n, h]) => `${n} (davor ${h.vorn.size} Tage)`).join(', ')} – stimmt das, oder fehlt der Spielplan?`);
+  }
+  const davor = vorigerStand((alt) => alt.von !== p.von);
+  if (davor && istListe(davor.termine)) {
+    const jetzt = new Set([...vorOrt, ...(istListe(p.laufend) ? p.laufend : [])].map((t) => hausVon(t.ort || '')));
+    const weg = new Map();
+    for (const t of aufBuehnen(davor.termine)) {
+      if (['Markt', 'Fest & Saisonal'].includes(t.kategorie) || jetzt.has(hausVon(t.ort))) continue;
+      weg.set(hausVon(t.ort), new Set([...(weg.get(hausVon(t.ort)) || []), ...t.daten]));
+    }
+    const fehlen = [...weg].filter(([, tage]) => tage.size >= 3).sort((a, b) => b[1].size - a[1].size);
+    if (fehlen.length) {
+      console.log(`HINWEIS Im vorigen Programm dabei, jetzt ohne einen einzigen Termin: ${fehlen.map(([n, tage]) => `${n} (davor ${tage.size} Tage)`).join(', ')} – stimmt das, oder fehlt der Spielplan?`);
+    }
   }
   const abgerissen = vorOrt.filter((t) => {
     const d = t.daten.filter((x) => x <= p.bis).sort();

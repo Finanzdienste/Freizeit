@@ -1,6 +1,6 @@
 {
  "version": 2,
- "stand": "2027-01-01T10:51",
+ "stand": "2027-01-01T11:16",
  "von": "2026-12-28",
  "bis": "2027-02-21",
  "infos": [
@@ -19098,6 +19098,1708 @@
    "draussen": "drinnen",
    "link": "https://www.brakula.de/programm/24-hamburger-comedy-pokal/29120272000/",
    "unsicher": "Preis vom Halbfinale; Ende geschätzt"
+  },
+  {
+   "id": "novecento-ozeanpianist-ohnsorg-studio-2027",
+   "daten": [
+    "2027-01-02",
+    "2027-01-03"
+   ],
+   "zeit": "19:00",
+   "zeiten": {
+    "2027-01-03": "16:00"
+   },
+   "dauer": 90,
+   "titel": "Novecento – De Geschicht vun den Ozeanpianist (Ohnsorg Studio)",
+   "ort": "Ohnsorg-Theater, Heidi-Kabel-Platz",
+   "geo": [
+    53.5545,
+    10.00708
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 62,
+   "beschreibung": "Die Geschichte vom Ozeanpianisten nach Alessandro Baricco mit Livemusik, auf Hoch- und Plattdeutsch. Letzte Vorstellungen, ca. 90 Minuten ohne Pause.",
+   "einordnung": "Als Säugling in einer Zitronenkiste an Bord gefunden, hat Novecento das Schiff nie verlassen und spielt jeden Abend für die Reisenden aller drei Klassen. Im Ohnsorg Studio spielt Holger Dexne, die Musik macht Mario Ramos. „Großes Theater auf kleiner Bühne“, schreibt das Hamburg Journal. Für Sonntag gab es am 1.1. nur noch Restkarten.",
+   "preis": "Preis siehe Ohnsorg-Theater",
+   "draussen": "drinnen",
+   "link": "https://www.ohnsorg.de/events/novecento-de-geschicht-vun-den-ozeanpianist/"
+  },
+  {
+   "id": "das-grosse-neujahrskonzert-ohnsorg-theater-2027",
+   "daten": [
+    "2027-01-03"
+   ],
+   "zeit": "11:00",
+   "dauer": 120,
+   "titel": "Das große Neujahrskonzert – Ohnsorg Süsters & Polizeiorchester Hamburg",
+   "ort": "Ohnsorg-Theater, Heidi-Kabel-Platz",
+   "geo": [
+    53.5545,
+    10.00708
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 46,
+   "beschreibung": "Matinee mit Jazz-Klassikern und Hits vergangener Jahrzehnte im großen Orchestersound.",
+   "einordnung": "De Ohnsorg Süsters singen mit dem Polizeiorchester Hamburg unter Ralf Steltner, dazu ihre eigenen Lieblingsstücke mit Swing. Beginn ist am Sonntag schon um 11 Uhr.",
+   "preis": "Preis siehe Ohnsorg-Theater",
+   "draussen": "drinnen",
+   "link": "https://www.ohnsorg.de/events/das-grosse-neujahrskonzert/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "wellness-is-keen-zuckerslicken-ohnsorg-theater",
+   "daten": [
+    "2027-01-09",
+    "2027-01-10",
+    "2027-01-14"
+   ],
+   "zeit": "16:00",
+   "zeiten": {
+    "2027-01-10": "18:00",
+    "2027-01-14": "19:30"
+   },
+   "dauer": 120,
+   "titel": "Wellness is keen Zuckerslicken – Köche, Kekse, Katastrophen (Ohnsorg)",
+   "ort": "Ohnsorg-Theater, Heidi-Kabel-Platz",
+   "geo": [
+    53.5545,
+    10.00708
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 44,
+   "beschreibung": "Plattdeutsche Komödie von Dave Freeman um ein Bio-Hotel und einen totgeglaubten Ehemann. 2 Std. mit Pause, letzte Vorstellungen.",
+   "einordnung": "Ein Paar hat sein Entschlackungshotel mit der Lebensversicherung des ersten Ehemanns bezahlt, und dann taucht der wieder auf. Regie führt Pascal Breuer. Am 10.1. gibt es nur noch Restkarten, am 14.1. vorher um 18:45 Uhr eine Einführung ins Platt.",
+   "preis": "Preis siehe Ohnsorg-Theater",
+   "draussen": "drinnen",
+   "link": "https://www.ohnsorg.de/events/wellness-is-keen-zuckerslicken-koeche-kekse-katastrophen/"
+  },
+  {
+   "id": "blootsbroeder-musical-ohnsorg-theater-2027",
+   "daten": [
+    "2027-01-19",
+    "2027-01-20",
+    "2027-01-21",
+    "2027-01-22",
+    "2027-01-23",
+    "2027-01-24",
+    "2027-01-26",
+    "2027-01-27",
+    "2027-01-28",
+    "2027-01-29",
+    "2027-01-30",
+    "2027-01-31",
+    "2027-02-03",
+    "2027-02-04",
+    "2027-02-05",
+    "2027-02-06",
+    "2027-02-07",
+    "2027-02-09",
+    "2027-02-10",
+    "2027-02-11",
+    "2027-02-12",
+    "2027-02-13",
+    "2027-02-14",
+    "2027-02-17",
+    "2027-02-18",
+    "2027-02-19",
+    "2027-02-20",
+    "2027-02-21"
+   ],
+   "zeit": "19:30",
+   "zeiten": {
+    "2027-01-24": "18:00",
+    "2027-01-27": "16:00",
+    "2027-01-30": "16:00",
+    "2027-01-31": "16:00",
+    "2027-02-07": "16:00",
+    "2027-02-13": "16:00",
+    "2027-02-14": "16:00",
+    "2027-02-20": "16:00",
+    "2027-02-21": "16:00"
+   },
+   "dauer": 150,
+   "titel": "Blootsbröder – Das Musical („Blood Brothers“)",
+   "ort": "Ohnsorg-Theater, Heidi-Kabel-Platz",
+   "geo": [
+    53.5545,
+    10.00708
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 60,
+   "beschreibung": "Willy Russells Musical über getrennt aufgewachsene Zwillinge, auf Plattdeutsch und mit Live-Band. Bis 6.3.",
+   "einordnung": "Das Ohnsorg verlegt den Welterfolg ins Hamburg der 60er: Micki und Eduard wissen nicht, dass sie Brüder sind, und werden Freunde. Regie Nora Schumacher, vierköpfige Band. Wer kein Platt kann, nimmt den Freitag mit hochdeutschen Übertiteln im Rang. Die Premiere am 17.1. ist ausverkauft; an Wochenenden geht es meist schon um 16 Uhr los.",
+   "preis": "Preis siehe Ohnsorg-Theater",
+   "draussen": "drinnen",
+   "link": "https://www.ohnsorg.de/events/blootsbroeder-das-musical/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "bauer-haders-neujahrsempfang-ohnsorg-theater-2027",
+   "daten": [
+    "2027-01-25"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Bauer Haders Neujahrsempfang (Nils Loenicker)",
+   "ort": "Ohnsorg-Theater, Heidi-Kabel-Platz",
+   "geo": [
+    53.5545,
+    10.00708
+   ],
+   "region": "HH",
+   "kategorie": "Comedy",
+   "score": 38,
+   "beschreibung": "Satirischer Rückblick auf 2026 aus Sicht eines norddeutschen Landwirts; nur an diesem Abend.",
+   "einordnung": "Nils Loenicker steht seit über 40 Jahren auf der Kabarettbühne, bekannt aus Alma Hoppes Lustspielhaus. Als Bauer Hader nimmt er sich Regierung, Rente, Wetter und Fußball vor.",
+   "preis": "Preis siehe Ohnsorg-Theater",
+   "draussen": "drinnen",
+   "link": "https://www.ohnsorg.de/events/bauer-haders-neujahrsempfang/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "dat-platt-pack-ohnsorg-theater-2027",
+   "daten": [
+    "2027-02-02"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Dat Platt Pack – mit Yared Dibaba",
+   "ort": "Ohnsorg-Theater, Heidi-Kabel-Platz",
+   "geo": [
+    53.5545,
+    10.00708
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 42,
+   "beschreibung": "Musik und Klöönschnack auf Platt mit Yared Dibaba, Sabine Santjer und den Deichgranaten.",
+   "einordnung": "Yared Dibaba, Sabine Santjer, Annie Heger und Insina Lüschen singen die Lieder der jeweils anderen und reden dazwischen über Freundschaft, Vielfalt und Ostfriesland. Der Name spielt auf das Rat Pack an, nur mit Tee statt Whiskey.",
+   "preis": "Preis siehe Ohnsorg-Theater",
+   "draussen": "drinnen",
+   "link": "https://www.ohnsorg.de/events/dat-platt-pack/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "mary-celeste-musik-podcast-ohnsorg-theater-2027",
+   "daten": [
+    "2027-02-14"
+   ],
+   "zeit": "11:00",
+   "dauer": 100,
+   "titel": "Mary Celeste – Das Geheimnis des Geisterschiffs (Live-Musik-Podcast)",
+   "ort": "Ohnsorg-Theater, Heidi-Kabel-Platz",
+   "geo": [
+    53.5545,
+    10.00708
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 54,
+   "beschreibung": "Podcast mit Livemusik über das Schiff, das 1872 ohne einen Menschen an Bord im Atlantik gefunden wurde.",
+   "einordnung": "Segel gesetzt, Ladung unversehrt, die ganze Besatzung verschwunden: Bente Faust und Gäste gehen die historischen Quellen durch und trennen, was belegt ist, von den späteren Legenden. Am Sonntag schon um 11 Uhr.",
+   "preis": "Preis siehe Ohnsorg-Theater",
+   "draussen": "drinnen",
+   "link": "https://www.ohnsorg.de/events/mary-celeste-das-geheimnis-des-geisterschiffs/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "besser-als-befuerchtet-jahresrueckblick-theaterschiff",
+   "daten": [
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-15",
+    "2027-01-16",
+    "2027-01-17",
+    "2027-02-10",
+    "2027-02-12"
+   ],
+   "zeit": "19:30",
+   "zeiten": {
+    "2027-01-03": "17:00",
+    "2027-01-17": "17:00"
+   },
+   "dauer": 90,
+   "titel": "Besser als befürchtet – Der satirische Jahresrückblick 2026",
+   "ort": "Theaterschiff Hamburg, Nikolaifleet",
+   "geo": [
+    53.54667,
+    9.98995
+   ],
+   "region": "HH",
+   "kategorie": "Comedy",
+   "score": 50,
+   "beschreibung": "Politkabarett und Alltagsquatsch: das Jahr 2026 in 90 Minuten auf dem Theaterschiff.",
+   "einordnung": "Claudiu M. Draghici und Katrin Zierof drehen das Jahr mit Musik und „einer Portion Wahnsinn“ auf links, Buch und Regie Michael Frowin. 90 Minuten Kabarett auf dem Wasser, mitten in der Innenstadt.",
+   "preis": "Preis siehe Theaterschiff",
+   "draussen": "drinnen",
+   "link": "https://www.theaterschiff.de/programm/besser-als-befuerchtet-22/"
+  },
+  {
+   "id": "frowin-das-wird-ein-vorspiel-haben-theaterschiff-2027",
+   "daten": [
+    "2027-01-06",
+    "2027-02-04"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Michael Frowin: Das wird ein Vorspiel haben",
+   "ort": "Theaterschiff Hamburg, Nikolaifleet",
+   "geo": [
+    53.54667,
+    9.98995
+   ],
+   "region": "HH",
+   "kategorie": "Comedy",
+   "score": 48,
+   "beschreibung": "Polit-Stand-up vom Hausherrn des Theaterschiffs, mit ein paar Liedern.",
+   "einordnung": "Frowin nimmt sich das Gehirn im Dauerfeuer der Nachrichten vor. Die MOZ nennt ihn einen der „schärfsten und geistreichsten Satiriker unserer Tage“.",
+   "preis": "Preis siehe Theaterschiff",
+   "draussen": "drinnen",
+   "link": "https://www.theaterschiff.de/programm/michael-frowin-das-wird-ein-vorspiel-haben-8/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "work-life-what-theaterschiff-2027",
+   "daten": [
+    "2027-01-07",
+    "2027-01-08",
+    "2027-01-09",
+    "2027-02-06",
+    "2027-02-17"
+   ],
+   "zeit": "19:30",
+   "zeiten": {
+    "2027-02-06": "15:30 + 19:30"
+   },
+   "dauer": 120,
+   "titel": "Work Life What? – Comedy & Beatbox",
+   "ort": "Theaterschiff Hamburg, Nikolaifleet",
+   "geo": [
+    53.54667,
+    9.98995
+   ],
+   "region": "HH",
+   "kategorie": "Comedy",
+   "score": 46,
+   "beschreibung": "Zwei Comedians stranden mit dem Bus im Hotel California, ein Beatboxer macht alle Geräusche dazu.",
+   "einordnung": "Daniel Heinz und Michael Frowin spielen mal sich selbst, mal schräge Figuren. Daniel Mandolini, laut Theater Beatbox-Weltmeister, lässt mit dem Mund Fahrstühle fahren und Dosen aufgehen. Am Sa 6.2. gibt es zwei Vorstellungen.",
+   "preis": "Preis siehe Theaterschiff",
+   "draussen": "drinnen",
+   "link": "https://www.theaterschiff.de/programm/work-life-what-21/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "hamburger-werden-mit-speckguertel-theaterschiff-2027",
+   "daten": [
+    "2027-01-10"
+   ],
+   "zeit": "17:00",
+   "dauer": 100,
+   "titel": "Hamburger werden – jetzt auch mit Speckgürtel",
+   "ort": "Theaterschiff Hamburg, Nikolaifleet",
+   "geo": [
+    53.54667,
+    9.98995
+   ],
+   "region": "HH",
+   "kategorie": "Comedy",
+   "score": 42,
+   "beschreibung": "Fortsetzung des Comedy-Crashkurses, diesmal mit Stade, Pinneberg und dem Rest des Umlands.",
+   "einordnung": "Lutz von Rosenberg Lipinsky oder Claudiu M. Draghici erklärt als „Integrationsbeauftragter“, wie man die vielen -redders, -büttels und -fleete unterscheidet. Sonntags schon um 17 Uhr.",
+   "preis": "Preis siehe Theaterschiff",
+   "draussen": "drinnen",
+   "link": "https://www.theaterschiff.de/programm/hamburger-werden-jetzt-auch-mit-speckguertel-10/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "anna-schaefer-schlafende-hunde-theaterschiff-2027",
+   "daten": [
+    "2027-01-13",
+    "2027-01-14"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Anna Schäfer: Schlafende Hunde",
+   "ort": "Theaterschiff Hamburg, Nikolaifleet",
+   "geo": [
+    53.54667,
+    9.98995
+   ],
+   "region": "HH",
+   "kategorie": "Comedy",
+   "score": 50,
+   "beschreibung": "Comedy-Theater solo: Marie kann nicht schlafen, und mitten in der Nacht melden sich alle ihre Gedanken.",
+   "einordnung": "Anna Schäfer spielt, singt und wechselt in viele Figuren, persönlich, politisch und mit Tempo. „Die Frau kann’s“, zitiert das Theater die Presse.",
+   "preis": "Preis siehe Theaterschiff",
+   "draussen": "drinnen",
+   "link": "https://www.theaterschiff.de/programm/anna-schaefer-schlafende-hunde-6/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "hamburger-werden-in-90-minuten-theaterschiff",
+   "daten": [
+    "2027-01-20",
+    "2027-01-31",
+    "2027-02-05"
+   ],
+   "zeit": "19:30",
+   "zeiten": {
+    "2027-01-31": "17:00"
+   },
+   "dauer": 90,
+   "titel": "Hamburger werden in 90 Minuten",
+   "ort": "Theaterschiff Hamburg, Nikolaifleet",
+   "geo": [
+    53.54667,
+    9.98995
+   ],
+   "region": "HH",
+   "kategorie": "Comedy",
+   "score": 44,
+   "beschreibung": "Comedy-Crashkurs über Hochwasser, Hafen, Steppjacken und den Glaubenskrieg zwischen HSV und St. Pauli.",
+   "einordnung": "Geschrieben hat ihn der Kabarettist Lutz von Rosenberg Lipinsky, der sich mit Claudiu M. Draghici abwechselt. Gut mit Besuch von auswärts: Nach 90 Minuten ist Schluss, am So 31.1. geht es schon um 17 Uhr los.",
+   "preis": "Preis siehe Theaterschiff",
+   "draussen": "drinnen",
+   "link": "https://www.theaterschiff.de/programm/hamburger-werden-in-90-minuten-24/"
+  },
+  {
+   "id": "desperate-boatwives-theaterschiff-2027",
+   "daten": [
+    "2027-01-21",
+    "2027-01-22",
+    "2027-01-23",
+    "2027-02-18",
+    "2027-02-19",
+    "2027-02-20"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Desperate Boatwives",
+   "ort": "Theaterschiff Hamburg, Nikolaifleet",
+   "geo": [
+    53.54667,
+    9.98995
+   ],
+   "region": "HH",
+   "kategorie": "Comedy",
+   "score": 40,
+   "beschreibung": "Drei Freundinnen springen für eine verschwundene Showtruppe ein; Comedy mit Gesang und Kostümen, ca. 2 Stunden.",
+   "einordnung": "Jubiläumsshow des Theaterschiffs: Aus dem ruhigen Wochenende mit Aperol wird ein Comeback, weil die Kostümkoffer der echten Truppe noch an Bord stehen.",
+   "preis": "Preis siehe Theaterschiff",
+   "draussen": "drinnen",
+   "link": "https://www.theaterschiff.de/programm/desperate-boatwives-27/"
+  },
+  {
+   "id": "mord-an-bord-andreas-wagner-theaterschiff-2027",
+   "daten": [
+    "2027-01-24",
+    "2027-02-07"
+   ],
+   "zeit": "17:00",
+   "dauer": 120,
+   "titel": "Mord an Bord – Krimilesung mit Weinprobe",
+   "ort": "Theaterschiff Hamburg, Nikolaifleet",
+   "geo": [
+    53.54667,
+    9.98995
+   ],
+   "region": "HH",
+   "kategorie": "Lesung",
+   "score": 50,
+   "beschreibung": "Der Winzer und Autor Andreas Wagner liest aus „Winzermord“ und schenkt dazu seine Weine aus.",
+   "einordnung": "Wagner ist Historiker und führt mit seinen Brüdern das Weingut der Familie in Essenheim bei Mainz. „Krimi & Wein – die sinnvollste Alternative zu Tatort & Bier“, meint das Theaterschiff. Sonntags um 17 Uhr.",
+   "preis": "Preis siehe Theaterschiff",
+   "draussen": "drinnen",
+   "link": "https://www.theaterschiff.de/programm/mord-an-bord-4/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "generation-xy-ungeloest-theaterschiff-2027",
+   "daten": [
+    "2027-01-27",
+    "2027-01-30",
+    "2027-02-13",
+    "2027-02-14"
+   ],
+   "zeit": "19:30",
+   "zeiten": {
+    "2027-02-14": "17:00"
+   },
+   "dauer": 120,
+   "titel": "Generation XY ungelöst",
+   "ort": "Theaterschiff Hamburg, Nikolaifleet",
+   "geo": [
+    53.54667,
+    9.98995
+   ],
+   "region": "HH",
+   "kategorie": "Comedy",
+   "score": 42,
+   "beschreibung": "Kabarett über den Streit der Generationen: Torsten (40) hat sich bei Doris (70) einquartiert.",
+   "einordnung": "Babyboomer gegen Generation Z, und mancher weiß gar nicht, zu welcher er gehört. Die beiden auf der Bühne finden zwischen den Gags doch ein paar Gemeinsamkeiten.",
+   "preis": "Preis siehe Theaterschiff",
+   "draussen": "drinnen",
+   "link": "https://www.theaterschiff.de/programm/generation-xy-ungeloest-17/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "wellen-sturm-und-steife-brisen-theaterschiff-2027",
+   "daten": [
+    "2027-01-28",
+    "2027-01-29"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Wellen, Sturm und steife Brisen – Die Matrosen-Show",
+   "ort": "Theaterschiff Hamburg, Nikolaifleet",
+   "geo": [
+    53.54667,
+    9.98995
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 38,
+   "beschreibung": "Drei Matrosen singen, steppen und tanzen auf der kleinen Schiffsbühne, zum Teil leicht bekleidet.",
+   "einordnung": "Die Morgenpost schreibt von „ausgelassener Partystimmung und Standing Ovations“, das Abendblatt: „So heiß war es auf dem Theaterschiff noch nie!“",
+   "preis": "Preis siehe Theaterschiff",
+   "draussen": "drinnen",
+   "link": "https://www.theaterschiff.de/programm/wellen-sturm-und-steife-brisen-25/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "selten-so-gelacht-praxistest-theaterschiff-2027",
+   "daten": [
+    "2027-02-03"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Selten so gelacht – der Praxistest",
+   "ort": "Theaterschiff Hamburg, Nikolaifleet",
+   "geo": [
+    53.54667,
+    9.98995
+   ],
+   "region": "HH",
+   "kategorie": "Comedy",
+   "score": 42,
+   "beschreibung": "Kabarett und Lieder mit Michael Frowin und Dietmar Loeffler über das Lachen selbst.",
+   "einordnung": "„Herrlich böse, sarkastisch und schön politisch unkorrekt“, schreibt das Hamburger Abendblatt über das Duo. Am Klavier sitzt Dietmar Loeffler.",
+   "preis": "Preis siehe Theaterschiff",
+   "draussen": "drinnen",
+   "link": "https://www.theaterschiff.de/programm/selten-so-gelacht-der-praxistest/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "hans-gerzlich-juenger-in-erinnerung-theaterschiff-2027",
+   "daten": [
+    "2027-02-11"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Hans Gerzlich: Ich hatte mich jünger in Erinnerung",
+   "ort": "Theaterschiff Hamburg, Nikolaifleet",
+   "geo": [
+    53.54667,
+    9.98995
+   ],
+   "region": "HH",
+   "kategorie": "Comedy",
+   "score": 36,
+   "beschreibung": "Kabarett über das Älterwerden, zwei Stunden.",
+   "einordnung": "Gerzlich stellt fest, dass er im gleichen Jahr geboren ist wie alte Leute, und rechnet aus, wie weit seine Rente reicht: elf Tage. Ausdrücklich für alle, die 50 sind, waren oder werden wollen.",
+   "preis": "Preis siehe Theaterschiff",
+   "draussen": "drinnen",
+   "link": "https://www.theaterschiff.de/programm/hans-gerzlich-ich-hatte-mich-juenger-in-erinnerung/"
+  },
+  {
+   "id": "sebastian-kraemer-gesaenge-auf-der-falltuer-theaterschiff-2027",
+   "daten": [
+    "2027-02-21"
+   ],
+   "zeit": "17:00",
+   "dauer": 120,
+   "titel": "Sebastian Krämer: Gesänge auf der Falltür",
+   "ort": "Theaterschiff Hamburg, Nikolaifleet",
+   "geo": [
+    53.54667,
+    9.98995
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 54,
+   "beschreibung": "Neue Chansons des Berliner Liedermachers am Klavier; nur an diesem Nachmittag.",
+   "einordnung": "Krämers Lieder sind wortreich und hintersinnig, im neuen Programm dreht sich vieles um Türen, die sich unverhofft öffnen, auch nach unten. Sonntags um 17 Uhr.",
+   "preis": "Preis siehe Theaterschiff",
+   "draussen": "drinnen",
+   "link": "https://www.theaterschiff.de/programm/sebastian-kraemer-gesaenge-auf-der-falltuer/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "ohne-dich-in-altona-hebebuehne-2027",
+   "daten": [
+    "2027-01-16"
+   ],
+   "zeit": "19:00",
+   "dauer": 180,
+   "titel": "Ohne Dich in Altona – Record-Release-Party",
+   "ort": "Hebebühne, Ottensen",
+   "geo": [
+    53.55714,
+    9.92986
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 56,
+   "beschreibung": "Hamburger Band mit Ska, Rocksteady, Swing und Soul auf Deutsch feiert ihr erstes Album. Einlass 18 Uhr.",
+   "einordnung": "Seit 2021 spielt die Band in kleinen Clubs und auf Festivals, jetzt kommt das Debüt, auch auf Vinyl, und gefeiert wird im eigenen Kiez. Die Hebebühne nennt es „eine äußerst tanzbare Mischung“ mit trockenem norddeutschen Humor. Im Vorprogramm spielen Hansagold deutschen Indie-Rock-Pop.",
+   "preis": "15 €",
+   "draussen": "drinnen",
+   "link": "https://die-hebebuehne.com/termine/OhneDichinAltona",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "tabatabaj-hebebuehne-2027",
+   "daten": [
+    "2027-02-12"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "Tabatabaj",
+   "ort": "Hebebühne, Ottensen",
+   "geo": [
+    53.55714,
+    9.92986
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 52,
+   "beschreibung": "Deutscher Retro-Pop mit einer Portion Glam Rock, zur neuen EP „Wird schon gehen“. Einlass 19 Uhr.",
+   "einordnung": "Als Vorbilder nennt das Programm Queen, Elton John, David Bowie und Billy Joel. Seit 2022 ist das Soloprojekt auf der Bühne, unter anderem im Vorprogramm von JEREMIAS. Auf der zweiten EP vom Januar geht es um Zweifel und Überforderung.",
+   "preis": "Preis siehe Hebebühne",
+   "draussen": "drinnen",
+   "link": "https://die-hebebuehne.com/termine/tabatabaj-2027-02-12",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "toni-mogens-home-tour-hebebuehne-2027",
+   "daten": [
+    "2027-02-13"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "Toni Mogens – Home Tour",
+   "ort": "Hebebühne, Ottensen",
+   "geo": [
+    53.55714,
+    9.92986
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 42,
+   "beschreibung": "Berliner Pop mit Band; er spielt sein Album „Home“ und neue Songs. Einlass 19 Uhr.",
+   "einordnung": "Bekannt ist vor allem „EXPLODE (High like Amsterdam)“ mit über 10 Millionen Streams, entstanden mit DJ Aquagen. Das Album „Home“ von 2025 kommt auf dieser Tour zum ersten Mal mit Band auf die Bühne.",
+   "preis": "28 €",
+   "draussen": "drinnen",
+   "link": "https://die-hebebuehne.com/termine/toni-mogens-2027",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "timey-tutto-passa-hebebuehne-2027",
+   "daten": [
+    "2027-02-19"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "Timey – Tutto Passa Tour",
+   "ort": "Hebebühne, Ottensen",
+   "geo": [
+    53.55714,
+    9.92986
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 34,
+   "beschreibung": "Kölner Rapper auf seiner ersten großen Tour. Einlass 19 Uhr.",
+   "einordnung": "Timey schreibt auch Songs für andere; sein Debüt stand in den Top 100 der Albumcharts. Die Tour zum neuen Album „Tutto Passa“ macht in fünf Städten halt.",
+   "preis": "31 €",
+   "draussen": "drinnen",
+   "link": "https://die-hebebuehne.com/termine/timey",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "simona-katha-rosa-hebebuehne-2027",
+   "daten": [
+    "2027-02-20"
+   ],
+   "zeit": "20:00",
+   "dauer": 150,
+   "titel": "Simona & Katha Rosa – Die Frauen die man übersieht",
+   "ort": "Hebebühne, Ottensen",
+   "geo": [
+    53.55714,
+    9.92986
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 42,
+   "beschreibung": "Zwei Popsängerinnen teilen sich einen Abend. Einlass 19 Uhr.",
+   "einordnung": "Die gemeinsame Tour erzählt in Popsongs mit großem, filmischem Sound von Sichtbarkeit, Selbstbestimmung und den leisen Kämpfen im Alltag.",
+   "preis": "32 €",
+   "draussen": "drinnen",
+   "link": "https://die-hebebuehne.com/termine/simona-katharosa",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "nahko-10-jahre-hoka-hebebuehne-2027",
+   "daten": [
+    "2027-03-15"
+   ],
+   "zeit": "20:00",
+   "dauer": 150,
+   "titel": "Nahko – 10 Jahre „HOKA“",
+   "ort": "Hebebühne, Ottensen",
+   "geo": [
+    53.55714,
+    9.92986
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 70,
+   "beschreibung": "Der Sänger von Nahko and Medicine for the People spielt sein Album „HOKA“, das er zum Jubiläum neu aufgenommen hat. Einlass 19 Uhr.",
+   "einordnung": "Folk und Weltmusik über Zusammenhalt und Heilung: „Tus Pies“, „Love Letters to God“, „Make a Change“ und „Runner“ sind dabei, dazu seltener gespielte Stücke des Albums. Nahko hat indigene, philippinische und puerto-ricanische Wurzeln, und die hört man in seinen Songs.",
+   "preis": "38 €",
+   "draussen": "drinnen",
+   "link": "https://die-hebebuehne.com/termine/nahko2027",
+   "unsicher": "Ende geschätzt",
+   "tipp": true
+  },
+  {
+   "id": "hugo-barriol-hebebuehne-2027",
+   "daten": [
+    "2027-03-19"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "Hugo Barriol",
+   "ort": "Hebebühne, Ottensen",
+   "geo": [
+    53.55714,
+    9.92986
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 66,
+   "beschreibung": "Folk-Songwriter aus Frankreich, der zwei Jahre lang in der Pariser Metro gespielt hat. Einlass 19 Uhr.",
+   "einordnung": "Fünf Stunden am Tag, fünf Tage die Woche stand er mit eigenen Songs in der U-Bahn, 2015 gewann er den ersten „Metro Music Award“, und dort fand ihn auch sein Produzent. „On the Road“ hat inzwischen über 20 Millionen Streams.",
+   "preis": "27 €",
+   "draussen": "drinnen",
+   "link": "https://die-hebebuehne.com/termine/hugo-harriol-2027-03-19",
+   "unsicher": "Ende geschätzt",
+   "tipp": true
+  },
+  {
+   "id": "luke-noa-hebebuehne-2027",
+   "daten": [
+    "2027-03-20"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "Luke Noa",
+   "ort": "Hebebühne, Ottensen",
+   "geo": [
+    53.55714,
+    9.92986
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 70,
+   "beschreibung": "Songwriter und Produzent aus Berlin mit Indie-Folk. Einlass 19 Uhr.",
+   "einordnung": "Zur Gitarre gefunden hat er mit der Indie-Folk-Welle um Mumford & Sons, George Ezra, Vance Joy und Matt Corby, und in diese Richtung gehen seine Songs. Ein Samstagabend im kleinen Club in Ottensen.",
+   "preis": "28 €",
+   "draussen": "drinnen",
+   "link": "https://die-hebebuehne.com/termine/luke-noa-2027-03-20",
+   "unsicher": "Ende geschätzt",
+   "tipp": true
+  },
+  {
+   "id": "kaiser-quartett-hebebuehne-2027",
+   "daten": [
+    "2027-04-01"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "Kaiser Quartett",
+   "ort": "Hebebühne, Ottensen",
+   "geo": [
+    53.55714,
+    9.92986
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 60,
+   "beschreibung": "Hamburger Streichquartett zwischen Filmmusik, Americana, Funk und Electro. Einlass 19 Uhr.",
+   "einordnung": "Zwei Geigen, Bratsche und Cello, aber kein Klassikabend: Bekannt wurden die vier durch das Album „Chambers“ mit Chilly Gonzales, gespielt haben sie auch mit Jarvis Cocker, Roosevelt und Giant Rooks. 2017 gab es dafür den Hamburger Musikpreis HANS.",
+   "preis": "26–37 €",
+   "draussen": "drinnen",
+   "link": "https://die-hebebuehne.com/termine/kaiserquartett",
+   "unsicher": "Ende geschätzt",
+   "tipp": true
+  },
+  {
+   "id": "tom-lueneburger-lampenfieber-hebebuehne-2027",
+   "daten": [
+    "2027-04-23"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "Tom Lüneburger – Lampenfieber Tour",
+   "ort": "Hebebühne, Ottensen",
+   "geo": [
+    53.55714,
+    9.92986
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 58,
+   "beschreibung": "Songwriter solo mit Gitarre, zum ersten Mal mit durchgehend deutschen Songs. Einlass 19 Uhr.",
+   "einordnung": "Über 1.000 Konzerte hat er gespielt, vom Whisky a Go Go in Los Angeles über Rock am Ring bis zum Vorprogramm von Silbermond vor bis zu 14.000 Menschen. Das Lampenfieber ist geblieben und gibt der Tour den Namen.",
+   "preis": "26 €",
+   "draussen": "drinnen",
+   "link": "https://die-hebebuehne.com/termine/tom-lueneburger",
+   "unsicher": "Ende geschätzt",
+   "tipp": true
+  },
+  {
+   "id": "bess-atwell-hebebuehne-2027",
+   "daten": [
+    "2027-05-20"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "Bess Atwell – Cut a Figure",
+   "ort": "Hebebühne, Ottensen",
+   "geo": [
+    53.55714,
+    9.92986
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 72,
+   "beschreibung": "Britischer Indie-Folk mit klarer, sanfter Stimme; sie stellt ihr viertes Album vor. Einlass 19 Uhr.",
+   "einordnung": "Den Vorgänger „Light Sleeper“ hat sie mit Aaron Dessner von The National gemacht, der auch für Taylor Swift produziert. Ausgangspunkt für die neuen Songs waren neun Monate in Kanada, laut Programm klingen sie persönlicher und selbstbewusster als zuvor.",
+   "preis": "27 €",
+   "draussen": "drinnen",
+   "link": "https://die-hebebuehne.com/termine/bess-atwell-2027-05-20",
+   "unsicher": "Ende geschätzt",
+   "tipp": true
+  },
+  {
+   "id": "satsang-hebebuehne-2027",
+   "daten": [
+    "2027-09-11"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "Satsang",
+   "ort": "Hebebühne, Ottensen",
+   "geo": [
+    53.55714,
+    9.92986
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 62,
+   "beschreibung": "Folk und Roots aus den Bergen Montanas, mit mehrstimmigem Gesang. Einlass 19 Uhr.",
+   "einordnung": "Harmonien, treibende Rhythmen und Texte über Zusammenhalt, Achtsamkeit und die Arbeit an sich selbst. Thematisch nah an Nahko, der im März im selben Club spielt.",
+   "preis": "30 €",
+   "draussen": "drinnen",
+   "link": "https://die-hebebuehne.com/termine/Satsang",
+   "unsicher": "Ende geschätzt",
+   "tipp": true
+  },
+  {
+   "id": "please-madame-hebebuehne-2027",
+   "daten": [
+    "2027-10-15"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "Please Madame",
+   "ort": "Hebebühne, Ottensen",
+   "geo": [
+    53.55714,
+    9.92986
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 62,
+   "beschreibung": "Indie-Rock-Quartett aus Salzburg mit neuem Album. Einlass 19 Uhr.",
+   "einordnung": "Die vier haben schon für Foals, Milky Chance und Wanda eröffnet und bei Circus Halligalli gespielt. Sie machen alles selbst, ohne Management und großes Label. „Your Taste“ ist der erste Song vom neuen Album.",
+   "preis": "28 €",
+   "draussen": "drinnen",
+   "link": "https://die-hebebuehne.com/termine/please-madame-2027-10-15",
+   "unsicher": "Ende geschätzt",
+   "tipp": true
+  },
+  {
+   "id": "orgel-herbst-winter-kulturkirche-altona-2027",
+   "daten": [
+    "2027-01-03",
+    "2027-01-17",
+    "2027-01-31",
+    "2027-02-07",
+    "2027-02-21"
+   ],
+   "zeit": "17:00",
+   "dauer": 75,
+   "titel": "Orgel-Herbst-Winter – Konzerte bei freiem Eintritt",
+   "ort": "Kulturkirche Altona",
+   "geo": [
+    53.55973,
+    9.95338
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 46,
+   "beschreibung": "Sonntags um 17 Uhr an der Kuhn-Orgel, am 3.1. als Neujahrskonzert mit zwei Trompeten.",
+   "einordnung": "3.1. Trompeten und Orgel mit Vivaldi, Händel, Bach und Lindberg · 17.1. „Lux Mundi“ mit Chor und Musik aus Brasilien und Europa · 31.1. „Licht und Schatten“ mit Arno Hartmann · 7.2. Giulia Biagetti, Organistin am Dom von Lucca · 21.2. Christian Ott aus Versailles. Gespielt wird in der neugotischen Kirche Bei der Johanniskirche 22.",
+   "preis": "Eintritt frei, Spende erbeten",
+   "draussen": "drinnen",
+   "link": "https://kulturkirche.de/termine/kgao-festliches-neujahrskonzert/",
+   "unsicher": "Ende geschätzt",
+   "kostenlos": true
+  },
+  {
+   "id": "candlelight-konzerte-kulturkirche-altona-2027",
+   "daten": [
+    "2027-01-07",
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-10",
+    "2027-01-15",
+    "2027-01-16",
+    "2027-02-04",
+    "2027-02-05",
+    "2027-02-06",
+    "2027-02-11",
+    "2027-02-12",
+    "2027-02-13"
+   ],
+   "zeit": "18:00 + 20:00",
+   "zeiten": {
+    "2027-02-05": "18:00",
+    "2027-02-06": "18:00",
+    "2027-02-13": "20:00"
+   },
+   "dauer": 65,
+   "titel": "Candlelight-Konzerte – von Einaudi bis Linkin Park",
+   "ort": "Kulturkirche Altona",
+   "geo": [
+    53.55973,
+    9.95338
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 54,
+   "beschreibung": "Je Abend ein oder zwei Konzerte von gut 60 Minuten im Kerzenschein, mit Streichquartett oder Klavier.",
+   "einordnung": "7.1. Vivaldi, dann Ed Sheeran & Coldplay · 8.1. Mozart & Beethoven, 80er · 9.1. Sezen Aksu, Hip-Hop · 10.1. Ed Sheeran & Coldplay, Queen & ABBA · 15.1. Einaudi, Linkin Park · 16.1. Phil Collins, Einaudi · 4.2. Queen & ABBA, Hans Zimmer · 5.2. Taylor Swift · 6.2. und 13.2. Sezen Aksu · 11.2. Einaudi, Linkin Park · 12.2. Linkin Park, Phil Collins. Jedes Konzert kostet eigenen Eintritt; nach Beginn kommt man nicht mehr hinein.",
+   "preis": "ab 27 €",
+   "draussen": "drinnen",
+   "link": "https://feverup.com/de/hamburg/venue/kulturkirche-altona",
+   "unsicher": "Die Februar-Termine stehen bisher nur beim Veranstalter Fever, noch nicht im Kalender der Kirche"
+  },
+  {
+   "id": "brazil-bossa-beats-kulturkirche-altona-2027",
+   "daten": [
+    "2027-01-23"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Brazil Bossa Beats – André Krikula Trio & Cesar Falcon",
+   "ort": "Kulturkirche Altona",
+   "geo": [
+    53.55973,
+    9.95338
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 52,
+   "beschreibung": "Brasilianische Klassiker und Bossa-Nova-Balladen. Einlass 18:30 Uhr.",
+   "einordnung": "Mitten im Januar ein Samstagabend, der nach Sommer klingen soll: mal schnelle, rhythmische Stücke, mal ruhige Balladen.",
+   "preis": "17,60 € im Vorverkauf, 20 € Abendkasse",
+   "draussen": "drinnen",
+   "link": "https://kulturkirche.de/termine/brazil-bossa-beats/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "neuseeland-hautnah-kulturkirche-altona-2027",
+   "daten": [
+    "2027-01-24"
+   ],
+   "zeit": "17:00",
+   "dauer": 120,
+   "titel": "Neuseeland hautnah – Foto- und Filmreportage",
+   "ort": "Kulturkirche Altona",
+   "geo": [
+    53.55973,
+    9.95338
+   ],
+   "region": "HH",
+   "kategorie": "Vortrag",
+   "score": 54,
+   "beschreibung": "Aneta und Dirk Bleyer, Fotografen für National Geographic, erzählen live zu ihren Bildern. Einlass 16:15 Uhr.",
+   "einordnung": "Regenwälder und Gletscher, Vulkane, Fjorde und Südseestrände, dazu die europäische und die polynesische Kultur des Landes. Die beiden nennen ihren Vortrag „eine Liebeserklärung“. Sonntags um 17 Uhr, also früh genug vor der Arbeitswoche.",
+   "preis": "14,30 € im Vorverkauf, 17 € Abendkasse",
+   "draussen": "drinnen",
+   "link": "https://kulturkirche.de/termine/neuseeland-hautnah/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "solar-fake-silenced-acoustic-kulturkirche-altona-2027",
+   "daten": [
+    "2027-01-30"
+   ],
+   "zeit": "19:00",
+   "dauer": 120,
+   "titel": "Solar Fake – Silenced Live Acoustic",
+   "ort": "Kulturkirche Altona",
+   "geo": [
+    53.55973,
+    9.95338
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 54,
+   "beschreibung": "Das Elektro-Projekt spielt seine Songs akustisch, mit sieben Leuten in der Kirche. Einlass 18 Uhr.",
+   "einordnung": "Neun Jahre nach der ersten Akustiktour arrangiert Solar Fake die Stücke wieder neu, reduziert und mit Klavier, Cello und Geige. Sonst ist das elektronischer Synthpop von Sven Friedrich.",
+   "preis": "48,59 €",
+   "draussen": "drinnen",
+   "link": "https://kulturkirche.de/termine/solar-fake-silenced-live-acoustic/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "inter-klang-no-borders-kulturkirche-altona-2027",
+   "daten": [
+    "2027-02-19"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Inter-KLANG: No Borders",
+   "ort": "Kulturkirche Altona",
+   "geo": [
+    53.55973,
+    9.95338
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 48,
+   "beschreibung": "Duo mit Geige, Klavier, Akkordeon und Gesang zwischen Tango, Klassik und Gypsy-Jazz. Einlass 18:30 Uhr.",
+   "einordnung": "Chris Drave und Yarden Lapid stellen Arvo Pärt neben Piazzolla, Django Reinhardt und einen Tango von Tom Waits.",
+   "preis": "17,60 € im Vorverkauf, 20 € Abendkasse",
+   "draussen": "drinnen",
+   "link": "https://kulturkirche.de/termine/inter-klang-no-borders/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "marshall-titus-soulful-evening-kulturkirche-altona-2027",
+   "daten": [
+    "2027-02-20"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Marshall Titus & Friends – A Soulful Evening",
+   "ort": "Kulturkirche Altona",
+   "geo": [
+    53.55973,
+    9.95338
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 58,
+   "beschreibung": "Soulsänger aus Chicago am Klavier und an der Gitarre, mit Gästen. Einlass 18:30 Uhr.",
+   "einordnung": "Titus kommt mit Klassikern und neuen Songs zurück in die Kulturkirche. Das Haus beschreibt seine Stimme als rau, geerdet und voller Lebenskraft, der Abend ist bewusst klein gehalten.",
+   "preis": "17,60 € im Vorverkauf, 20 € Abendkasse",
+   "draussen": "drinnen",
+   "link": "https://kulturkirche.de/termine/marshall-titus-and-friends/",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "hey-sunny-kulturkirche-altona-2027",
+   "daten": [
+    "2027-04-08"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Hey Sunny",
+   "ort": "Kulturkirche Altona",
+   "geo": [
+    53.55973,
+    9.95338
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 60,
+   "beschreibung": "Folk-Pop-Duo aus München mit zweistimmigen, handgemachten Songs. Einlass 18:30 Uhr.",
+   "einordnung": "Angefangen haben Sunny und Marty vor rund zehn Jahren mit Straßenmusik in Australien, heute leben sie von der Musik. Die Songs erzählen von Alltag, Abenteuer und Reisen.",
+   "preis": "17,60 € im Vorverkauf, 20 € Abendkasse",
+   "draussen": "drinnen",
+   "link": "https://kulturkirche.de/termine/hey-sunny/",
+   "unsicher": "Ende geschätzt",
+   "tipp": true
+  },
+  {
+   "id": "matt-andersen-kulturkirche-altona-2027",
+   "daten": [
+    "2027-05-05"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "Matt Andersen – The Hammer & The Rose",
+   "ort": "Kulturkirche Altona",
+   "geo": [
+    53.55973,
+    9.95338
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 68,
+   "beschreibung": "Kanadischer Songwriter und Gitarrist mit Bluesrock und soulgetränkter Stimme.",
+   "einordnung": "Die Musik reicht laut Veranstalter „von sanft bis krachend“, die Texte drehen sich um die wichtigen Dinge im Leben. Anerkennung bekommt er auch von Marcus King, Beth Hart und der Tedeschi Trucks Band.",
+   "preis": "Preis siehe Veranstalter",
+   "draussen": "drinnen",
+   "link": "https://kulturkirche.de/termine/kj-matt-andersen/",
+   "unsicher": "Ende geschätzt",
+   "tipp": true
+  },
+  {
+   "id": "hfmt-bigband-joe-gallardo-jazzhall-2027",
+   "daten": [
+    "2027-01-06"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "HfMT Bigband: The Music of Joe Gallardo feat. Ingolf Burkhardt",
+   "ort": "JazzHall der HfMT, Rotherbaum",
+   "geo": [
+    53.57059,
+    9.99677
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 54,
+   "beschreibung": "Latin Jazz in großer Besetzung: Die Bigband der Hochschule spielt Stücke von Joe Gallardo.",
+   "einordnung": "Gallardo war über 15 Jahre Erster Posaunist der NDR Bigband und hat mit Herbie Hancock und Mongo Santamaría gespielt. Der 87-Jährige fällt gesundheitlich aus, für ihn kommt sein Weggefährte Ingolf Burkhardt an der Trompete. Leitung Wolf Kerschek.",
+   "preis": "24 €, ermäßigt 19 €",
+   "draussen": "drinnen",
+   "link": "https://www.hfmt-hamburg.de/hochschule/aktuelles/veranstaltungen/13640-2027-01-06-hfmt-bigband",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "on-stage-studierende-jazzhall-2027",
+   "daten": [
+    "2027-01-12",
+    "2027-01-13",
+    "2027-01-27",
+    "2027-02-10",
+    "2027-02-11",
+    "2027-02-14",
+    "2027-02-16",
+    "2027-02-18"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "On Stage – Jazz-Studierende in der JazzHall",
+   "ort": "JazzHall der HfMT, Rotherbaum",
+   "geo": [
+    53.57059,
+    9.99677
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 46,
+   "beschreibung": "Jeder Abend anders, oft mit zwei Bands. Zum Teil freier Eintritt, Anmeldung nötig.",
+   "einordnung": "12.1. Tribute to Norma Winstone und Klangraum · 13.1. Monk Tribute Quintet und Myrsini Bekakou Quartet (4 €) · 27.1. Caribe Night mit Gästen aus Santo Domingo · 10.2. Dance Band Ensemble mit Swing der 30er bis 50er · 11.2. Posaunen („Bone Zone“) und freie Improvisation · 14.2. Tribute to Terry Gibbs · 16.2. Latin und Vocal Ensemble · 18.2. Trio- und Contemporary-Ensemble. Zum Ausprobieren: günstig, früh und gegen 21:30 Uhr vorbei.",
+   "preis": "frei oder kleiner Eintritt, Anmeldung nötig",
+   "draussen": "drinnen",
+   "link": "https://www.hfmt-hamburg.de/hochschule/aktuelles/veranstaltungen/13662-2027-01-27",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "master-night-jazzhall-2027",
+   "daten": [
+    "2027-01-20",
+    "2027-01-21",
+    "2027-01-26",
+    "2027-02-03",
+    "2027-02-09"
+   ],
+   "zeit": "19:30",
+   "zeiten": {
+    "2027-01-20": "19:00"
+   },
+   "dauer": 120,
+   "titel": "Master Night – Jazz-Master live",
+   "ort": "JazzHall der HfMT, Rotherbaum",
+   "geo": [
+    53.57059,
+    9.99677
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 46,
+   "beschreibung": "Je Abend zwei Ensembles aus dem Jazz-Master der Musikhochschule. Anmeldung nötig, im Januar Eintritt frei.",
+   "einordnung": "20.1. Hiroki Miura und Hedwig Janko · 21.1. Ben Prechtl und Ilja Ruf · 26.1. Pouya Abdi-Irdmoussa und Lucas Rauch · 3.2. Fernanda von Sachsen und Tom Wendler · 9.2. Vimbs Mavimbs und Moritz Christiansen. Die Studierenden kommen aus der ganzen Welt und stellen hier ihre eigenen Projekte vor.",
+   "preis": "im Januar frei, sonst siehe JazzHall",
+   "draussen": "drinnen",
+   "link": "https://www.hfmt-hamburg.de/hochschule/aktuelles/veranstaltungen/13635-2027-01-20-master-night",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "jorge-rossy-vibes-quartet-jazzhall-2027",
+   "daten": [
+    "2027-01-25"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Jorge Rossy Vibes Quartet",
+   "ort": "JazzHall der HfMT, Rotherbaum",
+   "geo": [
+    53.57059,
+    9.99677
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 70,
+   "beschreibung": "Der frühere Schlagzeuger des Brad Mehldau Trios spielt jetzt Vibraphon und bringt ein neues Quartett mit.",
+   "einordnung": "Rossy war auch mit Wayne Shorter unterwegs und veröffentlicht bei ECM. Mit ihm spielen Milena Casado (Trompete), Robert Landfermann (Bass) und Cornelia Nilsson (Schlagzeug). Montags um 19:30 Uhr, das passt vor einen Arbeitstag.",
+   "preis": "29 €, ermäßigt 22 €",
+   "draussen": "drinnen",
+   "link": "https://www.hfmt-hamburg.de/hochschule/aktuelles/veranstaltungen/13638-2027-01-25-jorge-rossy-vibes-quartet",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "diego-pinera-romanian-dance-jazzhall-2027",
+   "daten": [
+    "2027-01-29"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Diego Piñera 4+4 Oktett – Romanian Dance",
+   "ort": "JazzHall der HfMT, Rotherbaum",
+   "geo": [
+    53.57059,
+    9.99677
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 66,
+   "beschreibung": "Jazzquartett trifft Streichquartett, mit Béla Bartók als Ausgangspunkt.",
+   "einordnung": "Der Schlagzeuger aus Uruguay verbindet afro-uruguayische Rhythmen mit Bartóks Blick auf Volksmusik. Acht Leute auf der Bühne, viel Raum für Improvisation.",
+   "preis": "27 €, ermäßigt 21 €",
+   "draussen": "drinnen",
+   "link": "https://www.hfmt-hamburg.de/hochschule/aktuelles/veranstaltungen/13637-2027-01-29-diego-pinera",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "tether-trio-theo-bleckmann-jazzhall-2027",
+   "daten": [
+    "2027-02-06"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Tether Trio feat. Theo Bleckmann",
+   "ort": "JazzHall der HfMT, Rotherbaum",
+   "geo": [
+    53.57059,
+    9.99677
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 58,
+   "beschreibung": "Stimme, Saxophon und Klavier mit dezenter Elektronik.",
+   "einordnung": "Der Sänger Theo Bleckmann hat mit John Zorn und Meredith Monk gearbeitet. Mit Timo Vollbrecht (Saxophon) und Harmen Fraanje (Klavier) mischt er Songs und freie Improvisation, mit viel Raum zum Atmen.",
+   "preis": "24 €, ermäßigt 19 €",
+   "draussen": "drinnen",
+   "link": "https://www.hfmt-hamburg.de/hochschule/aktuelles/veranstaltungen/13645-2027-02-06-theter-trio",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "4-drummers-4-cities-jazzhall-2027",
+   "daten": [
+    "2027-02-12"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "4 Drummers, 4 Cities feat. Florian Weber",
+   "ort": "JazzHall der HfMT, Rotherbaum",
+   "geo": [
+    53.57059,
+    9.99677
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 62,
+   "beschreibung": "Vier Schlagzeuger aus Hamburg, Kopenhagen, Köln und Berlin wechseln sich bei großen Jazzstandards ab.",
+   "einordnung": "Bassist Giorgi Kiknadze hat Rafa Müller, Konrad Ullrich, Fabian Arends und Moritz Baumgärtner eingeladen, am Klavier sitzt Florian Weber. Gespielt wird das Great American Songbook, jedes Stück klingt mit dem nächsten Schlagzeuger anders.",
+   "preis": "29 €, ermäßigt 22 €",
+   "draussen": "drinnen",
+   "link": "https://www.hfmt-hamburg.de/hochschule/aktuelles/veranstaltungen/13650-2027-02-12-4-drummers-4-cities",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "hila-kulik-trio-jazzhall-2027",
+   "daten": [
+    "2027-02-20"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Hila Kulik Trio",
+   "ort": "JazzHall der HfMT, Rotherbaum",
+   "geo": [
+    53.57059,
+    9.99677
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 62,
+   "beschreibung": "Israelische Pianistin mit Swing, Soul und Anklängen an die Musik des östlichen Mittelmeers.",
+   "einordnung": "Im vergangenen Jahr war sie mit Cyrille Aimée da und versetzte das Publikum laut JazzHall mit ihren Klaviersoli „regelrecht in Ekstase“. Jetzt kommt sie mit Bass und Schlagzeug wieder.",
+   "preis": "24 €, ermäßigt 19 €",
+   "draussen": "drinnen",
+   "link": "https://www.hfmt-hamburg.de/hochschule/aktuelles/veranstaltungen/13659-2027-02-20-hila-kulik-trio",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "ventos-do-sul-jazzhall-2027",
+   "daten": [
+    "2027-03-06"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Ventos do Sul – Konstantin Reinfeld & Benyamin Nuss",
+   "ort": "JazzHall der HfMT, Rotherbaum",
+   "geo": [
+    53.57059,
+    9.99677
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 62,
+   "beschreibung": "Mundharmonika, Klavier, Rhythmusgruppe und Streichquartett mit brasilianischen Einflüssen.",
+   "einordnung": "Reinfeld hat mit der Mundharmonika einen OPUS Klassik gewonnen. Die Arrangements schrieb der brasilianische Gitarrist Lucas Brum eigens für diese acht Leute.",
+   "preis": "29 €, ermäßigt 22 €",
+   "draussen": "drinnen",
+   "link": "https://www.hfmt-hamburg.de/hochschule/aktuelles/veranstaltungen/13666-2027-03-06-ventos-do-sul",
+   "unsicher": "Ende geschätzt",
+   "tipp": true
+  },
+  {
+   "id": "phil-donkin-bring-a-friend-jazzhall-2027",
+   "daten": [
+    "2027-03-19"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Phil Donkin Quartet – Bring a Friend",
+   "ort": "JazzHall der HfMT, Rotherbaum",
+   "geo": [
+    53.57059,
+    9.99677
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 60,
+   "beschreibung": "Der britische Bassist stellt sein Album vor, das den Deutschen Jazzpreis 2026 gewonnen hat.",
+   "einordnung": "Donkin lehrt seit 2025 an der Hamburger Musikhochschule, das ist also ein Heimspiel. Mit Theresia Philipp (Altsaxophon), Clara Vetter (Klavier) und Max Stadtfeld (Schlagzeug).",
+   "preis": "24 €, ermäßigt 19 €",
+   "draussen": "drinnen",
+   "link": "https://www.hfmt-hamburg.de/hochschule/aktuelles/veranstaltungen/13669-2027-03-19-bring-a-friend",
+   "unsicher": "Ende geschätzt",
+   "tipp": true
+  },
+  {
+   "id": "chris-potter-trio-jazzhall-2027",
+   "daten": [
+    "2027-03-24"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Chris Potter Trio",
+   "ort": "JazzHall der HfMT, Rotherbaum",
+   "geo": [
+    53.57059,
+    9.99677
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 74,
+   "beschreibung": "Einer der großen Saxophonisten des heutigen Jazz spielt an der Hamburger Musikhochschule.",
+   "einordnung": "Potter hat 15 eigene Alben gemacht und mit Herbie Hancock, John Scofield und Steely Dan gespielt. An seiner Seite sind Matt Brewer (Bass) und Kendrick Scott (Schlagzeug). Auf über 100 weiteren Aufnahmen ist er als Gast dabei.",
+   "preis": "39 €, ermäßigt 29 €",
+   "draussen": "drinnen",
+   "link": "https://www.hfmt-hamburg.de/hochschule/aktuelles/veranstaltungen/13671-2027-03-24-chris-potter-trio",
+   "unsicher": "Ende geschätzt",
+   "tipp": true
+  },
+  {
+   "id": "latin-session-13-cesar-correa-jazzhall-2027",
+   "daten": [
+    "2027-03-27"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "JazzHall Latin Session #13: César Correa Trio",
+   "ort": "JazzHall der HfMT, Rotherbaum",
+   "geo": [
+    53.57059,
+    9.99677
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 60,
+   "beschreibung": "Afro-peruanische Rhythmen und Jazz, mit Leandro Saint-Hill an Saxophon und Flöte.",
+   "einordnung": "Laut JazzHall waren die Abende dieser Reihe durchgehend ausverkauft, also früh buchen. Der Pianist César Correa kommt aus Peru, am Schlagzeug sitzt der Kurator der Reihe, Ricardo „Chicho“ Castillo.",
+   "preis": "27 €, ermäßigt 21 €",
+   "draussen": "drinnen",
+   "link": "https://www.hfmt-hamburg.de/hochschule/aktuelles/veranstaltungen/13672-2027-03-27-jazzhall-latin-session-13",
+   "unsicher": "Ende geschätzt",
+   "tipp": true
+  },
+  {
+   "id": "deathtrap-english-theatre-hamburg",
+   "daten": [
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-07",
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-12",
+    "2027-01-13",
+    "2027-01-14",
+    "2027-01-15",
+    "2027-01-16"
+   ],
+   "zeit": "19:30",
+   "dauer": 130,
+   "titel": "Deathtrap (Ira Levin) – The English Theatre",
+   "ort": "The English Theatre of Hamburg, Lerchenfeld 14",
+   "geo": [
+    53.56945,
+    10.02888
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 52,
+   "beschreibung": "Ira Levins Thriller-Komödie um einen erfolglosen Krimiautor, auf Englisch. Letzte Vorstellungen, nur noch bis 16.1.",
+   "einordnung": "Ira Levins Broadway-Erfolg ist ein Krimi über einen Krimi: Ein ausgebrannter Autor bekommt das perfekte Manuskript eines Schülers zugeschickt und überlegt, was er dafür zu tun bereit ist. Das English Theatre in Uhlenhorst spielt komplett auf Englisch. Der 2.1. ist ausverkauft; am 8. und 13.1. gibt es zusätzlich eine Vorstellung um 11:30 Uhr.",
+   "preis": "ab 32 €",
+   "draussen": "drinnen",
+   "link": "https://englishtheatre-shop.comfortticket.de/en/produktion/68d09432-18e1-40a9-ba29-124cd4f241b4/137",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "piafs-paris-english-theatre-2027",
+   "daten": [
+    "2027-01-24"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Piaf’s Paris – Anne-Sophie Guerrier & Sébastien Debard",
+   "ort": "The English Theatre of Hamburg, Lerchenfeld 14",
+   "geo": [
+    53.56945,
+    10.02888
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 56,
+   "beschreibung": "Chansons von Édith Piaf, gesungen von einer Französin aus Montmartre, mit Klavier und Akkordeon.",
+   "einordnung": "Anne-Sophie Guerrier erzählt zwischen den Liedern vom Paris der Piaf, Sébastien Debard begleitet sie am Klavier und am Akkordeon. Ein einzelner Abend zwischen zwei Theaterstücken.",
+   "preis": "ab 35 €",
+   "draussen": "drinnen",
+   "link": "https://englishtheatre-shop.comfortticket.de/en/produktion/68d09432-18e1-40a9-ba29-124cd4f241b4/133",
+   "unsicher": "Die Übersicht im Ticketshop nennt auch 14:30 Uhr, buchbar ist 19:30 Uhr; Ende geschätzt"
+  },
+  {
+   "id": "moriarty-english-theatre-hamburg-2027",
+   "daten": [
+    "2027-02-08",
+    "2027-02-09",
+    "2027-02-10",
+    "2027-02-11",
+    "2027-02-12",
+    "2027-02-13",
+    "2027-02-16",
+    "2027-02-17",
+    "2027-02-18",
+    "2027-02-19",
+    "2027-02-20",
+    "2027-02-21"
+   ],
+   "zeit": "19:30",
+   "zeiten": {
+    "2027-02-21": "14:30"
+   },
+   "dauer": 130,
+   "titel": "Moriarty – A New Sherlock Holmes Adventure (auf Englisch)",
+   "ort": "The English Theatre of Hamburg, Lerchenfeld 14",
+   "geo": [
+    53.56945,
+    10.02888
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 60,
+   "beschreibung": "Sherlock Holmes und Dr. Watson gegen Professor Moriarty, eine Komödie von Ken Ludwig. Bis 9.4.",
+   "einordnung": "Nur eine Handvoll Leute spielt über 40 Rollen, mit schnellen Kostümwechseln; Regie führt Paul Glaser. Es geht um gestohlene Briefe des böhmischen Königs, und dahinter steckt mehr. Vom 8. bis 11.2. sind Voraufführungen ab 22 €, Premiere ist am Freitag, 12.2. Das English Theatre spielt komplett auf Englisch.",
+   "preis": "Voraufführungen ab 22 €, danach ab 29 €",
+   "draussen": "drinnen",
+   "link": "https://englishtheatre-shop.comfortticket.de/en/produktion/68d09432-18e1-40a9-ba29-124cd4f241b4/138",
+   "unsicher": "Ende geschätzt"
+  },
+  {
+   "id": "opern-slam-opernloft-2026-12-16",
+   "daten": [
+    "2027-01-07",
+    "2027-02-14"
+   ],
+   "zeit": "19:30",
+   "zeiten": {
+    "2027-02-14": "18:00"
+   },
+   "dauer": 120,
+   "titel": "Opern-Slam",
+   "ort": "Opernloft, Hamburg",
+   "geo": [
+    53.54349,
+    9.93965
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 46,
+   "beschreibung": "Sängerwettstreit: Profi-Opernsänger:innen haben je 90 Sekunden, das Publikum entscheidet über den goldenen Pokal.",
+   "einordnung": "Die Sängerinnen und Sänger des Ensembles treten in mehreren Motto-Runden gegeneinander an, ein Dezibelmesser misst den Applaus. Am 7.1. geht es um Neujahr, am Sonntag, 14.2., um den Valentinstag. 90 Minuten Oper plus 30 Minuten Pause.",
+   "preis": "Preis siehe Opernloft",
+   "draussen": "drinnen",
+   "link": "https://www.opernloft.de/spielplan/opern-slam/"
+  },
+  {
+   "id": "romeo-und-julia-gounod-opernloft-2027",
+   "daten": [
+    "2027-01-08"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Romeo und Julia (Gounod) – Opernloft",
+   "ort": "Opernloft, Hamburg",
+   "geo": [
+    53.54349,
+    9.93965
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 50,
+   "beschreibung": "Gounods Oper in einer kurzen, modernen Fassung; das Publikum sitzt zwischen den Fronten und darf mitreden.",
+   "einordnung": "Die eine Hälfte des Publikums wird von Stephano auf Romeos Seite angefeuert, die andere von Lorenzo für Julia. Es geht um eine Gesellschaft, die nicht mehr miteinander redet. Gesungen wird auf Französisch mit deutschen Übertiteln. 90 Minuten Oper plus 30 Minuten Pause.",
+   "preis": "Preis siehe Opernloft",
+   "draussen": "drinnen",
+   "link": "https://www.opernloft.de/spielplan/romeo-und-julia/"
+  },
+  {
+   "id": "zwischen-den-gleisen-opernloft-2027",
+   "daten": [
+    "2027-01-15",
+    "2027-01-16",
+    "2027-01-30",
+    "2027-01-31"
+   ],
+   "zeit": "19:30",
+   "zeiten": {
+    "2027-01-31": "18:00"
+   },
+   "dauer": 120,
+   "titel": "Zwischen den Gleisen – Opernloft",
+   "ort": "Opernloft, Hamburg",
+   "geo": [
+    53.54349,
+    9.93965
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 50,
+   "beschreibung": "Geschichten am Bahnsteig, erzählt mit Opernarien, Operettenschlagern und Welthits.",
+   "einordnung": "Von Mozart über Verdis „Aida“ bis zu „Chattanooga Choo Choo“ und „Ein Zug nach nirgendwo“, und das Publikum sitzt ganz dicht dran. Gut, wenn man Oper erst mal ausprobieren will. 90 Minuten Oper plus 30 Minuten Pause.",
+   "preis": "Preis siehe Opernloft",
+   "draussen": "drinnen",
+   "link": "https://www.opernloft.de/spielplan/zwischen-den-gleisen/"
+  },
+  {
+   "id": "rigoletto-opernloft",
+   "daten": [
+    "2027-01-23",
+    "2027-01-24"
+   ],
+   "zeit": "19:30",
+   "zeiten": {
+    "2027-01-24": "18:00"
+   },
+   "dauer": 120,
+   "titel": "Rigoletto – Opernloft",
+   "ort": "Opernloft, Hamburg",
+   "geo": [
+    53.54349,
+    9.93965
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 46,
+   "beschreibung": "Verdis Oper in einer eigenen, kurzen Fassung des Opernlofts.",
+   "einordnung": "Inken Rahardt verlegt die Geschichte in die Gegenwart: Der Vater will seine Tochter beschützen, und die Gefahr kommt durchs Internet. 90 Minuten Oper plus 30 Minuten Pause.",
+   "preis": "Preis siehe Opernloft",
+   "draussen": "drinnen",
+   "link": "https://www.opernloft.de/spielplan/premiere---rigoletto/"
+  },
+  {
+   "id": "krimioper-mord-auf-backbord-opernloft-2027",
+   "daten": [
+    "2027-02-05",
+    "2027-02-06"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Krimioper „Mord auf Backbord“ – Opernloft",
+   "ort": "Opernloft, Hamburg",
+   "geo": [
+    53.54349,
+    9.93965
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 52,
+   "beschreibung": "Krimi auf einem Kreuzfahrtschiff mit Musik von der Oper bis zur neapolitanischen Canzone.",
+   "einordnung": "Eine Opernsängerin teilt sich die Kabine mit einer Touristin, die in Wahrheit verdeckt einen gesuchten Verbrecher jagt. Die Fahrt geht von Spanien bis in den Golf von Neapel, dazu spielen Flügel, Klarinette und Kontrabass. 90 Minuten Oper plus 30 Minuten Pause.",
+   "preis": "Preis siehe Opernloft",
+   "draussen": "drinnen",
+   "link": "https://www.opernloft.de/spielplan/mord-auf-backbord/"
+  },
+  {
+   "id": "carmen-immersiv-opernloft-2027",
+   "daten": [
+    "2027-02-12",
+    "2027-02-13"
+   ],
+   "zeit": "19:30",
+   "dauer": 120,
+   "titel": "Carmen – in der Karaoke-Bar (Opernloft)",
+   "ort": "Opernloft, Hamburg",
+   "geo": [
+    53.54349,
+    9.93965
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 58,
+   "beschreibung": "Immersive Fassung: Carmen mixt hinter der Bar Cocktails, und das Publikum sitzt mitten im Geschehen.",
+   "einordnung": "Der ganze Saal ist Bühne, auf den Plätzen an Tresen und Barlounge ist man am dichtesten dran und bekommt vielleicht einen Spritzer ab. Gesungen wird auf Französisch mit deutschen und englischen Übertiteln. 90 Minuten Oper plus 30 Minuten Pause.",
+   "preis": "Preis siehe Opernloft",
+   "draussen": "drinnen",
+   "link": "https://www.opernloft.de/spielplan/carmen/"
+  },
+  {
+   "id": "la-traviata-casino-opernloft-2027",
+   "daten": [
+    "2027-02-20",
+    "2027-02-21"
+   ],
+   "zeit": "19:30",
+   "zeiten": {
+    "2027-02-21": "18:00"
+   },
+   "dauer": 120,
+   "titel": "La Traviata – im Casino (Opernloft)",
+   "ort": "Opernloft, Hamburg",
+   "geo": [
+    53.54349,
+    9.93965
+   ],
+   "region": "HH",
+   "kategorie": "Bühne",
+   "score": 56,
+   "beschreibung": "Immersive Fassung: Der Saal wird zu Violettas Spielsalon, man kann an den Spieltischen sitzen und mitspielen.",
+   "einordnung": "Verdis Oper mit Flügel, Flöte, Klarinette, Saxophon und Schlagzeug. Wer lieber nur zuschaut, nimmt die Tribüne. Italienisch mit deutschen und englischen Übertiteln. 90 Minuten Oper plus 30 Minuten Pause.",
+   "preis": "Preis siehe Opernloft",
+   "draussen": "drinnen",
+   "link": "https://www.opernloft.de/spielplan/la-traviata/"
+  },
+  {
+   "id": "quiznight-bim-meiendorf-2027",
+   "daten": [
+    "2027-01-20"
+   ],
+   "zeit": "19:00",
+   "dauer": 120,
+   "titel": "Quiznight im BiM",
+   "ort": "BiM – Bürgerhaus in Meiendorf",
+   "geo": [
+    53.62345,
+    10.163
+   ],
+   "region": "HH",
+   "kategorie": "Erlebnis",
+   "score": 38,
+   "beschreibung": "Kneipenquiz in Meiendorf: acht Runden mit je acht Fragen, im Team von zwei bis fünf Leuten.",
+   "einordnung": "Nach zwei Stunden ist Schluss, mitten in der Woche also gut machbar. Anmeldung für Gruppen erwünscht, wer allein kommt, kann sich ein Team suchen lassen. Snacks sind im Preis drin.",
+   "preis": "4 €",
+   "draussen": "drinnen",
+   "link": "https://bim-hamburg.de/Veranstaltung/quiznight/?instance_id=3612"
+  },
+  {
+   "id": "hamburger-comedy-pokal-2027-bim-meiendorf",
+   "daten": [
+    "2027-01-29"
+   ],
+   "zeit": "20:00",
+   "dauer": 120,
+   "titel": "24. Hamburger Comedy Pokal im BiM",
+   "ort": "BiM – Bürgerhaus in Meiendorf",
+   "geo": [
+    53.62345,
+    10.163
+   ],
+   "region": "HH",
+   "kategorie": "Comedy",
+   "score": 42,
+   "beschreibung": "Hauptrunde: Bene Belter gegen Pe Krieger, das Publikum entscheidet mit. Moderation Ulli Lissner.",
+   "einordnung": "Bene Belter denkt laut über Erziehung und Gesellschaft nach, als schwuler Linkshänder in Hamburg; Pe Krieger macht aus dem alltäglichen Wahnsinn bittersüße Lyrik mit Melodien. Jeder hat 45 Minuten. Die Hauptrunde läuft am selben Abend parallel in zehn Kulturzentren.",
+   "preis": "20,30 € im Vorverkauf, 22 € Abendkasse",
+   "draussen": "drinnen",
+   "link": "https://bim-hamburg.de/Veranstaltung/24-hamburger-comedy-pokal/?instance_id=3606"
+  },
+  {
+   "id": "arc-of-iris-bim-meiendorf-2027",
+   "daten": [
+    "2027-02-04"
+   ],
+   "zeit": "19:00",
+   "dauer": 120,
+   "titel": "Arc of Iris – Alte Musik",
+   "ort": "BiM – Bürgerhaus in Meiendorf",
+   "geo": [
+    53.62345,
+    10.163
+   ],
+   "region": "HH",
+   "kategorie": "Konzert",
+   "score": 36,
+   "beschreibung": "Junges Ensemble mit Sopran, Blockflöte, Viola da Gamba und Laute. Einlass 18:30 Uhr.",
+   "einordnung": "Zum ersten Mal steht im Bürgerhaus Alte Musik auf dem Programm. Arc of Iris erzählt damit von menschlichen Gefühlen und probiert Klangfarben aus. Ende gegen 21 Uhr.",
+   "preis": "15 €, ermäßigt 12 €",
+   "draussen": "drinnen",
+   "link": "https://bim-hamburg.de/Veranstaltung/fruehjahrskonzert-arc-of-iris/?instance_id=3608"
   }
  ],
  "laufend": [
@@ -20886,11 +22588,11 @@
   },
   {
    "titel": "Nicht erreichbar",
-   "text": "Nicht direkt lesbar waren der Thalia-Spielplan außerhalb der Lessingtage, Stage Entertainment, Ohnsorg, Schmidt/Tivoli (ohne Uhrzeiten), Sporthalle, Theater Lüneburg, Eventim und einige Stadtkalender im Umland (Ratzeburg, Mölln, Pinneberg, Wedel). Dort kann etwas fehlen."
+   "text": "Nicht direkt lesbar waren Stage Entertainment, die Sporthalle, Eventim und einige Stadtkalender im Umland (Ratzeburg, Mölln, Pinneberg, Wedel); Schmidt und Tivoli nennen keine Uhrzeiten. Dort kann etwas fehlen."
   },
   {
    "titel": "Quellen",
-   "text": "u. a. Elbphilharmonie/Laeiszhalle, Thalia (Lessingtage), Deutsches Schauspielhaus, Staatsoper, Kampnagel, St. Pauli Theater, Ernst Deutsch Theater, Kammerspiele über hamburg-tourism.de, mvp.de, regioactive.de, Knust, Nochtspeicher, Docks, Mojo, Metropolis, Zeise, Abaton, Studio-Kino, 3001, B-Movie, filmstarts.de, Theater Kiel (iCal), Theater Lübeck, MuK Lübeck, Stadeum, Empore Buchholz, Hohwachter Bucht (Flyer), eventfinder.de, Kultavida, KulturWerk Rahlstedt, Brakula, bundesliga.de, fcstpauli.com, hsv.de, DAZN, ProSieben, Barclays Arena, oasisinet.com, berlin.de, muenchen.de."
+   "text": "u. a. Elbphilharmonie/Laeiszhalle, Thalia, Deutsches Schauspielhaus, Staatsoper, Kampnagel, St. Pauli Theater, Ernst Deutsch Theater, Kammerspiele über hamburg-tourism.de, Ohnsorg-Theater, Opernloft, English Theatre, Theaterschiff, Hebebühne, Kulturkirche Altona, JazzHall der HfMT, mvp.de, regioactive.de, Knust, Nochtspeicher, Docks, Mojo, Metropolis, Zeise, Abaton, Studio-Kino, 3001, B-Movie, filmstarts.de, Theater Kiel (iCal), Theater Lübeck, MuK Lübeck, Stadeum, Empore Buchholz, Hohwachter Bucht (Flyer), eventfinder.de, Kultavida, KulturWerk Rahlstedt, Brakula, bundesliga.de, fcstpauli.com, hsv.de, DAZN, ProSieben, Barclays Arena, oasisinet.com, berlin.de, muenchen.de."
   }
  ]
 }

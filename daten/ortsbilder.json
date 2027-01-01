@@ -53,6 +53,7 @@
   "Ernst Deutsch Theater, Mundsburg": "ernst-deutsch-theater-q51916",
   "Europäisches Hansemuseum, Lübeck": "europaeisches-hansemuseum-q14545643",
   "Fabrik, Ottensen": "fabrik-q1390772",
+  "Flughafen Tempelhof, Berlin": "flughafen-berlin-tempelhof-q9686",
   "Foyer Opernhaus Kiel, Rathausplatz": "opernhaus-kiel-q737243",
   "Freilichtmuseum am Kiekeberg, Rosengarten-Ehestorf": "freilichtmuseum-am-kiekeberg-q1454529",
   "Friedrichsruh": "friedrichsruh-q695011",
@@ -1112,6 +1113,15 @@
    "lizenz": "CC BY-SA 3.0",
    "lizenzLink": "https://creativecommons.org/licenses/by-sa/3.0",
    "urheber": "San Andreas"
+  },
+  "flughafen-berlin-tempelhof-q9686": {
+   "datei": "File:TempelhofExterior.jpg",
+   "objekt": "Flughafen Berlin-Tempelhof",
+   "wikidata": "Q9686",
+   "seite": "https://commons.wikimedia.org/wiki/File%3ATempelhofExterior.jpg",
+   "lizenz": "Public domain",
+   "lizenzLink": "",
+   "urheber": "AlanFord"
   },
   "freilichtmuseum-am-kiekeberg-q1454529": {
    "datei": "File:Ines Ausstellung; Kiekeberg 026.jpg",

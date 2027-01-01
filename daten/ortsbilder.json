@@ -69,6 +69,7 @@
   "Gut Panker, Panker": "gut-panker-q1557009",
   "Gutshaus Glinde": "gutshaus-glinde-q128936119",
   "Gänsemarkt, Neustadt": "gaensemarkt-q1558796",
+  "Hafenklang, Große Elbstraße": "hafenklang-q19686386",
   "Hamburg Dungeon": "hamburg-dungeon-q882600",
   "Hamburg-Haus Eimsbüttel": "hamburg-haus-eimsbuettel-q1572803",
   "Hamburger Kammerspiele, Rotherbaum": "hamburger-kammerspiele-q2711057",
@@ -383,6 +384,7 @@
   "Freizeitheim Vahrenwald, Hannover": "2026-11-04",
   "Freundlich + Kompetent": "2026-11-04",
   "Freundlich + Kompetent, Barmbek-Nord": "2026-11-15",
+  "Freundlich + Kompetent, Barmbek-Süd": "2027-01-01",
   "Friedenskirche Eilbek": "2026-11-04",
   "Galerie im Marstall, Ahrensburg": "2026-11-04",
   "Geestland-Eventgelände, Kropp": "2026-11-15",
@@ -1236,6 +1238,15 @@
    "lizenz": "CC0",
    "lizenzLink": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "urheber": "Uli Vogel"
+  },
+  "hafenklang-q19686386": {
+   "datei": "File:Hafenklang 04.jpg",
+   "objekt": "Hafenklang",
+   "wikidata": "Q19686386",
+   "seite": "https://commons.wikimedia.org/wiki/File%3AHafenklang_04.jpg",
+   "lizenz": "CC BY-SA 4.0",
+   "lizenzLink": "https://creativecommons.org/licenses/by-sa/4.0",
+   "urheber": "Frank Schwichtenberg"
   },
   "hamburg-dungeon-q882600": {
    "datei": "File:HamburgDungeon2.JPG",

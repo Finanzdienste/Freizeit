@@ -672,6 +672,19 @@ neue VERSION noch sonst eine Änderung am Code. GitHub Pages baut von `main`;
 nach ein bis zwei Minuten steht die neue Datei unter
 `https://finanzdienste.github.io/Freizeit/daten/programm.json`.
 
+Außer dem Format prüft der Test, was beim Fortschreiben leicht schiefgeht –
+am 1.1.2027 waren das neun Reihen, zwei doppelte Abende und 77 Hinweise:
+
+- Was es im vorigen Stand schon gab, behält seine `id`, auch nach einer Pause
+  und mit leicht anderem Titel. Den vorigen Stand liest er aus der
+  Git-Geschichte und nennt zu jeder neuen `id` die alte.
+- Derselbe Abend steht nicht unter zwei Kennungen da (gleicher Ort, Tag und
+  Beginn, ähnlicher Titel).
+- Je Film höchstens drei Kinos, weitere nur in der `beschreibung`.
+- Höchstens 30 `hinweise` mit zusammen 10 000 Zeichen – die App zeigt sie alle,
+  Arbeitsnotizen gehören nicht hinein.
+- Nichts Privates in den Texten (wer wo wohnt, wen jemand besucht).
+
 ### `daten/programm.json`
 
 ```json

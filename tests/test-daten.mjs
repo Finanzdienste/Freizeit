@@ -14,7 +14,12 @@
  * hängen daran), fehlende Links und Orte für die Karte. Online & TV (Region
  * ONL, `online: true`) hat keinen Ort: kein geo, keine Anreise – und zählt
  * bei der Quote für die Karte nicht mit.
+ *
+ * Dazu kommt, was der Lauf beim Fortschreiben leicht übersieht. Dafür liest
+ * der Test den vorigen Stand aus der Git-Geschichte: Was es schon gab, behält
+ * seine id, und dasselbe steht nicht unter zwei Kennungen da.
  */
+import { execFileSync } from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,8 +32,9 @@ import {
   naturBereinigen, naturIdeen, naturSchluessel, GRUPPEN,
 } from '../js/natur.js';
 
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // FREIZEIT_DATEN: ein anderer Ordner – etwa um einen zusammengeführten Lauf vor dem Kopieren nach daten/ zu prüfen.
-const ORDNER = process.env.FREIZEIT_DATEN || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'daten');
+const ORDNER = process.env.FREIZEIT_DATEN || path.join(REPO, 'daten');
 
 let fails = 0;
 let oks = 0;
@@ -70,6 +76,30 @@ const istListe = (x) => Array.isArray(x);
 const geoOk = (g) => istListe(g) && g.length === 2 && g.every((x) => typeof x === 'number' && Number.isFinite(x))
   && g[0] >= 47 && g[0] <= 55.2 && g[1] >= 5.8 && g[1] <= 15.1;
 const tageZwischen = (a, b) => Math.round((new Date(`${b}T12:00:00Z`) - new Date(`${a}T12:00:00Z`)) / 86400000);
+
+/** Die Wörter eines Textes, klein und ohne Akzente: „Ein Mel-Brooks-Musical“ ist dasselbe wie »Ein Mel Brooks Musical«. */
+const worte = (s, ab = 1) => [...new Set(String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z0-9ß]+/g) || [])]
+  .filter((w) => w.length >= ab);
+/** Der Titel ohne Zusätze in Klammern (Regie, Fassung, Untertitel). */
+const kern = (e) => worte(String(e.titel || '').replace(/\([^)]*\)/g, ' '));
+/** Steht der kürzere Titel ganz im längeren? „Boomer Party – 70er bis 90er“ und „Boomer Party – Party-Mix 70er bis 90er“. */
+const einesImAnderen = (a, b) => {
+  const [kurz, lang] = a.length <= b.length ? [a, b] : [b, a];
+  return kurz.length > 0 && kurz.every((w) => lang.includes(w));
+};
+const haus = (e) => worte(e.ort).join(' ');
+const beginnAm = (e, tag) => beginn((e.zeiten && e.zeiten[tag]) || e.zeit || '');
+/** Der Stand des vorigen Laufs – null ohne Git und im flachen Klon der CI, dort fehlt die Geschichte. */
+function vorigerStand(stand) {
+  const git = (...a) => execFileSync('git', ['-C', REPO, ...a], { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] });
+  try {
+    for (const h of git('log', '-n', '30', '--format=%H', '--', 'daten/programm.json').trim().split('\n')) {
+      const alt = JSON.parse(git('show', `${h}:daten/programm.json`));
+      if (alt.stand !== stand) return alt;
+    }
+  } catch { /* kein Git – dann ohne Vergleich */ }
+  return null;
+}
 
 const p = lies('programm.json');
 if (p) {
@@ -151,6 +181,45 @@ if (p) {
   const tagOk = (d) => d === undefined || echtesDatum(d);
   alle(istListe(p.highlights) ? p.highlights : [], (h) => tagOk(h.datum) && (h.datum === undefined || imZeitraum(h.datum)), 'highlights: datum (wenn da) ist ein Tag im Zeitraum');
   alle(istListe(p.infos) ? p.infos : [], (i) => tagOk(i.von) && tagOk(i.bis) && (!i.von || !i.bis || i.von <= i.bis), 'infos: von/bis (wenn da) sind Tage, von ≤ bis');
+
+  // Sport bleibt bei den nächsten beiden außen vor: Zwei Heimspiele gegen denselben Gegner sind zwei Termine.
+  const alles = [...termine, ...laufend];
+  const kulturVorOrt = (liste) => liste.filter((e) => !istOnline(e) && e.kategorie !== 'Sport');
+  const vorher = vorigerStand(p.stand);
+  const ids = new Set(alles.map((e) => e.id));
+  const altes = vorher ? [...(vorher.termine || []), ...(vorher.laufend || [])] : [];
+  const altIds = new Set(altes.map((e) => e.id));
+  const verschwunden = kulturVorOrt(altes).filter((e) => !ids.has(e.id));
+  const umbenannt = kulturVorOrt(alles).filter((e) => !altIds.has(e.id))
+    .map((e) => [e, verschwunden.find((a) => haus(a) === haus(e) && einesImAnderen(kern(a), kern(e)))]).filter(([, a]) => a);
+  check(!umbenannt.length, `termine/laufend: was es im vorigen Stand schon gab, behält seine id, auch nach einer Pause${vorher ? ` (verglichen mit ${vorher.stand})` : ' (kein voriger Stand zum Vergleichen)'}${
+    umbenannt.length ? ` – neue id durch die alte ersetzen: ${umbenannt.map(([e, a]) => `${e.id} → ${a.id}`).join(', ')}` : ''}`);
+  const zweimal = new Set();
+  const belegt = new Map();
+  for (const e of termine.filter((x) => !istOnline(x) && !x.ganztags && istListe(x.daten))) {
+    for (const tag of e.daten) {
+      const k = `${haus(e)}|${tag}|${beginnAm(e, tag)}`;
+      const da = belegt.get(k) || [];
+      da.filter((x) => worte(x.titel, 5).some((w) => worte(e.titel, 5).includes(w))).forEach((x) => zweimal.add(`${x.id} + ${e.id} (${tag})`));
+      belegt.set(k, [...da, e]);
+    }
+  }
+  check(!zweimal.size, `termine: derselbe Abend nicht unter zwei Kennungen${zweimal.size ? ` – zusammenlegen, die ältere id bleibt: ${[...zweimal].join(', ')}` : ''}`);
+  const kinos = new Map();
+  termine.filter((e) => e.kategorie === 'Kino' && !istOnline(e)).forEach((e) => {
+    const film = kern(e).join(' ');
+    kinos.set(film, (kinos.get(film) || new Set()).add(haus(e)));
+  });
+  const zuViele = [...kinos].filter(([, k]) => k.size > 3).map(([film, k]) => `${film} (${k.size})`);
+  check(!zuViele.length, `termine: je Film höchstens drei Kinos, weitere nur in der beschreibung${zuViele.length ? ` – zu viele: ${zuViele.join(', ')}` : ''}`);
+  const hinweise = istListe(p.hinweise) ? p.hinweise : [];
+  const laenge = hinweise.reduce((n, h) => n + String((h && h.text) || '').length, 0);
+  check(hinweise.length <= 30 && laenge <= 10000, `hinweise: höchstens 30 und zusammen höchstens 10 000 Zeichen, die App zeigt sie alle (${hinweise.length}, ${laenge})`);
+  // Das Repo ist öffentlich: Die Texte beschreiben den Termin, nicht, wer wo wohnt und wen besucht.
+  // („Erinnert an Tobis Künstler“ ist in Ordnung, „fast vor Tobis Haustür“ nicht.)
+  const privat = JSON.stringify(p).match(/.{0,30}\b(Tobis (Wohnung|Zuhause|Haus|Haustür|Adresse|Straße|Arbeit|Büro|Freundin|Familie|Eltern|Großeltern|Kalender)|Tobi mit \d\d|bei (den|deinen|euren|meinen|seinen) (Groß|Schwieger)?eltern)(?![a-zäöüß]).{0,30}/gi) || [];
+  check(!privat.length, `programm.json: nichts Privates in den Texten${privat.length ? ` – neutral schreiben: ${privat.slice(0, 8).map((x) => `„…${x}…“`).join(', ')}` : ''}`);
+
   const fehler = [];
   programmBereinigen(p, fehler);
   check(!fehler.length, `die App übernimmt das Programm ohne Beanstandung${fehler.length ? `: ${fehler.slice(0, 3).join(' | ')}` : ''}`);

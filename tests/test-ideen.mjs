@@ -26,8 +26,8 @@ check(await page.locator('.reiterleiste [data-reiter="ideen"]').count() === 0 &&
   && (await page.locator('#was-immer-geht-titel').innerText()).startsWith('Was immer geht'), 'kein Reiter Ideen: „Was immer geht“ steht unten im Programm');
 const zaehler = await page.locator('#ideen-zaehler').innerText();
 const katalogZahl = await page.locator('#ideen-zahl').innerText();
-check(katalogZahl === '7' && zaehler === '1 Idee außerhalb der Saison ausgeblendet',
-  `sieben Ideen (die Zahl steht an der Überschrift), darunter: das Tretboot hat im November keine Saison (${katalogZahl} | ${zaehler})`);
+check(katalogZahl === '11' && zaehler === '1 Idee außerhalb der Saison ausgeblendet',
+  `sieben Ideen und vier Naturziele (die Zahl steht an der Überschrift), darunter: das Tretboot hat im November keine Saison (${katalogZahl} | ${zaehler})`);
 check(await page.locator('details.kategorie').count() === 7 && await page.locator('details.kategorie[open]').count() === 0,
   'sieben Kategorien mit Ideen, alle eingeklappt');
 check((await kat('natur').locator('summary').innerText()).includes('Elbstrand'), 'der Elbstrand aus „Geht immer“ steht bei Natur & Draußen');
@@ -122,9 +122,9 @@ check(await abgehakt(perlen) && st.abgehakt['i:buegelperlen'] === MO && st.verla
 check(hakenRutsch <= 1 && (await page.locator('#ideen-gemacht').innerText()).startsWith('1 Idee schon gemacht'),
   'oben steht jetzt „1 Idee schon gemacht“, der Knopf bleibt unter dem Finger');
 await page.click('#ideen-gemacht [data-ifilter="x:neues"]');
-check(await kat('kreativ').count() === 0 && await page.locator('#ideen-zahl').innerText() === '6' && await page.locator('details.kategorie[open]').count() <= 1
+check(await kat('kreativ').count() === 0 && await page.locator('#ideen-zahl').innerText() === '10' && await page.locator('details.kategorie[open]').count() <= 1
   && (await page.locator('#ideen-gemacht').innerText()) === '1 Idee schon gemacht und ausgeblendet',
-'„Nur Neues zeigen“: die Bügelperlen sind weg, sechs Ideen bleiben, die Kategorien klappen nicht alle auf');
+'„Nur Neues zeigen“: die Bügelperlen sind weg, zehn Ideen bleiben, die Kategorien klappen nicht alle auf');
 check(await page.evaluate(() => document.activeElement?.dataset.chip) === 'x:neues' && (await gespeichert()).ideenFilter.neues === true, '… als Chip „nur Neues“ mit dem Fokus, gespeichert');
 await kat('entspannen').locator('summary').click();
 const saunaKarte = karteIn(page, 'details[data-kat="entspannen"]', 'Sauna');
@@ -132,12 +132,12 @@ await haken(saunaKarte).click();
 check(await saunaKarte.count() === 1 && await abgehakt(saunaKarte), 'was man jetzt abhakt, bleibt erst einmal stehen – ein Fehltipp ist mit einem zweiten Tipp zurückgenommen');
 await reiter('karte');
 await reiter('programm');
-check(await kat('entspannen').count() === 0 && await page.locator('#ideen-zahl').innerText() === '5', '… und ist weg, wenn man wiederkommt');
+check(await kat('entspannen').count() === 0 && await page.locator('#ideen-zahl').innerText() === '9', '… und ist weg, wenn man wiederkommt');
 await page.evaluate(() => { location.hash = '#eintrag=i:buegelperlen'; });
 await page.locator('#idee-i-buegelperlen').waitFor({ timeout: 4000 }).catch(() => {});
 check(await perlen.isVisible() && await kat('entspannen').count() === 0, 'ein Link zu einer abgehakten Idee zeigt sie trotz „Nur Neues“');
 await page.click('.immer-kopf .filterchip[data-chip="x:neues"]');
-check(await page.locator('#ideen-zahl').innerText() === '7' && (await page.locator('#ideen-gemacht').innerText()).startsWith('2 Ideen schon gemacht'), '✕ am Chip: alle sieben sind wieder da');
+check(await page.locator('#ideen-zahl').innerText() === '11' && (await page.locator('#ideen-gemacht').innerText()).startsWith('2 Ideen schon gemacht'), '✕ am Chip: alle elf sind wieder da');
 await imFilter(() => page.click('#blatt [data-aktion="saison-alle"]'), { ideen: true });
 const sport = () => kat('sport').locator('.karte h3').allTextContents();
 if (await kat('sport').getAttribute('open') === null) await kat('sport').locator('summary').click();

@@ -63,7 +63,7 @@ function schildHtml({ g, x }) {
     ${x.beschreibung ? `<p>${esc(x.beschreibung)}</p>` : ''}
     <p class="natur-weg">${esc(wegText(g))}</p>
     <div class="pop-aktionen">${bockKnopf(x)}${gemachtKnopf(x.schluessel, 'karte')}</div>
-    <div class="pop-aktionen"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=${g.start[0]},${g.start[1]}&amp;travelmode=${modus}" target="_blank" rel="noopener">Route in Google Maps</a>${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">Info</a>` : ''}${x.nurKarte ? '' : `<button type="button" class="textknopf" data-zu-idee="${esc(x.schluessel)}">bei „Was immer geht“</button>`}</div>
+    <div class="pop-aktionen"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=${g.start[0]},${g.start[1]}&amp;travelmode=${modus}" target="_blank" rel="noopener">Route in Google Maps</a>${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">Info</a>` : ''}<button type="button" class="textknopf" data-zu-idee="${esc(x.schluessel)}">bei „Was immer geht“</button></div>
   </div>`;
 }
 

@@ -109,7 +109,7 @@ function zeitraum(raum, heute, p, plaene) {
  * Was im Zeitraum auf die Karte gehört – Termine je Tag, Laufendes und
  * Eingeplantes; mit „Orte aus Ideen zeigen“ (und bei „Nur mit Bock“) auch
  * die Orte der Ideen, je Ort ein Eintrag. Naturziele, die der Katalog nicht
- * kennt (nurKarte), haben ihre Fläche – einen Marker am Einstieg gibt es erst
+ * kennt (naturziel), haben ihre Fläche – einen Marker am Einstieg gibt es erst
  * mit Bock. Online & TV ist dabei – ohne Ort, also nicht auf der Karte, nur
  * gezählt.
  */
@@ -127,7 +127,7 @@ export function eintraegeFuerKarte(p, st, heute, raum, ideen = []) {
   for (const e of plaene) if (e.datum >= von && e.datum <= bis && !schonVorbei(e, e.datum)) liste.push(e);
   if (st.karteIdeen || st.karteBock) {
     for (const x of ideen) {
-      if (x.nurKarte && !mitBock(x)) continue;
+      if (x.naturziel && !mitBock(x)) continue;
       for (const o of x.orte) if (o.geo) liste.push({ ...x, ort: o.name, geo: o.geo, link: o.link || x.link });
     }
   }

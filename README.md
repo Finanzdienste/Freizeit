@@ -247,11 +247,11 @@ dazu; nah heran wird die Füllung blass, damit die Wanderwege der Karte zu
 sehen sind. Zeitraum und Filter gelten hier nicht, nur „Nur mit Bock“.
 
 Jedes Ziel ist zugleich eine Idee (`js/natur.js`). Kennt der Katalog es schon,
-ist es dieselbe – mit deren Titel, Text und Haken. Die anderen stehen nicht
-unter „Was immer geht“, denn den Katalog pflegt man von Hand; mit Bock
-erscheinen sie unter „Wollen wir mal“ und lassen sich dort einplanen und
-teilen. Ein geteilter Link öffnet die Karte beim Ziel. Die Daten:
-`daten/natur.json` (unten).
+ist es dieselbe – mit deren Titel, Text und Haken. Die anderen kommen aus
+`daten/natur.json` (unten) dazu und stehen unter „Was immer geht“ hinter denen
+aus dem Katalog, die nahen zuerst: in Hamburg bei „Natur & Draußen“, außerhalb
+bei „Ausflüge“. Aufgeklappt führt **Auf der Karte** zur Fläche, im Schild führt
+„bei „Was immer geht““ zurück. Ein geteilter Link öffnet die Idee.
 
 ### IMDb Top 250
 
@@ -826,7 +826,7 @@ aus.
 | `anreise` | bei Zielen außerhalb Hamburgs: Deutschlandticket und Auto |
 | `unsicher` | warum eine Angabe nicht sicher ist; wird rot markiert |
 | `imdb` | Platz in der IMDb Top 250 (Text, z. B. `"64"`) |
-| `kuenstler` | `true` bei Konzerten der eigenen Künstler (Kategorie Konzert); für sie gilt die 21:30-Regel nicht |
+| `kuenstler` | `true` bei Konzerten der eigenen Künstler (Kategorie Konzert); für sie gilt die 21:30-Regel nicht. Als Ausnahme gewünscht und darum trotz der Entfernung drin: U2, Gracie Abrams und Harry Styles in Berlin, Oasis in München – der Monatslauf führt sie weiter |
 | `neu` | in den letzten 7 Tagen angekündigt |
 | `ausverkauft` | `true`, wenn ausverkauft |
 | `vorverkauf` | Vorverkaufsstart als Text, „ab Fr 6.11., 10 Uhr“ |

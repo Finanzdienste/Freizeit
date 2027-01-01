@@ -6,9 +6,9 @@
  * Jedes Ziel ist zugleich eine Idee mit dem Schlüssel i:<id>, damit Bock,
  * Einplanen und „Gemacht“ gehen wie bei allen Ideen. Kennt der Katalog
  * (daten/ideen.json) das Ziel schon, nennt das Feld `idee` seinen Eintrag, und
- * der gilt. Für die anderen baut naturIdeen() eine Idee mit nurKarte: Den
- * Katalog pflegt man von Hand, also stehen sie nicht darin – nur auf der Karte
- * und, sobald jemand Bock hat, unter „Wollen wir mal“.
+ * der gilt. Für die anderen baut naturIdeen() eine Idee (mit naturziel: true).
+ * Sie stehen unter „Was immer geht“ hinter denen aus dem Katalog: in Hamburg
+ * bei „Natur & Draußen“, außerhalb bei „Ausflüge“ – was näher liegt, zuerst.
  */
 import { sichererLink } from './text.js';
 import { ideenBereinigen } from './ideen.js';
@@ -82,13 +82,16 @@ export function wegText(g) {
   return `Ab Wandsbek: ${(gutMitBahn(g) ? [bahn, auto] : [auto, bahn]).filter(Boolean).join(', ')}`;
 }
 
-/** Ideen für alle Ziele, die der Katalog nicht kennt. */
+/** So lange braucht man mindestens – mit Bus & Bahn oder mit dem Auto. */
+const fahrzeit = (g) => Math.min(g.bahn || Infinity, g.auto || Infinity);
+
+/** Ideen für alle Ziele, die der Katalog nicht kennt – die nahen zuerst. */
 export function naturIdeen(gebiete, katalog) {
   const da = new Set(katalog.map((x) => x.schluessel));
-  const ideen = gebiete.filter((g) => !da.has(naturSchluessel(g))).map((g) => ({
+  const ideen = gebiete.filter((g) => !da.has(naturSchluessel(g))).sort((a, b) => fahrzeit(a) - fahrzeit(b)).map((g) => ({
     id: g.idee || g.id,
     titel: g.name,
-    kategorie: 'natur',
+    kategorie: g.wo === 'ausflug' ? 'ausflug' : 'natur',
     text: g.text,
     wirkung: ['bewegung', 'erholung'],
     mit: ['allein', 'zu zweit'],
@@ -100,5 +103,5 @@ export function naturIdeen(gebiete, katalog) {
     link: g.link,
     orte: [{ name: g.name, geo: g.start }],
   }));
-  return ideenBereinigen({ version: 1, ideen }).map((x) => ({ ...x, nurKarte: true }));
+  return ideenBereinigen({ version: 1, ideen }).map((x) => ({ ...x, naturziel: true }));
 }

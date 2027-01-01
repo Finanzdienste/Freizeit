@@ -187,6 +187,7 @@ export function ideeKarte(x, ctx, bereich) {
       <button type="button" class="knopf" data-aktion="planen" data-idee="${esc(x.schluessel)}" data-bereich="${bereich}" aria-expanded="${ui.planen === hier}">Einplanen</button>
       ${gemachtKnopf(x.schluessel, bereich)}
       ${gemacht ? `<button type="button" class="knopf mehr" data-aktion="gemacht" data-idee="${esc(x.schluessel)}" data-bereich="${bereich}" aria-expanded="${ui.bewerten === hier}">Wie war's?</button>` : ''}
+      ${x.aufKarte ? `<button type="button" class="textknopf mehr" data-aktion="idee-karte" data-idee="${esc(x.schluessel)}">Auf der Karte</button>` : ''}
       ${x.link ? `<a class="quelle mehr" href="${esc(x.link)}" target="_blank" rel="noopener">Info</a>` : ''}
     </div>
     ${ui.planen === hier ? planenForm(x, bereich, heute) : ''}
@@ -247,8 +248,7 @@ function katalog(alle, st, heute, ui) {
   const vorher = ui.vorher || new Set(Object.keys(st.abgehakt));
   const neu = (x) => !vorher.has(x.schluessel);
   const ordnen = (liste) => [...liste.filter(neu), ...(f.neues ? [] : liste.filter((x) => !neu(x)))];
-  // Naturziele, die nur auf der Karte stehen (natur.js), gehören nicht in den Katalog.
-  const passend = alle.filter((x) => !x.nurKarte && passtIdee(x, f));
+  const passend = alle.filter((x) => passtIdee(x, f));
   const jetzt = ui.saisonAlle ? passend : passend.filter((x) => inSaison(x, Number(heute.slice(5, 7))));
   const meine = eigeneIdeen(st).filter((x) => passtIdee(x, f));
   const zeigen = ordnen(jetzt);
@@ -273,7 +273,7 @@ export const meldungBox = (m) => `<div class="meldung" role="status"><span>${esc
 
 /**
  * Der Abschnitt „Was immer geht“.
- * @param {object[]} alle       Ideen aus dem Katalog (und Ausflugsziele aus dem Programm)
+ * @param {object[]} alle       Ideen aus dem Katalog, Ausflugsziele aus dem Programm und Naturziele (natur.js)
  * @param {boolean} geladen     ob der Katalog geladen werden konnte
  * @param {object} ui           neu, planen, bewerten, offen (Set), saisonAlle, vorher (Set, siehe katalog), meldung, fehler
  * @param {string} tuer         die Tür zur IMDb Top 250 (ansicht-filme.js), steht vor den Kategorien

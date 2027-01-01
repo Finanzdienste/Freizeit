@@ -185,6 +185,10 @@ await page.evaluate(async () => (await import('./js/ansicht-natur.js')).naturZei
 check(mitZielen >= 50 && ohneZiele === 0 && wiederZiele === mitZielen && (await page.locator('.natur-schild').innerText()).includes('Ab Wandsbek: '),
   `ohne Server: die Naturziele stehen auf der Karte (${mitZielen} Formen), der Knopf blendet sie aus und ein, ein Tipp zeigt den Weg`);
 
+await page.click('.natur-schild [data-zu-idee]');
+await page.waitForSelector('details[data-kat="natur"][open]');
+check(await page.locator('details[data-kat="natur"] .karte', { hasText: 'Raakmoor' }).first().isVisible(), 'ohne Server: die Naturziele stehen auch unter „Was immer geht“');
+
 // Ein Tipp auf eine Highlight-Mitteilung ohne Netz: Der Worker öffnet ./#eintrag=t:… (sw.js, notificationclick).
 await page.goto('about:blank');
 await page.goto(`${BASIS}/#eintrag=${linkZiel}`, { waitUntil: 'load' });

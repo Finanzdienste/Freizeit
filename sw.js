@@ -41,7 +41,7 @@
  * soll sie schreiben können, ohne an diese Datei zu müssen.
  */
 
-const VERSION = 'v56';
+const VERSION = 'v57';
 const CACHE = `freizeit-${VERSION}`;
 // Absichtlich nicht „freizeit-…“: activate räumt alles mit diesem Anfang weg
 const KACHELN = 'kacheln-freizeit-v1';

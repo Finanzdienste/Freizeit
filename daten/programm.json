@@ -1,6 +1,6 @@
 {
  "version": 2,
- "stand": "2027-01-01T11:16",
+ "stand": "2027-01-01T11:57",
  "von": "2026-12-28",
  "bis": "2027-02-21",
  "infos": [
@@ -20800,6 +20800,35 @@
    "preis": "15 €, ermäßigt 12 €",
    "draussen": "drinnen",
    "link": "https://bim-hamburg.de/Veranstaltung/fruehjahrskonzert-arc-of-iris/?instance_id=3608"
+  },
+  {
+   "id": "harry-styles-tempelhof-berlin-2027-07-02",
+   "daten": [
+    "2027-07-02",
+    "2027-07-03",
+    "2027-07-09",
+    "2027-07-10"
+   ],
+   "zeit": "19:00",
+   "ende": "22:45",
+   "titel": "Harry Styles – Together, Together",
+   "ort": "Flughafen Tempelhof, Berlin",
+   "geo": [
+    52.47361,
+    13.40167
+   ],
+   "region": "WEI",
+   "kategorie": "Konzert",
+   "kuenstler": true,
+   "neu": true,
+   "score": 82,
+   "beschreibung": "Vier Open Airs auf dem früheren Flughafen Tempelhof, seine einzigen Konzerte in Deutschland 2027. Als Gast: Getdown Services.",
+   "einordnung": "Die Tour gehört zum vierten Album „Kiss All the Time. Disco, Occasionally“, das im März 2026 erschienen ist. Angekündigt waren zuerst zwei Abende; wegen der Nachfrage kamen der 9. und 10.7. dazu, der 10.7. ist laut Veranstalter die letzte Zusatzshow. Auf berlin.de gab es am 1.1. nur noch Karten für den 9. und 10.7. Am 1.7. spielen U2 im Berliner Olympiastadion, am Tag darauf beginnt diese Reihe. Eine Reise mit Übernachtung – als Ausnahme gewünscht, weil er nicht näher an Hamburg spielt.",
+   "preis": "ab 110,90 € (berlin.de/Eventim, Stand 1.1.)",
+   "draussen": "draußen",
+   "link": "https://www.berlin.de/tickets/pop-rock/harry-styles-together-together-b0d145b9-e6fa-4056-b466-22fcebb0717a/",
+   "anreise": "Bahn: ICE ab Hamburg Hbf ca. 1:45–2 Std. bis Berlin Hbf, weiter mit der U-Bahn bis Platz der Luftbrücke oder Paradestraße (U6) · Auto: ca. 3 Std. (A24) · nach dem Konzert übernachten",
+   "unsicher": "19 Uhr steht bei berlin.de für den 9. und 10.7., für den 2. und 3.7. angenommen; Ende geschätzt; ob der 2. und 3.7. ausverkauft sind, war nicht zu klären"
   }
  ],
  "laufend": [
@@ -22524,7 +22553,7 @@
   },
   {
    "titel": "♫ Weiter weg",
-   "text": "Harry Styles: Berlin 2., 3., 9. und 10.7. (Tempelhof, 19 Uhr, ab rund 157 €). Oasis: München 2., 3. und 6.7., ausverkauft. Paul Kalkbrenner: Berlin 26./27.6., Sellin auf Rügen 29.7. Alle Farben: Zingst 6.8. Purple Disco Machine: Berlin 28.10. (Hamburg am 29.10. ist drin). Dirk von Lowtzow: Hannover 13.1., Osnabrück 11.2. Sportfreunde Stiller: Aurich 12.3., Rostock 21.4. NENA: Oldenburg 18.10. Juli: Hannover 9.12., Berlin 10.12. AnnenMayKantereit: Ribnitz-Damgarten 5.–8.8. Robbie Williams: Lollapalooza Berlin 17./18.7."
+   "text": "Oasis: München 2., 3. und 6.7., ausverkauft. Paul Kalkbrenner: Berlin 26./27.6., Sellin auf Rügen 29.7. Alle Farben: Zingst 6.8. Purple Disco Machine: Berlin 28.10. (Hamburg am 29.10. ist drin). Dirk von Lowtzow: Hannover 13.1., Osnabrück 11.2. Sportfreunde Stiller: Aurich 12.3., Rostock 21.4. NENA: Oldenburg 18.10. Juli: Hannover 9.12., Berlin 10.12. AnnenMayKantereit: Ribnitz-Damgarten 5.–8.8. Robbie Williams: Lollapalooza Berlin 17./18.7."
   },
   {
    "titel": "♫ Nur Gerüchte",

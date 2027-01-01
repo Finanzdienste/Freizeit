@@ -1,9 +1,9 @@
 /*
  * Die Naturziele auf der Karte (js/natur.js, js/ansicht-natur.js): Flächen und
  * Wege in vier Farben, der Knopf „Natur“, das Schild mit Weg, Bock und
- * „Gemacht“, der Sprung aus einem Link – und was nicht passieren soll: ein Ziel
- * im Katalog „Was immer geht“, ein Schild, das beim Haken zugeht, ein Fehler,
- * wenn die Datei fehlt.
+ * „Gemacht“, dieselben Ziele unter „Was immer geht“ mit dem Weg hin und
+ * zurück – und was nicht passieren soll: ein Ziel doppelt, ein Schild, das beim
+ * Haken zugeht, ein Fehler, wenn die Datei fehlt.
  */
 import {
   oeffne, testNatur, testIdeen, fakeServer, MO,
@@ -40,8 +40,10 @@ const { page, check, reiter, imFilter, gespeichert } = A;
 
   const katalog = ideenBereinigen(testIdeen());
   const ideen = naturIdeen(sauber, katalog);
-  check(ideen.length === 5 && ideen.every((x) => x.nurKarte && x.kat === 'natur') && !ideen.some((x) => x.schluessel === 'i:timmendorf'),
-    'was der Katalog kennt, bekommt keine zweite Idee – alles andere eine nur für die Karte');
+  check(ideen.length === 5 && ideen.every((x) => x.naturziel) && !ideen.some((x) => x.schluessel === 'i:timmendorf'),
+    'was der Katalog kennt, bekommt keine zweite Idee – alles andere eine eigene');
+  check(ideen.map((x) => `${x.schluessel} ${x.kat}`).join() === 'i:bachweg natur,i:kleinmoor natur,i:nordwald natur,i:gut natur,i:fernheide ausflug',
+    `in Hamburg bei „Natur & Draußen“, außerhalb bei „Ausflüge“, die nahen zuerst (${ideen.map((x) => x.schluessel).join()})`);
   const wald2 = ideen.find((x) => x.schluessel === 'i:nordwald');
   check(wald2.titel === 'Nordwald' && wald2.kostenlos && wald2.anreise.startsWith('Ab Wandsbek: Bus & Bahn') && wald2.orte[0].geo[0] === 53.64
     && !ideen.find((x) => x.schluessel === 'i:fernheide').kostenlos, 'mit Titel, Anreise und Einstieg; „kostet“ zählt');
@@ -88,7 +90,7 @@ check(await schild.locator('.pop-ort').innerText() === 'Nordwald' && text.includ
   'das Schild: Name, Gruppe und Dauer, ein Satz, der Weg');
 check(await schild.locator('a', { hasText: 'Route' }).getAttribute('href') === 'https://www.google.com/maps/dir/?api=1&destination=53.64,10.06&travelmode=transit'
   && await schild.locator('a', { hasText: 'Info' }).getAttribute('href') === 'https://example.org/nordwald', 'die Route in Google Maps führt mit Bus & Bahn zum Einstieg, daneben die Quelle');
-check(await schild.locator('[data-zu-idee]').count() === 0, 'es steht nicht im Katalog – also kein Verweis dorthin');
+check(await schild.locator('[data-zu-idee="i:nordwald"]').count() === 1, 'daneben der Weg zu „Was immer geht“');
 await page.keyboard.press('Escape');
 await ruhe();
 
@@ -142,9 +144,21 @@ check(await schild.locator('.pop-ort').innerText() === 'Ostseestrand' && await s
 await schild.locator('[data-zu-idee]').click();
 await page.waitForSelector('[data-kat="ausflug"][open]');
 check(await page.locator('[data-reiter="programm"]').getAttribute('aria-current') === 'page' && await page.locator('[data-kat="ausflug"] .karte', { hasText: 'Timmendorfer Strand' }).isVisible(), '„bei „Was immer geht““ führt zur Idee');
-check(await page.locator('details[data-kat] .karte', { hasText: 'Nordwald' }).count() === 0 && await page.locator('details[data-kat] .karte', { hasText: 'Bachweg' }).count() === 0,
-  'die Ziele, die nur auf der Karte stehen, sind nicht im Katalog …');
-check(await page.locator('#abschnitt-wollen .karte', { hasText: 'Nordwald' }).count() === 1, '… mit Bock aber unter „Wollen wir mal“');
+const inKat = (kat, titel) => page.locator(`details[data-kat="${kat}"] .karte`, { hasText: titel });
+check(await inKat('natur', 'Nordwald').count() === 1 && await inKat('natur', 'Bachweg').count() === 1 && await inKat('ausflug', 'Fernheide').count() === 1 && await page.locator('details[data-kat] .karte', { hasText: 'Ostseestrand' }).count() === 0,
+  'auch die anderen Ziele stehen dort – und was der Katalog schon kennt, nicht doppelt');
+check(await page.locator('#abschnitt-wollen .karte', { hasText: 'Nordwald' }).count() === 1, 'mit Bock auch unter „Wollen wir mal“');
+const strand = inKat('ausflug', 'Timmendorfer Strand');
+check(await strand.locator('[data-aktion="idee-karte"]').count() === 1 && await page.locator('[data-kat="sport"] [data-aktion="idee-karte"]').count() === 0, '„Auf der Karte“ gibt es nur, wo es eine Fläche gibt');
+await page.locator('details[data-kat="natur"] > summary').click();
+await inKat('natur', 'Bachweg').locator('h3').click();
+check((await inKat('natur', 'Bachweg').innerText()).includes('Ab Wandsbek: Bus & Bahn ca. 10 Min. bis „Bach“'), 'aufgeklappt mit Text und Weg');
+await inKat('natur', 'Bachweg').locator('[data-aktion="idee-karte"]').click();
+await schild.waitFor();
+check(await page.locator('[data-reiter="karte"]').getAttribute('aria-current') === 'page' && await schild.locator('.pop-ort').innerText() === 'Bachweg', '„Auf der Karte“ zeigt die Fläche mit ihrem Schild');
+await schild.locator('[data-zu-idee]').click();
+await page.waitForSelector('[data-kat="natur"][open]');
+check(await inKat('natur', 'Bachweg').isVisible(), '… und von dort geht es zurück zur Idee');
 
 // Zoomen, Wege, Tastatur
 await reiter('karte');
@@ -167,12 +181,17 @@ await schild.waitFor();
 check(await schild.locator('.pop-ort').innerText() === 'Bachweg' && await griff.getAttribute('role') === 'button', 'auch mit der Tastatur: Eingabe öffnet das Schild');
 await A.ende({ schliessen: false });
 
-// --- Ein geteilter Link zu einem Ziel, das nur auf der Karte steht
+// --- Ein geteilter Link zu einem Ziel: seine Idee, von dort auf die Karte
 const browser = A.page.context().browser();
 const L = await oeffne({ tag: MO, hash: 'eintrag=i:nordwald', stand: { karteNatur: false, karteBock: true }, browser });
+const geteilt = L.page.locator('details[data-kat="natur"][open] .karte', { hasText: 'Nordwald' });
+await geteilt.waitFor();
+check(await L.page.locator('[data-reiter="programm"]').getAttribute('aria-current') === 'page', 'ein geteilter Link öffnet die Idee');
+if (!await geteilt.locator('[data-aktion="idee-karte"]').isVisible()) await geteilt.locator('h3').click();
+await geteilt.locator('[data-aktion="idee-karte"]').click();
 await L.page.waitForSelector('.leaflet-popup .natur-schild');
 check(await L.page.locator('[data-reiter="karte"]').getAttribute('aria-current') === 'page' && await L.page.locator('.natur-schild .pop-ort').innerText() === 'Nordwald' && (await L.gespeichert()).karteNatur === true && (await L.gespeichert()).karteBock === false,
-  'ein geteilter Link öffnet die Karte beim Ziel – auch wenn „Natur“ aus und „Nur mit Bock“ an war');
+  '„Auf der Karte“ öffnet das Ziel – auch wenn „Natur“ aus und „Nur mit Bock“ an war');
 await L.page.waitForTimeout(400);
 const mitte = await L.page.locator('path.natur.wald').boundingBox();
 const karte = await L.page.locator('#landkarte').boundingBox();

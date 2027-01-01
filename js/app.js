@@ -39,7 +39,7 @@ import {
   filmeAnsicht, filmeTuer, filmListeNeu, filmAnker,
 } from './ansicht-filme.js';
 import { filmEintraege } from './filme.js';
-import { naturIdeen } from './natur.js';
+import { naturIdeen, naturSchluessel } from './natur.js';
 import { wirAnsicht, vorbei } from './ansicht-wir.js';
 import { einstellungenAnsicht, bildschirmzeitTeil, teilenTeil } from './ansicht-einstellungen.js';
 import { teilenZeile, teilenHinweis } from './ansicht-teilen.js';
@@ -94,7 +94,7 @@ const $ = (s) => document.querySelector(s);
 let daten = {
   programm: null, ideen: null, ideenStand: '', natur: null, fehler: [],
 };
-let ideenListe = []; // Katalog, Ausflugsziele aus dem Programm (ideen.js, alleIdeen) und die Naturziele der Karte (natur.js)
+let ideenListe = []; // Katalog, Ausflugsziele aus dem Programm (ideen.js, alleIdeen) und die Naturziele (natur.js)
 let geladen = false;
 let reiter = 'programm';
 // Programm: die Ansicht (tag, woche, monat) und der gewählte Tag – die Woche
@@ -770,6 +770,9 @@ function aktion(name, z) {
     case 'zum-eintrag':
       zuEintrag(z.dataset);
       break;
+    case 'idee-karte':
+      zurFlaeche(z.dataset.idee);
+      break;
     case 'zu-ideen':
       // Aus „Wir“: ins Programm, nach unten zu „Was immer geht“.
       springeZu = 'abschnitt-wollen';
@@ -1104,20 +1107,17 @@ function ideenFilterUmschalten(wahl) {
   filterGeaendert();
 }
 
-/**
- * Zu einer Idee (aus der Karte, aus „Wir“, aus einem Link): ins Programm, „Was immer geht“, Kategorie auf,
- * hinscrollen – oder zu ihrer Fläche auf der Karte, wenn sie nur dort steht (natur.js).
- */
+/** Zur Fläche eines Naturziels auf der Karte („Auf der Karte“ an seiner Idee). Was sie verdeckte, geht dafür an oder aus. */
+function zurFlaeche(schluessel) {
+  Object.assign(aktuell(), { karteNatur: true, karteBock: false });
+  speichern();
+  naturAufKarte(schluessel);
+  wechseln('karte');
+}
+
+/** Zu einer Idee (aus der Karte, aus „Wir“, aus einem Link): ins Programm, „Was immer geht“, Kategorie auf, hinscrollen. */
 function zuIdee(schluessel) {
   const x = ideenListe.find((i) => i.schluessel === schluessel);
-  if (x && x.nurKarte) {
-    // Was die Fläche verdeckte, geht dafür an oder aus.
-    Object.assign(aktuell(), { karteNatur: true, karteBock: false });
-    speichern();
-    naturAufKarte(schluessel);
-    wechseln('karte');
-    return;
-  }
   if (x) uiIdeen.offen.add(x.kat);
   // Eigene Ideen (e:…) stehen unter „Eigene Ideen“ – fehlt der Anker (Filter), dann „Was immer geht“.
   springeZu = x || schluessel.startsWith('e:') ? ideeAnker(schluessel) : 'was-immer-geht';
@@ -1530,7 +1530,7 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', (
 // Die Fassung dieses Codes – dieselbe wie VERSION in sw.js und oben in
 // index.html (tests/test-offline.mjs vergleicht alle drei). Daran erkennt der
 // Service Worker, dass Seite und Code zusammengehören.
-const FASSUNG = 'v56';
+const FASSUNG = 'v57';
 
 // Offline-Betrieb, nur über http(s). Nach einer neuen Fassung einmal neu
 // laden – aber nur, wenn vorher schon der eigene Worker die Seite hatte (beim
@@ -1569,7 +1569,9 @@ ladeAlles().then((d) => {
   daten = d;
   ortsbilderSetzen(d.ortsbilder);
   const katalog = alleIdeen(d.ideen || [], d.programm);
-  ideenListe = [...katalog, ...naturIdeen(d.natur || [], katalog)];
+  const natur = d.natur || [];
+  const flaechen = new Set(natur.map(naturSchluessel));
+  ideenListe = [...katalog, ...naturIdeen(natur, katalog)].map((x) => (flaechen.has(x.schluessel) ? { ...x, aufKarte: true } : x));
   filmListe = filmEintraege(d.filme);
   filmInfo = { stand: d.filme ? d.filme.stand : '', quelle: d.filme ? d.filme.quelle : '' };
   geladen = true;

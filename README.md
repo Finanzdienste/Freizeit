@@ -538,8 +538,13 @@ davon.
    `https://www.googleapis.com/auth/calendar.freebusy` hinzufügen. Steht er
    dort unter den vertraulichen Bereichen, zeigt Google den Leuten vor dem
    Zustimmen eine Warnung, bis die App geprüft ist.
-3. Unter **Zielgruppe** „App veröffentlichen“ (Status „In Produktion“). Im
-   Status „Test“ verfällt jede Freigabe nach sieben Tagen.
+3. Unter **Branding** Startseite `https://finanzdienste.github.io/Freizeit/`,
+   Datenschutz `https://finanzdienste.github.io/Freizeit/datenschutz.html`
+   (`datenschutz.html` – bei jeder Änderung daran, was gespeichert wird,
+   nachziehen), autorisierte Domain `finanzdienste.github.io` und die
+   Kontaktadresse. Dann unter **Zielgruppe** „App veröffentlichen“ (Status „In
+   Produktion“); ohne diese Angaben bleibt der Knopf grau. Im Status „Test“
+   verfällt jede Freigabe nach sieben Tagen.
 4. Unter **Clients** einen OAuth-Client anlegen, Typ **Webanwendung**,
    autorisierte Weiterleitungs-URI genau
    `https://finanzdienste.github.io/Freizeit/kalender.html`.

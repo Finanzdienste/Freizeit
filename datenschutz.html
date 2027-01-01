@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e7ecf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1520" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Was die App Freizeit speichert, wer es sieht und wie du es wieder löschst.">
+<title>Datenschutz – Freizeit</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main id="ansicht" class="ansicht">
+  <header class="seiten-kopf"><h1 class="seiten-titel">Datenschutz</h1></header>
+
+  <section class="einrichten">
+    <p>„Freizeit“ ist eine private App von Tobi für sich und seine Freunde: Programm und Ideen für Hamburg und
+      Umgebung und ein gemeinsamer Plan. Es gibt keine Werbung und keine Auswertung, wie du sie benutzt, und
+      Daten werden nicht verkauft.</p>
+    <p>Stand: 1. Januar 2027</p>
+  </section>
+
+  <section class="einrichten">
+    <h2>Nur auf deinem Gerät</h2>
+    <p>Ohne gemeinsamen Plan bleiben deine Haken und Einstellungen in deinem Browser. Löschst du dort die Daten der
+      Seite, sind sie weg.</p>
+  </section>
+
+  <section class="einrichten">
+    <h2>Im gemeinsamen Plan</h2>
+    <p>Trittst du einem Plan bei, speichert die App dein Angehaktes, den Namen, den du angibst, und wann du sie
+      zuletzt geöffnet hast. Das sieht, wer dich eingeladen hat. Verlässt du den Plan, wird es auf dem Server
+      gelöscht. Schon verschickte Mitteilungen mit deinem Namen löscht der Server bei der ersten neuen Mitteilung
+      nach sieben Tagen.</p>
+    <p>Wer Mitteilungen einschaltet, für den speichert die App die Adresse seines Geräts beim Push-Dienst des
+      Browsers. Darüber gehen die Mitteilungen verschlüsselt.</p>
+  </section>
+
+  <section class="einrichten">
+    <h2>Standort teilen</h2>
+    <p>Nur, wenn du es einschaltest. Gespeichert wird immer nur dein letzter Standort, kein Verlauf. Sehen kann ihn,
+      wer dich eingeladen hat. Schaltest du es aus, wird er auf dem Server gelöscht. Nach sieben Tagen ohne neuen
+      Standort zeigt die App den alten nicht mehr.</p>
+  </section>
+
+  <section class="einrichten" id="google-kalender">
+    <h2>Google Kalender teilen</h2>
+    <p>Nur, wenn du es einschaltest und bei Google zustimmst.</p>
+    <p><strong>Was die App abruft:</strong> nur, wann dein Hauptkalender belegt ist, für die nächsten neun Wochen
+      (Google nennt das Recht „calendar.freebusy“). Titel, Orte, Gäste und Beschreibungen bekommt sie nicht, und
+      ändern kann sie nichts.</p>
+    <p><strong>Wofür:</strong> damit, wer dich eingeladen hat, sieht, wann du Zeit hast. Nur diese Person und du
+      bekommen die Zeiten zu sehen. Sie werden für nichts anderes benutzt, an niemanden weitergegeben und nicht zum
+      Trainieren von KI verwendet.</p>
+    <p><strong>Was gespeichert wird:</strong> die belegten Zeiten und die Freigabe von Google, mit der der Server alle
+      fünf Minuten neu nachfragt. Neue Zeiten ersetzen die alten.</p>
+    <p><strong>Aufhören:</strong> in der App unter „Einstellungen“. Zeiten und Freigabe werden dann auf dem Server
+      gelöscht, und die Freigabe wird bei Google zurückgegeben. Dasselbe passiert, wenn du den Plan verlässt. Du
+      kannst sie auch direkt bei Google beenden:
+      <a href="https://myaccount.google.com/connections" rel="noopener">Verbindungen deines Google-Kontos</a>.</p>
+    <p>Die App hält sich bei Daten aus Google-Diensten an die
+      <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services
+      User Data Policy</a>, auch an die Regeln zur eingeschränkten Nutzung („Limited Use“).</p>
+  </section>
+
+  <section class="einrichten">
+    <h2>Welche Dienste beteiligt sind</h2>
+    <p>Diese Dienste sehen technisch bedingt deine IP-Adresse, wenn die App sie aufruft:</p>
+    <ul>
+      <li>GitHub Pages liefert die App aus.</li>
+      <li>Supabase speichert den gemeinsamen Plan, auf Servern in Irland.</li>
+      <li>OpenStreetMap liefert die Karte und sucht Adressen, die du eintippst.</li>
+      <li>Google, wenn du deinen Kalender teilst.</li>
+    </ul>
+  </section>
+
+  <section class="einrichten">
+    <h2>Fragen oder alles löschen</h2>
+    <p>Sag Tobi Bescheid, der dich eingeladen hat. Oder schreib auf
+      <a href="https://github.com/Finanzdienste/Freizeit/issues" rel="noopener">GitHub</a>, aber ohne Privates, das
+      ist öffentlich.</p>
+    <p><a href="./">Zur App</a></p>
+  </section>
+
+  <section class="einrichten" lang="en">
+    <h2>In short, in English</h2>
+    <p>Freizeit is a private, non-commercial app. If you choose to share your Google Calendar, it reads only the
+      free/busy times of your primary calendar (scope calendar.freebusy), never titles or details. These times are
+      shown only to you and the person who invited you, stored on Supabase in Ireland, and not passed on or used for
+      anything else. Turn sharing off in the app and the times and the access token are deleted and the access is
+      revoked. The app’s use of information received from Google APIs adheres to the Google API Services User Data
+      Policy, including the Limited Use requirements.</p>
+  </section>
+</main>
+</body>
+</html>

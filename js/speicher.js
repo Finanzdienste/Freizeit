@@ -74,7 +74,8 @@ const LEER = () => ({
   // stand: { rolle, personen: [], bock: [] }, gastgeber (Name), abgeholt,
   // raus: '' | 'weg' | 'aufgeloest' | 'schluessel', teilt: der eigene
   // Standort für den Gastgeber (standort-teilen.js) – fehlt, wenn dieses
-  // Gerät nichts teilt }
+  // Gerät nichts teilt, kalenderAus: true, solange der Server noch nicht
+  // weiß, dass man den Kalender nicht mehr teilt (kalender-teilen.js) }
   gemeinsam: null,
   // Was noch zum Server muss: [{ eintrag, bock, daten }], in dieser Reihenfolge
   warteschlange: [],

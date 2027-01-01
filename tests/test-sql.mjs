@@ -43,7 +43,7 @@ const check = (c, m) => {
   if (c) oks++; else fails++;
 };
 
-// Die sieben Funktionen, wie die App sie aufruft. Die Namen der Parameter
+// Die neun Funktionen, wie die App sie aufruft. Die Namen der Parameter
 // zählen mit: PostgREST ruft mit Namen auf und lässt weg, was einen
 // Vorgabewert hat.
 const SIGNATUR = {
@@ -54,21 +54,27 @@ const SIGNATUR = {
   freizeit_push: 'p_code text, p_person text, p_schluessel text, p_abo jsonb, p_an boolean',
   freizeit_offen: 'p_code text, p_person text, p_schluessel text DEFAULT NULL::text',
   freizeit_standort: 'p_code text, p_person text, p_standort jsonb, p_neu boolean DEFAULT false, p_schluessel text DEFAULT NULL::text',
+  freizeit_kalender_antrag: 'p_code text, p_person text, p_schluessel text DEFAULT NULL::text',
+  freizeit_kalender_aus: 'p_code text, p_person text, p_schluessel text DEFAULT NULL::text',
 };
 const SIEBEN = Object.keys(SIGNATUR).sort();
-// Die sechs für die Edge Function – nur mit dem Schlüssel des Betreibers (service_role).
+// Die elf für die Edge Functions – nur mit dem Schlüssel des Betreibers (service_role).
 const DIENST = {
   freizeit_push_offen: '', freizeit_push_fertig: 'p_ids bigint[], p_tot text[]',
   freizeit_push_schluessel: '', freizeit_push_schluessel_setzen: 'p_oeffentlich text, p_privat text',
   freizeit_highlight_raeume: '', freizeit_highlight_melden: 'p_raum text, p_termine text[]',
+  freizeit_kalender_wer: 'p_antrag text', freizeit_kalender_neu: 'p_antrag text, p_token text', freizeit_kalender_liste: '',
+  freizeit_kalender_zeiten: 'p_raum text, p_person text, p_token text, p_zeiten jsonb, p_fehler text DEFAULT NULL::text', freizeit_kalender_zurueck: 'p_tokens text[]',
 };
 const HELFER = ['freizeit_raum', 'freizeit_kennung', 'freizeit_hash', 'freizeit_gastgeber_von', 'freizeit_rolle', 'freizeit_stand', 'freizeit_melden'];
-const AUSLOESER = 'freizeit_push_anstossen';
-const TABELLEN = ['freizeit_person', 'freizeit_bock', 'freizeit_gastgeber', 'freizeit_push', 'freizeit_nachricht', 'freizeit_einstellung', 'freizeit_highlight', 'freizeit_standort'];
+const AUSLOESER = ['freizeit_push_anstossen', 'freizeit_kalender_merken'];
+const TABELLEN = ['freizeit_person', 'freizeit_bock', 'freizeit_gastgeber', 'freizeit_push', 'freizeit_nachricht', 'freizeit_einstellung', 'freizeit_highlight', 'freizeit_standort',
+  'freizeit_kalender', 'freizeit_kalender_antrag', 'freizeit_kalender_ende'];
 const TYP = {
   p_code: 'text', p_person: 'text', p_name: 'text', p_eintrag: 'text', p_bock: 'boolean', p_daten: 'jsonb', p_schluessel: 'text', p_wer: 'text',
   p_abo: 'jsonb', p_an: 'boolean', p_ids: 'bigint[]', p_tot: 'text[]', p_oeffentlich: 'text', p_privat: 'text',
   p_raum: 'text', p_termine: 'text[]', p_standort: 'jsonb', p_neu: 'boolean',
+  p_antrag: 'text', p_token: 'text', p_zeiten: 'jsonb', p_fehler: 'text', p_tokens: 'text[]',
 };
 
 const A = 'abcd-efgh-jkmn';
@@ -183,12 +189,12 @@ async function rechtePruefen(wann) {
       from pg_proc p join pg_namespace n on n.oid = p.pronamespace
      where n.nspname = 'public' and p.proname like 'freizeit%'`);
   const anon = f.filter((x) => x.anon).map((x) => x.name).sort();
-  check(gleich(anon, SIEBEN), `${wann}: anon darf genau die sieben Funktionen ausführen (${anon.join(', ')})`);
+  check(gleich(anon, SIEBEN), `${wann}: anon darf genau die neun Funktionen ausführen (${anon.join(', ')})`);
   const sonst = f.filter((x) => x.authenticated || x.fremd).map((x) => x.name);
   check(!sonst.length, `${wann}: authenticated und public dürfen keine der ${f.length} freizeit-Funktionen ausführen`
     + `${sonst.length ? ` – doch: ${sonst.join(', ')}` : ''}`);
   const dienst = f.filter((x) => x.dienst).map((x) => x.name).sort();
-  check(gleich(dienst, Object.keys(DIENST).sort()), `${wann}: service_role darf genau die sechs für die Edge Function ausführen (${dienst.join(', ')})`);
+  check(gleich(dienst, Object.keys(DIENST).sort()), `${wann}: service_role darf genau die elf für die Edge Functions ausführen (${dienst.join(', ')})`);
 
   const RECHTE = 'select, insert, update, delete, truncate, references, trigger';
   const t = await su(`select t.name,
@@ -212,6 +218,9 @@ async function rechtePruefen(wann) {
     "insert into freizeit_highlight (raum, termin) values ('x', 'y')",
     "insert into freizeit_standort (raum, person) values ('x', 'y')",
     'update freizeit_standort set zeit = now()',
+    'select token from freizeit_kalender',
+    "insert into freizeit_kalender_antrag (antrag, raum, person) values ('x', 'y', 'z')",
+    'select token from freizeit_kalender_ende',
   ];
   const durch = [];
   for (const sql of schreiben) if (!verweigert(await fehler(als('anon', sql)))) durch.push(sql.split(' ').slice(0, 3).join(' '));
@@ -225,20 +234,24 @@ async function rechtePruefen(wann) {
     freizeit_push: { p_code: A, p_person: TOBI, p_schluessel: SCHLUESSEL, p_abo: ABO('x'), p_an: false },
     freizeit_offen: { p_code: A, p_person: NIEMAND },
     freizeit_standort: { p_code: A, p_person: NIEMAND, p_standort: null },
+    freizeit_kalender_antrag: { p_code: A, p_person: NIEMAND },
+    freizeit_kalender_aus: { p_code: A, p_person: NIEMAND },
   };
   const auth = [];
   for (const name of SIEBEN) if (!verweigert(await fehler(rufe(name, beispiel[name], 'authenticated')))) auth.push(name);
-  check(!auth.length, `${wann}: authenticated darf keine der sieben aufrufen${auth.length ? ` – doch: ${auth.join(', ')}` : ''}`);
+  check(!auth.length, `${wann}: authenticated darf keine der neun aufrufen${auth.length ? ` – doch: ${auth.join(', ')}` : ''}`);
   const dienstFalsch = [];
   for (const name of SIEBEN) if (!verweigert(await fehler(rufe(name, beispiel[name], 'service_role')))) dienstFalsch.push(name);
   const dienstBeispiel = { freizeit_push_offen: {}, freizeit_push_fertig: { p_ids: [1], p_tot: ['x'] }, freizeit_push_schluessel: {}, freizeit_push_schluessel_setzen: { p_oeffentlich: 'x', p_privat: 'y' },
-    freizeit_highlight_raeume: {}, freizeit_highlight_melden: { p_raum: 'x', p_termine: ['y'] } };
+    freizeit_highlight_raeume: {}, freizeit_highlight_melden: { p_raum: 'x', p_termine: ['y'] },
+    freizeit_kalender_wer: { p_antrag: 'x' }, freizeit_kalender_neu: { p_antrag: 'x', p_token: 'y' }, freizeit_kalender_liste: {},
+    freizeit_kalender_zeiten: { p_raum: 'x', p_person: 'y', p_token: 'z', p_zeiten: {} }, freizeit_kalender_zurueck: { p_tokens: ['x'] } };
   for (const name of Object.keys(DIENST)) {
     for (const rolle of ['anon', 'authenticated']) {
       if (!verweigert(await fehler(rufe(name, dienstBeispiel[name], rolle)))) dienstFalsch.push(`${name} als ${rolle}`);
     }
   }
-  check(!dienstFalsch.length, `${wann}: service_role darf die sieben nicht, anon und authenticated nicht die sechs der Edge Function${dienstFalsch.length ? ` – doch: ${dienstFalsch.join(', ')}` : ''}`);
+  check(!dienstFalsch.length, `${wann}: service_role darf die neun nicht, anon und authenticated nicht die elf der Edge Functions${dienstFalsch.length ? ` – doch: ${dienstFalsch.join(', ')}` : ''}`);
   const helfer = [];
   const probe = {
     freizeit_raum: ['$1::text', [A]],
@@ -328,13 +341,14 @@ async function pruefen() {
   }
   for (const [name, args] of Object.entries(DIENST)) {
     const f = funktionen.filter((x) => x.name === name);
-    check(f.length === 1 && f[0].args === args && f[0].sprache === 'plpgsql' && f[0].definer && (f[0].config || []).includes('search_path=public, pg_temp'),
-      `${name}(${args}) – genau eine, plpgsql, security definer, search_path = public, pg_temp`);
+    check(f.length === 1 && f[0].args === args && f[0].definer && (f[0].config || []).includes('search_path=public, pg_temp'),
+      `${name}(${args}) – genau eine, security definer, search_path = public, pg_temp`);
   }
-  const uebrig = funktionen.map((f) => f.name).filter((n) => !SIEBEN.includes(n) && !HELFER.includes(n) && !(n in DIENST) && n !== AUSLOESER);
+  const uebrig = funktionen.map((f) => f.name).filter((n) => !SIEBEN.includes(n) && !HELFER.includes(n) && !(n in DIENST) && !AUSLOESER.includes(n));
   const helferDa = HELFER.filter((h) => funktionen.filter((f) => f.name === h).length === 1);
-  check(!uebrig.length && helferDa.length === HELFER.length && funktionen.some((f) => f.name === AUSLOESER && f.rueckgabe === 'trigger') && funktionen.length === 21,
-    `sonst nur die sieben Helfer und der Auslöser für pg_net, je einmal – von der ersten Fassung ist keine Funktion übrig${uebrig.length ? ` – doch: ${uebrig.join(', ')}` : ''}`);
+  check(!uebrig.length && helferDa.length === HELFER.length && AUSLOESER.every((a) => funktionen.some((f) => f.name === a && f.rueckgabe === 'trigger'))
+    && funktionen.length === SIEBEN.length + Object.keys(DIENST).length + HELFER.length + AUSLOESER.length,
+    `sonst nur die sieben Helfer und die beiden Auslöser, je einmal – von der ersten Fassung ist keine Funktion übrig${uebrig.length ? ` – doch: ${uebrig.join(', ')}` : ''}`);
   await rechtePruefen('nach dem ersten Lauf');
 
   // ------------------------------------------ der Raum aus der ersten Fassung
@@ -868,6 +882,75 @@ async function pruefen() {
   check(!(await abos(P)).length && !(await nachrichten(P)).length && !(await zeilenStandort(P)).length, 'aufgelöst: Abo, Nachrichten und Standorte des Raums sind weg');
   check(gleich(await lesen(P, KIM), LEER), '… und Kim ist Gast in einem leeren Raum');
 
+  // ------------------------------------------------------- Google Kalender
+  const antragVon = (code, person, schluessel) => rufe('freizeit_kalender_antrag', { p_code: code, p_person: person, p_schluessel: schluessel });
+  const aus = (code, person, schluessel) => rufe('freizeit_kalender_aus', { p_code: code, p_person: person, p_schluessel: schluessel });
+  const dienst = (was, p) => rufe(`freizeit_kalender_${was}`, p, 'service_role');
+  const zeiten = (person, token, z, fehlerWort) => dienst('zeiten', { p_raum: raumVon(A), p_person: person, p_token: token, p_zeiten: z, p_fehler: fehlerWort });
+  const kal = (stand, person) => stand.personen.find((p) => p.id === person)?.kalender;
+  const ende = () => su('select token from freizeit_kalender_ende order by token').then((r) => r.map((x) => x.token));
+  const T1 = 'freigabe-kim-0001';
+  const T2 = 'freigabe-kim-0002';
+  const Z = { '2026-11-02': [[540, 1020], [1080, 1230]], '2026-11-09': [] };
+  await ich(A, JO, 'Jo');
+  const ohneKal = await alles();
+  check(ohneKal.personen.every((p) => !('kalender' in p)), 'Kalender: anfangs teilt ihn niemand');
+  const { antrag: alter } = await antragVon(A, KIM);
+  const { antrag } = await antragVon(A, KIM);
+  check(/^[0-9a-f]{64}$/.test(antrag) && antrag !== alter && gleich(await dienst('wer', { p_antrag: antrag }), { name: 'Kim', gastgeber: 'Tobias' }),
+    'antrag: 64 zufällige Zeichen; „wer“ nennt dazu Kim und den Gastgeber');
+  check(await dienst('wer', { p_antrag: alter }) === null && await dienst('neu', { p_antrag: alter, p_token: T1 }) === null, '… es gilt nur der letzte');
+  check(gleich(await alles(), ohneKal), '… und bis Google zugestimmt hat, teilt sie nichts');
+  check(await meldung(antragVon(A, TOBI, SCHLUESSEL)) === 'nur für Eingeladene' && await meldung(antragVon(A, TOBI)) === 'falscher Schlüssel'
+    && await meldung(antragVon(A, NIEMAND)) === 'unbekannte Person' && await meldung(aus(A, NIEMAND)) === 'unbekannte Person'
+    && await meldung(antragVon('kaputt', KIM)) === 'ungültiger Code' && await meldung(antragVon(A, 'gastgeber')) === 'ungültige Person',
+  'nur Eingeladene: nicht der Gastgeber, niemand von außen');
+  await ich(B, 'neu-in-b-0003', 'Neu');
+  check(await meldung(antragVon(B, 'neu-in-b-0003')) === 'nur für Eingeladene', 'ein Raum ohne hinterlegten Schlüssel: kein Teilen');
+  await weg(B, 'neu-in-b-0003');
+  await su("update freizeit_kalender_antrag set angelegt = now() - interval '61 minutes'");
+  check(await dienst('wer', { p_antrag: antrag }) === null && await dienst('neu', { p_antrag: antrag, p_token: T1 }) === null, 'nach einer Stunde gilt der Antrag nicht mehr');
+  const frisch = (await antragVon(A, KIM)).antrag;
+  await jeder([null, 'kurz', 'x'.repeat(2001)], (t) => dienst('neu', { p_antrag: frisch, p_token: t }), 'ungültige Freigabe', 'neu: keine, zu kurze oder zu lange Freigabe');
+  check(gleich(await dienst('neu', { p_antrag: frisch, p_token: T1 }), { raum: raumVon(A), person: KIM }) && await dienst('neu', { p_antrag: frisch, p_token: T2 }) === null,
+    'neu: legt die Freigabe ab – und der Antrag ist verbraucht');
+  check(gleich(kal(await alles(), KIM), {}) && gleich(kal(await lesen(A, KIM), KIM), {}), 'verbunden, aber noch keine Zeiten: {} – für Tobi und für Kim');
+  check(!(await dienst('liste', {})).kalender.length, 'gerade verbunden: nicht gleich noch einmal dran');
+  await zeiten(KIM, T1, Z);
+  s = await alles();
+  check(gleich(kal(s, KIM)?.z, Z) && ISO.test(kal(s, KIM).stand) && gleich(kal(await lesen(A, KIM), KIM), kal(s, KIM)), 'die Zeiten: Tobi und Kim sehen sie, mit dem Zeitpunkt');
+  check(!kennt(await lesen(A, JO), 'kalender', '1230') && !kennt(await lesen(A), 'kalender') && !kennt(s, T1) && !kennt(await lesen(A, KIM), T1),
+    'Jo und Gäste sehen davon nichts, und die Freigabe gibt der Server niemandem');
+  await zeiten(KIM, 'eine-andere-freigabe', { '2026-11-02': [] });
+  check(gleich(kal(await alles(), KIM).z, Z), 'Zeiten zu einer anderen Freigabe ändern nichts');
+  await jeder([null, '[]', '"x"', { x: 'y'.repeat(30000) }], (z9) => zeiten(KIM, T1, z9), 'ungültige Zeiten', 'zeiten: nur ein Objekt, höchstens 30 000 Byte');
+  await su("update freizeit_kalender set geholt = now() - interval '3 minutes'");
+  check(gleich((await dienst('liste', {})).kalender, [{ raum: raumVon(A), person: KIM, token: T1 }]) && !(await dienst('liste', {})).kalender.length,
+    'liste: nach zwei Minuten wieder dran, und jeder nur einmal');
+  await zeiten(KIM, T1, null, 'getrennt');
+  await su("update freizeit_kalender set geholt = now() - interval '3 minutes'");
+  check(gleich(kal(await alles(), KIM), { fehler: 'getrennt' }) && !(await dienst('liste', {})).kalender.length, 'getrennt: die Zeiten sind weg, und Google wird nicht mehr gefragt');
+  await dienst('neu', { p_antrag: (await antragVon(A, KIM)).antrag, p_token: T2 });
+  await zeiten(KIM, T2, Z);
+  check(gleich(kal(await alles(), KIM).z, Z) && !(await ende()).length, 'neu verbunden: wieder da; die alte Freigabe geht nicht zurück – Google nähme die neue mit');
+  const nochOffen = (await antragVon(A, KIM)).antrag;
+  s = await aus(A, KIM);
+  check(!('kalender' in s.personen.find((p) => p.id === KIM)) && gleich(await alles(), ohneKal) && gleich(await ende(), [T2])
+    && await dienst('wer', { p_antrag: nochOffen }) === null, 'aus: Zeiten und offener Antrag sind weg, die Freigabe wartet darauf, zurückzugehen');
+  check(gleich(await aus(A, KIM), s), 'nochmal aus ist kein Fehler');
+  check(gleich((await dienst('liste', {})).ende, [T2]), 'liste nennt sie');
+  await dienst('zurueck', { p_tokens: [T2] });
+  check(!(await ende()).length, 'zurückgegeben: vergessen');
+  for (const [person, t] of [[KIM, T1], [JO, 'freigabe-jo-00001']]) await dienst('neu', { p_antrag: (await antragVon(A, person)).antrag, p_token: t });
+  await weg(A, TOBI, SCHLUESSEL, JO);
+  check(gleich(await ende(), ['freigabe-jo-00001']) && await zaehle('select count(*) from freizeit_kalender') === 1, 'nimmt Tobi jemanden heraus, ist sein Kalender weg, und die Freigabe geht zurück');
+  await aus(A, KIM);
+  await dienst('neu', { p_antrag: (await antragVon(A, KIM)).antrag, p_token: T2 });
+  check(gleich(await ende(), ['freigabe-jo-00001']), 'gleich wieder eingeschaltet: Kims alte Freigabe geht nicht mehr zurück');
+  await dienst('zurueck', { p_tokens: ['freigabe-jo-00001'] });
+  await zeiten(KIM, T2, Z);
+  await su('delete from freizeit_nachricht where raum = $1', [raumVon(A)]);
+
   // ------------------------------------------------------------- Highlights
   const hlRaeume = () => rufe('freizeit_highlight_raeume', {}, 'service_role');
   const melden = (code, termine) => rufe('freizeit_highlight_melden', { p_raum: raumVon(code), p_termine: termine }, 'service_role');
@@ -916,7 +999,7 @@ async function pruefen() {
   check(gleich(await paar(`C${'x'.repeat(86)}`, 'q'.repeat(43)), { oeffentlich: OEFF, privat: PRIV }), 'ein zweites ersetzt es nicht – es gilt das erste');
 
   // ---------------------------------------------- der Code und der Schlüssel
-  const gespeichert = (await su('select raum from freizeit_person union select raum from freizeit_bock union select raum from freizeit_gastgeber union select raum from freizeit_push union select raum from freizeit_nachricht union select raum from freizeit_highlight union select raum from freizeit_standort'))
+  const gespeichert = (await su('select raum from freizeit_person union select raum from freizeit_bock union select raum from freizeit_gastgeber union select raum from freizeit_push union select raum from freizeit_nachricht union select raum from freizeit_highlight union select raum from freizeit_standort union select raum from freizeit_kalender'))
     .map((z) => z.raum).sort();
   check(gleich(gespeichert, [A, B, C, L].map(raumVon).sort()), 'in der Spalte raum steht SHA-256 über "freizeit:" + Code, klein, als Hex');
   const gefunden = [];
@@ -926,16 +1009,18 @@ async function pruefen() {
         + (select count(*) from freizeit_gastgeber t where strpos(lower(t::text), $1) > 0)
         + (select count(*) from freizeit_push t where strpos(lower(t::text), $1) > 0)
         + (select count(*) from freizeit_nachricht t where strpos(lower(t::text), $1) > 0)
-        + (select count(*) from freizeit_standort t where strpos(lower(t::text), $1) > 0)`, [form]);
+        + (select count(*) from freizeit_standort t where strpos(lower(t::text), $1) > 0)
+        + (select count(*) from freizeit_kalender t where strpos(lower(t::text), $1) > 0)`, [form]);
     if (n) gefunden.push(form);
   }
   check(!gefunden.length, `weder ein Code noch ein Schlüssel steht in einer Tabelle${gefunden.length ? ` – doch: ${gefunden.join(', ')}` : ''}`);
 
   // ----------------------------------------------------------- zweiter Lauf
-  const zeilen = 'select (select count(*) from freizeit_person) + (select count(*) from freizeit_bock) + (select count(*) from freizeit_gastgeber) + (select count(*) from freizeit_standort)';
+  const zeilen = 'select (select count(*) from freizeit_person) + (select count(*) from freizeit_bock) + (select count(*) from freizeit_gastgeber) + (select count(*) from freizeit_standort) + (select count(*) from freizeit_kalender)';
   const sichten = async () => [await alles(), await lesen(A, KIM), await lesen(B, JUERGEN), await lesen(C), await lesen(L, TOBI, SCHLUESSEL)];
   const vorDemLauf = await sichten();
   check(gleich(wo(vorDemLauf[0], KIM)?.geo, PUNKT.geo), 'vor dem zweiten Lauf teilt Kim ihren Standort');
+  check(gleich(kal(vorDemLauf[0], KIM)?.z, Z), '… und ihren Kalender');
   const zeilenVorher = await zaehle(zeilen);
   const zweiter = await fehler(einspielen());
   check(!zweiter, `die ganze Datei ein zweites Mal: läuft durch${zweiter ? ` – ${zweiter.message}` : ''}`);

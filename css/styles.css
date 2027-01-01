@@ -796,6 +796,9 @@ textarea.eingabe { resize: vertical; font: inherit; font-size: 16px; }
 .person-zeile > summary::after { order: 2; }
 .person-zeile > summary .person-zuletzt { order: 3; flex-basis: 100%; }
 .person-zeile .aktionen { margin-top: 6px; }
+.kalender-tage { list-style: none; margin: 8px 0 6px; padding: 0; font-size: 14px; }
+.kalender-tage li { display: flex; gap: 10px; padding: 3px 0; }
+.kalender-tage b { flex: 0 0 4.6em; font-weight: 600; }
 .person-liste { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
 .person-liste .person-eintrag {
   display: grid; grid-template-columns: 5.4rem 1fr auto; gap: 8px; align-items: baseline; width: 100%;

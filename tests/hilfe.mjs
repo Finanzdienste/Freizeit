@@ -16,6 +16,7 @@
  *   - check() mit der Ausgabe, die tests/lauf.mjs zählt.
  */
 import { chromium } from 'playwright';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -32,6 +33,7 @@ export const SCHLUESSEL = 'freizeit.stand.v1';
 export const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';
 const SUPABASE = 'https://vjyohppohmvhhxgwouti.supabase.co/rest/v1/rpc/*';
 const FUNKTION = 'https://vjyohppohmvhhxgwouti.supabase.co/functions/v1/freizeit-push';
+const KALENDER = /^https:\/\/vjyohppohmvhhxgwouti\.supabase\.co\/functions\/v1\/freizeit-kalender(\?|$)/;
 // 1×1 durchsichtig – statt Kacheln von tile.openstreetmap.org
 const LEERES_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
 
@@ -227,7 +229,11 @@ export function testNatur(mehr = {}) {
  * und gemeldet (wann der Gastgeber das zuletzt erfuhr). Die Uhr des Servers ist
  * `jetzt()` – ein Test stellt sie, damit sie zur festen Uhr der App passt;
  * `ohneOffen = true` spielt einen Server, der freizeit_offen noch nicht kennt,
- * `ohneStandort = true` einen ohne freizeit_standort.
+ * `ohneStandort = true` einen ohne freizeit_standort, `ohneKalender = true`
+ * einen ohne freizeit_kalender_antrag und freizeit_kalender_aus.
+ * Google Kalender: `antraege` sind die offenen (Antrag → { r, x }), `google(code)`
+ * ist, was die Edge Function beim Verbinden von Google bekäme – { z } je Montag
+ * oder { fehler } mit ihrem Satz.
  * `offline = true` lässt jede Anfrage scheitern wie ohne Netz,
  * `langsam.<Funktion> = 500` beantwortet eine erst nach 500 ms.
  */
@@ -289,7 +295,7 @@ export function fakeServer() {
   const aufrufe = [];
   // Der öffentliche VAPID-Schlüssel, den die Edge Function herausgibt (65 Byte base64url).
   const s = {
-    offline: false, ohneOffen: false, ohneStandort: false, langsam: {}, aufrufe, raeume, vapid: `B${'A'.repeat(86)}`, jetzt: () => new Date().toISOString(),
+    offline: false, ohneOffen: false, ohneStandort: false, ohneKalender: false, antraege: new Map(), google: () => ({ z: {} }), langsam: {}, aufrufe, raeume, vapid: `B${'A'.repeat(86)}`, jetzt: () => new Date().toISOString(),
   };
   const melden = (r, art, person, daten = null) => {
     if (!r || !r.push || !r.push.size) return;
@@ -309,6 +315,7 @@ export function fakeServer() {
     if (!x.standort || (wer !== 'gastgeber' && x.id !== person)) return {};
     return { standort: x.standort.zeit && Date.parse(s.jetzt()) - Date.parse(x.standort.zeit) < 604800000 ? { ...x.standort } : {} };
   };
+  const kalender = (x, person, wer) => (x.kalender && (wer === 'gastgeber' || x.id === person) ? { kalender: x.kalender } : {});
   const stand = (r, person, wer) => {
     if (!r) return { rolle: wer, personen: [], bock: [] };
     const g = gastgeberVon(r);
@@ -318,7 +325,7 @@ export function fakeServer() {
       rolle: wer,
       personen: r.personen.filter((x) => sichtbar(x.id))
         .map((x) => ({
-          id: kennung(x.id), name: x.name, ...(wer === 'gastgeber' && x.zuletzt ? { zuletzt: x.zuletzt } : {}), ...standort(x, person, wer),
+          id: kennung(x.id), name: x.name, ...(wer === 'gastgeber' && x.zuletzt ? { zuletzt: x.zuletzt } : {}), ...standort(x, person, wer), ...kalender(x, person, wer),
         })),
       bock: wer === 'gast' ? [] : [...r.bock.values()].filter((b) => sichtbar(b.person))
         .sort((a, b) => a.geaendert.localeCompare(b.geaendert)).map((b) => ({ ...b, person: kennung(b.person) })),
@@ -332,6 +339,22 @@ export function fakeServer() {
 
   s.route = async (route) => {
     if (s.offline) return route.abort('internetdisconnected');
+    if (KALENDER.test(route.request().url())) {
+      const kopf = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' };
+      const gibt = (status, body) => route.fulfill({ status, contentType: 'application/json', headers: kopf, body: JSON.stringify(body) });
+      if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: kopf });
+      const p = route.request().method() === 'GET' ? { antrag: new URL(route.request().url()).searchParams.get('antrag') } : route.request().postDataJSON();
+      aufrufe.push({ name: 'freizeit-kalender', methode: route.request().method(), p });
+      const a = s.antraege.get(p.antrag);
+      if (!a) return gibt(400, { fehler: 'Diesen Antrag gibt es nicht mehr.' });
+      const wer = { name: a.x.name, gastgeber: a.r.personen.find((y) => y.id === gastgeberVon(a.r)).name };
+      if (route.request().method() === 'GET') return gibt(200, wer);
+      const g = s.google(p.code);
+      if (g.fehler) return gibt(400, { fehler: g.fehler });
+      s.antraege.delete(p.antrag);
+      a.x.kalender = { z: g.z, stand: s.jetzt() };
+      return gibt(200, { ok: true, ...wer });
+    }
     if (!route.request().url().includes('/rpc/')) {
       // Die Edge Function: GET gibt den öffentlichen Schlüssel, POST stößt die Zustellung an.
       aufrufe.push({ name: 'freizeit-push', methode: route.request().method() });
@@ -439,6 +462,20 @@ export function fakeServer() {
         }
         return antwort(200, stand(r, p.p_person, wer));
       }
+      if (['freizeit_kalender_antrag', 'freizeit_kalender_aus'].includes(name) && !s.ohneKalender) {
+        const wer = rolle(r, p.p_person, schluessel);
+        if (wer === 'gast') return fehler('unbekannte Person');
+        const x = r.personen.find((y) => y.id === p.p_person);
+        for (const [k, a] of s.antraege) if (a.x === x) s.antraege.delete(k);
+        if (name === 'freizeit_kalender_aus') {
+          delete x.kalender;
+          return antwort(200, stand(r, p.p_person, wer));
+        }
+        if (wer === 'gastgeber' || !r.gastgeber) return fehler('nur für Eingeladene');
+        const antrag = String(aufrufe.length).padStart(64, 'a');
+        s.antraege.set(antrag, { r, x });
+        return antwort(200, { antrag });
+      }
       if (name === 'freizeit_push') {
         const abo = p.p_abo;
         if (!abo || typeof abo !== 'object' || typeof abo.endpoint !== 'string' || !/^https:\/\/\S{8,}$/.test(abo.endpoint)
@@ -480,11 +517,12 @@ export function fakeServer() {
  * @param {string} [o.push]           Push-Attrappe statt des Browsers: 'granted' | 'denied' | 'default'
  *                                    (die Antwort auf die Erlaubnisfrage) oder 'keins' (ein Browser ohne
  *                                    Push); ohne Angabe bleibt der Browser, wie er ist
+ * @param {string} [o.google]         Client-ID für „Kalender teilen“ (js/config.js); '' = nicht eingerichtet
  * @param {boolean} [o.touch]         ein Gerät mit Touch (Wischen im Programm)
  */
 export async function oeffne({
   tag = MO, zeit = '10:00', programm = testProgramm(), ideen = testIdeen(), filme = testFilme(), natur = testNatur(), ortsbilder = null, stand = null, server = fakeServer(), ua = '', hash = '',
-  viewport = { width: 390, height: 844 }, browser: geteilt = null, scale = 1, push = '', touch = false,
+  viewport = { width: 390, height: 844 }, browser: geteilt = null, scale = 1, push = '', touch = false, google = '',
 } = {}) {
   const browser = geteilt || await starteBrowser();
   // Ohne Service Worker: Er würde die umgeleiteten Daten am Test vorbei holen.
@@ -521,6 +559,11 @@ export async function oeffne({
     : route.fulfill({ status: 200, contentType: 'image/png', body: LEERES_PNG })));
   await ctx.route(SUPABASE, (route) => server.route(route));
   await ctx.route(FUNKTION, (route) => server.route(route));
+  await ctx.route(KALENDER, (route) => server.route(route));
+  await ctx.route('**/js/config.js', async (route) => {
+    const text = readFileSync(path.join(ROOT, 'js', 'config.js'), 'utf8').replace(/GOOGLE = \{ kunde: '[^']*' \}/, () => `GOOGLE = { kunde: '${google}' }`);
+    return route.fulfill({ status: 200, contentType: 'text/javascript', body: text });
+  });
   await ctx.route('https://tile.openstreetmap.org/**', (route) => route.fulfill({ status: 200, contentType: 'image/png', headers: { 'access-control-allow-origin': '*' }, body: LEERES_PNG }));
   const page = await ctx.newPage();
   const fehler = [];

@@ -26,7 +26,9 @@
  * App wie bisher.
  *
  * Wer eingeladen ist, kann dem Gastgeber auch seinen Standort teilen
- * (standort-teilen.js). Er geht hier beim Abgleich mit raus.
+ * (standort-teilen.js). Er geht hier beim Abgleich mit raus. Teilt man seinen
+ * Google Kalender (kalender-teilen.js), holt der Server die Zeiten selbst;
+ * hier geht nur das Ausschalten mit.
  *
  * Fliegt man aus dem Plan (der Gastgeber nimmt einen heraus oder löst ihn
  * auf, oder auf diesem Gerät fehlt sein Schlüssel), merkt sich der Plan das
@@ -134,6 +136,8 @@ let offenMelden = false;
 let offenFehlt = false;
 // Dasselbe für freizeit_standort: Fehlt sie dem Server, bleibt der Standort bis zum nächsten Laden liegen.
 let standortFehlt = false;
+// Und für freizeit_kalender_aus.
+let kalenderFehlt = false;
 /** Die App wurde geöffnet oder man ist in sie zurückgekommen – nicht beim Abgleich jede Minute. */
 export function geoeffnet() {
   offenMelden = true;
@@ -311,6 +315,33 @@ async function standortSenden(g, abgelehnt) {
   }
 }
 
+/** Den Google Kalender verbinden (kalender-teilen.js): der Antrag, mit dem es zu Google geht. */
+export async function kalenderAntrag() {
+  const g = aktuell().gemeinsam;
+  if (!g || g.raus) throw new ServerFehler('Kein gemeinsamer Plan.');
+  const a = await rpc('freizeit_kalender_antrag', ichImPlan(g));
+  if (!a || typeof a.antrag !== 'string') throw new ServerFehler('Das hat nicht geklappt – bitte noch einmal.');
+  delete g.kalenderAus;
+  speichern();
+  return a.antrag;
+}
+
+/** Ist das Teilen des Kalenders ausgeschaltet, sagt es der Abgleich hier dem Server. Zurück: der neue Stand oder null; ohne Netz wirft es, und es bleibt offen. */
+async function kalenderAusSenden(g, abgelehnt) {
+  if (!g.kalenderAus || kalenderFehlt) return null;
+  try {
+    const s = normal(await rpc('freizeit_kalender_aus', ichImPlan(g)));
+    delete g.kalenderAus;
+    speichern();
+    return s;
+  } catch (e) {
+    if (!(e instanceof ServerFehler)) throw e;
+    if (e.einrichtung) kalenderFehlt = true;
+    else if (!istFehler(e, 'unbekannte Person')) abgelehnt.push(`Dein Kalender wird noch geteilt: ${e.message}`);
+    return null;
+  }
+}
+
 async function einmalAbgleichen() {
   const st = aktuell();
   const g = st.gemeinsam;
@@ -342,6 +373,8 @@ async function einmalAbgleichen() {
     if (st.gemeinsam !== g) return;
     let s = await standortSenden(g, abgelehnt);
     if (st.gemeinsam !== g) return;
+    s = await kalenderAusSenden(g, abgelehnt) || s;
+    if (st.gemeinsam !== g) return;
     if (offenMelden && !offenFehlt) {
       // Schon vor dem Aufruf zurückgesetzt: Wer zurückkommt, während die Meldung noch unterwegs ist, wird eigens gemeldet.
       offenMelden = false;
@@ -358,10 +391,11 @@ async function einmalAbgleichen() {
     if (!s) s = normal(await rpc('freizeit_lesen', ichImPlan(g)));
     if (s.rolle === 'gast') {
       // Herausgenommen oder aufgelöst. Die Haken der anderen sind dann nicht mehr zu sehen.
-      // Auch das Teilen des Standorts ist damit vorbei – wer wieder beitritt, schaltet es neu ein.
+      // Auch das Teilen von Standort und Kalender ist damit vorbei – wer wieder beitritt, schaltet es neu ein.
       g.raus = s.personen.length ? 'weg' : 'aufgeloest';
       g.stand = s;
       delete g.teilt;
+      delete g.kalenderAus;
     } else {
       if (s.rolle === 'gastgeber' && !g.schluessel) {
         // Ein Plan aus der ersten Fassung (ohne Schlüssel), den man selbst
@@ -542,6 +576,27 @@ export function standorte() {
     const da = punktOk(geo) && Date.now() - Date.parse(zeit) < HOECHSTALTER;
     return { id: p.id, name: p.name, nr: person(p.id).nr, ...(da ? { geo, genau: Number(genau) || 0, zeit } : {}) };
   }).sort((a, b) => (b.zeit || '').localeCompare(a.zeit || ''));
+}
+
+/** Älter zeigt die App keine Kalenderzeiten: Dann stockt beim Server etwas, und „hat Zeit“ wäre geraten. */
+const KALENDER_ALTER = 24 * 60 * 60 * 1000;
+
+/**
+ * Wer dem Gastgeber seinen Google Kalender teilt – { quelle (zum
+ * Zwischenspeichern), liste: [{ id, name, nr, stand, getrennt, z }] }; z sind
+ * die belegten Blöcke je Montag oder null, wenn es keine frischen gibt.
+ */
+export function kalenderLeute() {
+  const g = aktuell().gemeinsam;
+  if (!g || g.raus || rolle() !== 'gastgeber') return { quelle: null, liste: [] };
+  return {
+    quelle: g.stand,
+    liste: g.stand.personen.filter((p) => p.id !== g.ich.id && p.kalender).map((p) => {
+      const { z, stand, fehler } = p.kalender;
+      const frisch = z && typeof z === 'object' && Date.now() - Date.parse(stand) < KALENDER_ALTER;
+      return { id: p.id, name: p.name, nr: person(p.id).nr, stand: stand || '', getrennt: Boolean(fehler), z: frisch ? z : null };
+    }),
+  };
 }
 
 /** Die Zeiten-Haken des Gastgebers – { quelle (zum Zwischenspeichern), liste }. */

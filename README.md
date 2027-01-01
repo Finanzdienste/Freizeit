@@ -19,7 +19,7 @@ Vier Reiter unten – welche davon dort stehen, wählt man unter Einstellungen �
 | **Programm** | Drei Ansichten, der gewählte Tag gilt in allen; blättern mit ‹ ›, „Heute“ oder Wischen. **Tag** (Vorgabe) – oben die Tagesleiste (die sieben Tage der Woche mit der Zahl der Termine und Punkten, wer Bock hat; ein Tipp wählt den Tag), dann Wetter, Feiertag, Tipp und 21:30-Hinweis, „Deine Zeit“ (Zeitstreifen 7–24 Uhr: belegt schraffiert, Haken als Marker), Eingeplantes und alle Termine nach Tageszeit (Den ganzen Tag, Vormittag, Nachmittag, Abend), zuletzt „Läuft heute“; **Woche** – eine Karte je Tag mit Wetter, kleinem Zeitstreifen, Zahl der Termine, Haken, Eingeplantem und Konzerten der eigenen Künstler, dem Tipp; dazu „Diese Woche“ (Highlights, Gut zu wissen), „Läuft diese Woche“ und die Hinweise; **Monat** – das Blatt mit Zahlen, Bock-Punkten, ♫ und Feiertagen, ein Tipp wählt den Tag (darunter seine Karte), ein zweiter öffnet ihn; dazu die Konzerte der eigenen Künstler im Monat. Vergangenes steht nirgends: Es geht ab heute los, und heute fehlt, was schon zu Ende ist. Nach dem Ende des Programms nur noch Konzerte der eigenen Künstler und Eingeplantes. Ganz unten, in allen drei Ansichten: **Was immer geht** – alles ohne Termin: Eingeplantes, „Wollen wir mal“ (Ideen mit Bock), „Tut dir gut“, eigene Ideen, der Katalog nach Kategorien, jede Idee zum Abhaken („Gemacht“); mit eigenem Filter (Wirkung, Rahmen, nur Neues) |
 | **Karte** | OpenStreetMap, ein Marker je Ort (nahe zu Haufen zusammengefasst), oben der Zeitraum (Heute bis Alles) und derselbe Filter wie im Programm, dazu „Nur mit Bock“ und „Orte aus Ideen zeigen“. Der Knopf **Natur** blendet Wälder, Heiden, Moore und Gewässer bis etwa eine Stunde entfernt ein und aus. Beim Gastgeber auch, wer ihm seinen Standort teilt |
 | **Wir** | Der gemeinsame Plan: oben die Leute, eine Zeile Stand und – beim Gastgeber – „Einladen“. Beim Gastgeber „Wo sie sind“ (nur, wer seinen Standort teilt) und der Überblick: Zusammen, Wollen mit dir, Ohne dich, Pro Person, Deine Haken. Bei den Eingeladenen: Du und Tobi, Tobi hat Bock auf, Deine Haken. Leere Abschnitte stehen nicht da. Ohne Plan die eigene Bock-Liste und der Weg in einen Plan |
-| **Einstellungen** | Der Reiter ganz rechts, immer da (Adresse `#einstellungen`): **Reiter unten** (Programm, Karte, Wir je an oder aus), **Darstellung** (Automatisch, Hell, Dunkel – für dieses Gerät), **Mein Standort**, **Standort teilen** (nur Eingeladene), **Mitteilungen** (nur der Gastgeber), **Gemeinsamer Plan** (Abgleich, Name ändern, Weiteres Gerät, So geht's, Verlassen bzw. Auflösen), **Bildschirmzeit** (nur, wenn Tobis Widget verbunden ist – siehe „Bildschirmzeit fürs Widget“), **App** (Installieren, Stand des Programms und des Katalogs, Hinweise zu den Daten) |
+| **Einstellungen** | Der Reiter ganz rechts, immer da (Adresse `#einstellungen`): **Reiter unten** (Programm, Karte, Wir je an oder aus), **Darstellung** (Automatisch, Hell, Dunkel – für dieses Gerät), **Mein Standort**, **Standort teilen** und **Kalender teilen** (nur Eingeladene), **Mitteilungen** (nur der Gastgeber), **Gemeinsamer Plan** (Abgleich, Name ändern, Weiteres Gerät, So geht's, Verlassen bzw. Auflösen), **Bildschirmzeit** (nur, wenn Tobis Widget verbunden ist – siehe „Bildschirmzeit fürs Widget“), **App** (Installieren, Stand des Programms und des Katalogs, Hinweise zu den Daten) |
 
 **Reiter unten:** Programm, Karte und Wir lassen sich einzeln ausblenden; Einstellungen bleibt immer, und einer der drei bleibt an (sein Schalter sagt dann „Einer bleibt immer an“). Die Wahl bleibt auf dem Gerät (ein Stand von vorher: alle an; ein ausgeblendeter Reiter „Ideen“ aus v18 und früher ist ohne Wirkung). Die App öffnet mit dem ersten Reiter, der an ist – der hat als einziger keine `#`-Adresse. Ausgeblendetes bleibt erreichbar: über `#programm`, `#karte`, `#wir`, einen Einladungs- oder Gerätelink, eine Mitteilung oder einen Sprung aus einer Karte; unten ist dann kein Reiter markiert. `#ideen` (alte Lesezeichen) öffnet das Programm bei „Was immer geht“. Der Punkt für neue Haken gehört zu „Wir“ – ist der Reiter aus, gibt es ihn nicht. Jeder Reiter ist mindestens so breit wie seine Beschriftung – auch mit einer breiten Systemschrift steht „Einstellungen“ ganz da.
 
@@ -38,6 +38,7 @@ Vier Reiter unten – welche davon dort stehen, wählt man unter Einstellungen �
 | hell oder dunkel – fest statt wie das Gerät | Einstellungen → **Darstellung** |
 | meinen Standort oder eine Adresse festlegen | Einstellungen → **Mein Standort** (im Filter: „Standort festlegen“ springt dorthin) |
 | dem Gastgeber zeigen, wo ich bin – oder damit aufhören | Einstellungen → **Standort teilen** (nur Eingeladene; „Wir“ führt dorthin und hat auch „Beenden“) |
+| dem Gastgeber zeigen, wann ich Zeit habe | Einstellungen → **Kalender teilen** (ebenso; einmal bei Google zustimmen) |
 | sehen, wo meine Leute sind | **Wir** → **Wo sie sind**, ein Tipp zeigt sie auf der **Karte** (Gastgeber; nur, wer teilt) |
 | Reihenfolge am Tag: das Beste zuerst, nach Uhrzeit oder nach Entfernung | Filter → **Reihenfolge am Tag** (Entfernung erst mit Standort) |
 | Umkreis | Filter → **Wo** (erst mit Standort) |
@@ -368,7 +369,8 @@ Zeit). Eingeladene sehen dann an jeder Karte „✓ Tobi hat da Zeit“ oder
 „Tobi ist da schon verplant“ und im Programm (Tag und Woche) die belegten
 Zeiten schraffiert im Zeitstreifen, am Tag mit einem Satz („Tobi ist belegt
 18:00–20:30. Frei ab 20:30.“); der Gastgeber
-sieht dasselbe und an den Karten nur, was sich mit seinem Kalender beißt.
+sieht dasselbe und an den Karten nur, was sich mit seinem Kalender beißt –
+und wer von denen Zeit hat, die ihm ihren Kalender teilen (unten).
 Für Wochen ohne Zeiten sagt die App nichts. Rechnen
 (Zeitzone, Mitternacht, Wochenwechsel, Zeitumstellung) tut
 `js/zeiten-rechnen.js`, schicken `werkzeug/zeiten-senden.mjs` – gedacht für
@@ -487,6 +489,66 @@ dem Gastgeber und der Person selbst. Kennt der Server die Funktion noch
 nicht, bleibt der Standort liegen. Geprüft: `tests/test-standort-teilen.mjs`
 und `tests/test-sql.mjs`.
 
+**Kalender teilen** (seit 1.1.2027, Tobi: „Und Bau ein dass meine Freunde
+ihren Google Kalender live teilen können genauso wie ihren Standort“): Wer
+eingeladen ist, schaltet es selbst ein (Einstellungen → **Kalender teilen**)
+und stimmt einmal bei Google zu. Dann gilt:
+
+- **Nur belegt oder frei:** Die App holt sich bei Google allein das Recht
+  `calendar.freebusy`. Titel, Orte und Gäste bekommt sie damit gar nicht. Es
+  zählt der Hauptkalender des Kontos; was dort als „verfügbar“ steht, ist frei.
+- **Sehen** kann es nur der Gastgeber: in „Wir“ unter „Wann sie Zeit haben“
+  (was gerade gilt, aufgeklappt die nächsten sieben Tage) und an jeder Karte
+  („✓ Kim hat da Zeit“, „Jo ist da schon verplant“).
+- **Live:** Der Server fragt alle fünf Minuten selbst bei Google nach, auch
+  wenn die App zu ist – neun Wochen voraus, also das ganze Programm. Sind die
+  Zeiten über einen Tag alt, zeigt die App keine mehr: Dann stockt etwas, und
+  „hat Zeit“ wäre geraten.
+- **Aufhören:** Ausschalten, Verlassen, Herausnehmen und Auflösen löschen die
+  Zeiten sofort; die Freigabe gibt der Server beim nächsten Lauf bei Google
+  zurück. Nimmt man sie bei Google selbst zurück, steht in der App „Neu
+  verbinden“.
+- **Ohne Netz** sieht der Gastgeber die zuletzt geholten Zeiten, und das
+  Ausschalten wartet, bis Netz da ist. Nur das Einschalten braucht Netz:
+  Google fragt ja nach.
+
+Technisch: `js/kalender-teilen.js` holt über `freizeit_kalender_antrag` einen
+zufälligen Antrag (gilt eine Stunde, einmal) und schickt damit zu Google.
+Google schickt zurück auf `kalender.html` (`js/kalender-seite.js`). Die gibt
+Antrag und Code der **Edge Function `freizeit-kalender`**
+([`supabase/functions/freizeit-kalender`](supabase/functions/freizeit-kalender));
+kennt das Gerät den Antrag nicht – auf dem iPhone landet man womöglich in
+einem anderen Fenster –, fragt die Seite erst, wer da mit wem teilt. Die
+Function tauscht den Code gegen die Freigabe und legt sie in
+`freizeit_kalender` ab; heraus gibt die Datenbank sie nur ihr. `pg_cron` ruft
+sie alle fünf Minuten, solange jemand teilt. Zurück kommen die Zeiten mit dem
+Abgleich als `personen[].kalender`, im selben Format wie Tobis eigene
+(`js/zeiten-rechnen.js`). Geprüft: `tests/test-kalender-teilen.mjs` (App, mit
+nachgestelltem Google), `tests/test-kalender-holen.mjs` (die Function in
+Node) und `tests/test-sql.mjs`.
+
+**Kalender teilen einrichten** – einmal, geht nur mit Tobis Google-Konto.
+Solange `GOOGLE.kunde` in `js/config.js` leer ist, steht in der App nichts
+davon.
+
+1. [Google Cloud Console](https://console.cloud.google.com/): ein Projekt
+   „Freizeit“ anlegen und die **Google Calendar API** aktivieren.
+2. **Google Auth Platform** einrichten: App-Name „Freizeit“, Zielgruppe
+   **Extern**. Unter **Datenzugriff** den Bereich
+   `https://www.googleapis.com/auth/calendar.freebusy` hinzufügen. Steht er
+   dort unter den vertraulichen Bereichen, zeigt Google den Leuten vor dem
+   Zustimmen eine Warnung, bis die App geprüft ist.
+3. Unter **Zielgruppe** „App veröffentlichen“ (Status „In Produktion“). Im
+   Status „Test“ verfällt jede Freigabe nach sieben Tagen.
+4. Unter **Clients** einen OAuth-Client anlegen, Typ **Webanwendung**,
+   autorisierte Weiterleitungs-URI genau
+   `https://finanzdienste.github.io/Freizeit/kalender.html`.
+5. Den **Clientschlüssel** bei Supabase eintragen: *Edge Functions → Secrets*,
+   Name `GOOGLE_CLIENT_SECRET`. Nie ins Repo, nie in einen Chat.
+6. Die **Client-ID** ist öffentlich: bei Supabase als `GOOGLE_CLIENT_ID`
+   eintragen und in `js/config.js`, dann eine neue Fassung veröffentlichen.
+   Das macht Claude; Tobi schickt nur die ID.
+
 **iPhone:** Die App auf dem Home-Bildschirm hat einen eigenen Speicher,
 getrennt von Safari – sie kennt den Link nicht. Deshalb zeigt die Einladung
 in Safari den Weg zum Home-Bildschirm und den Code; in der App fügt man ihn
@@ -499,9 +561,10 @@ wieder ein. „Wieder beitreten“ oder „Plan vergessen“ entscheidet man sel
 
 **Server:** das Supabase-Projekt der Workout-App (`js/config.js`). Die
 Tabellen sind für den öffentlichen Schlüssel gesperrt; erreichbar sind nur
-sieben Funktionen (vier für den Plan, `freizeit_push` für die Mitteilungen,
+neun Funktionen (vier für den Plan, `freizeit_push` für die Mitteilungen,
 `freizeit_offen` für „zuletzt in der App“, `freizeit_standort` fürs Teilen
-des Standorts), und die entscheiden selbst, wer was zu sehen bekommt.
+des Standorts, `freizeit_kalender_antrag` und `freizeit_kalender_aus` für den
+Kalender), und die entscheiden selbst, wer was zu sehen bekommt.
 Einrichten: den Block aus [`supabase/gemeinsam.sql`](supabase/gemeinsam.sql)
 in *Supabase → SQL Editor* einfügen und ausführen. Der Block ist wiederholbar
 und läuft auch über der ersten Fassung (zwei Tabellen, jeder sah alles):
@@ -1039,7 +1102,10 @@ Widget“), und der Worker räumt nur seine eigenen Vorräte weg.
 | `js/standort.js` | Bezugspunkt für Entfernungen: Gerätestandort, Adresssuche (Nominatim), Luftlinie, „3,2 km“ |
 | `js/standort-teilen.js` | Eingeladene teilen dem Gastgeber ihren Standort: ein- und ausschalten, messen bei offener App, was sich zu schicken lohnt |
 | `supabase/functions/freizeit-push/` | die Edge Function: offene Nachrichten holen, verschlüsseln, an die Push-Dienste schicken; einmal am Tag die Highlights (`highlights.js`) |
-| `werkzeug/push-buendeln.mjs` | die Function als eine Datei fürs Dashboard |
+| `js/kalender-teilen.js` | Eingeladene teilen dem Gastgeber ihren Google Kalender: wie es steht, der Weg zu Google |
+| `kalender.html`, `js/kalender-seite.js` | hierher schickt Google zurück: Code an die Function, dann in die App |
+| `supabase/functions/freizeit-kalender/` | die Edge Function: Freigabe holen, alle fünf Minuten nach belegt/frei fragen, Freigaben zurückgeben |
+| `werkzeug/push-buendeln.mjs` | eine der beiden Functions als eine Datei (`… freizeit-kalender`, sonst `freizeit-push`) |
 | `js/config.js` | Adresse und öffentlicher Schlüssel des Servers |
 | `js/ansicht-*.js` | die Seiten – `ansicht-programm.js` das Programm mit Tag, Woche und Monat (und dem Kopf mit Ansicht, Blättern und Filter), `ansicht-ideen.js` „Was immer geht“ darunter, `ansicht-filme.js` die IMDb Top 250 (Daten: `js/filme.js`), `ansicht-landkarte.js`, `ansicht-wir.js`, `ansicht-einstellungen.js` die Einstellungen |
 | `js/ansicht-filter.js` | der Filter: Leiste mit Knopf und Chips, die Gruppen im Blatt – für Termine (Programm, Karte) und „Was immer geht“ |
@@ -1131,6 +1197,8 @@ nimmt `FREIZEIT_CHROMIUM=<Pfad zum Browser>` dieses statt Playwrights eigenem.
 | `test-sql.mjs` | `supabase/gemeinsam.sql` in PGlite: über der ersten Fassung, Rollen und was wer sieht, Schlüssel, Funktionen, Rechte, Grenzen, Push (Abos, was gemeldet wird, Abholen, VAPID-Paar, Highlights), zuletzt geöffnet (wer es sieht, höchstens eine Mitteilung je Stunde), geteilter Standort (nur Eingeladene, wer ihn sieht, sieben Tage) |
 | `test-push.mjs` | Push in der App (Einstellungen → Mitteilungen): anschalten, was der Server sammelt (auch „App geöffnet“), ausschalten, ohne Erlaubnis, iPhone im Browser |
 | `test-standort-teilen.mjs` | Standort teilen: nichts von selbst, abgelehnt, eingeschaltet, was Tobi sieht (Wir, Karte) und Jo nicht, auffrischen, ohne Netz, beenden, zweites Gerät, ein Browser, der jedes Mal fragt, Herausnehmen |
+| `test-kalender-teilen.mjs` | Google Kalender teilen: nicht eingerichtet, zu Google und zurück, abgebrochen, was Tobi sieht (Wir, Karten) und Jo nicht, zu alt, getrennt, ohne Netz, ein Fenster ohne Antrag |
+| `test-kalender-holen.mjs` | die Edge Function dafür in Node: verbinden, was Google gefragt wird, Störungen, zurückgeben, beide Functions als eine Datei |
 | `test-standort.mjs` | Standort und Adresse als Bezugspunkt (Einstellungen): Entfernung an den Karten, Umkreis und Reihenfolge im Filter für alle Ansichten und die Karte, Ideen, Löschen, Neuladen, nichts davon zum Server |
 | `test-push-senden.mjs` | die Edge Function in Node: VAPID-Token, Verschlüsselung (ein nachgebautes Gerät liest sie), Texte, ein Durchlauf; Highlights (was dran ist, die Mitteilung, ihr Durchlauf) |
 | `test-bildschirmzeit.mjs` | Bildschirmzeit fürs Widget: ohne Link nichts (keine Anfrage, kein Speicher, kein Wort); der Link öffnet den Start-Reiter (auch ohne Programm) und verschwindet aus der Adresse, Meldung mit heute = 0 und nur `apikey`; Zeit nur sichtbar, Wegschalten mit keepalive; der Abschnitt in den Einstellungen mit Fehler; Antwort false trennt, „Trennen“; verbunden und ganz normal geöffnet (ohne #): Meldung beim Start, Wegschalten, Zurückkommen; ein Link in der offenen App behält Reiter und Adresse (`#einstellungen`, `#karte`, `#filme`); `#wir`, `#karte`, `#filme`, `#eintrag=…`, `#ideen` wie vorher; Plan, Einladung, Weiteres Gerät und WhatsApp ohne die Kennung |

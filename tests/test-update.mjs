@@ -14,7 +14,7 @@ import { OHNE_DRAUSSEN, updateProbe } from './update-probe.mjs';
 let fails = 0;
 let oks = 0;
 const check = (c, m) => { console.log(`${c ? 'OK  ' : 'FAIL'} ${m}`); if (c) oks += 1; else fails += 1; };
-const TEILE = ['index.html', 'sw.js', 'manifest.webmanifest', 'js', 'css', 'schrift', 'vendor', 'daten',
+const TEILE = ['index.html', 'kalender.html', 'sw.js', 'manifest.webmanifest', 'js', 'css', 'schrift', 'vendor', 'daten',
   'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
 // In der Cloud steht ein Proxy in der Umgebung, der Namen selbst auflöst – an der

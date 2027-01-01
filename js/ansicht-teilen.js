@@ -1,5 +1,6 @@
 /*
- * Was man vom geteilten Standort sieht (standort-teilen.js):
+ * Was man vom geteilten Google Kalender (kalender-teilen.js) sieht, steht
+ * unten. Zuerst, was man vom geteilten Standort sieht (standort-teilen.js):
  *
  *   Einstellungen   wer eingeladen ist: der Schalter „Mit Tobi teilen“, was
  *                   gerade gilt, und in einem Satz, wer ihn sieht
@@ -16,11 +17,15 @@
  * zieht sie einzeln nach (teilenZeigen), ohne die Seite neu zu zeichnen.
  */
 import { esc } from './text.js';
-import { zuletztText } from './zeit.js';
+import {
+  zuletztText, heute, jetztMinuten, plusTage, uhrzeit, wochentagKurz, tagMonat,
+} from './zeit.js';
 import {
   bezugVon, entfernung, entfernungText, knopfName,
 } from './standort.js';
 import { teilenUi, teilenStand, auffrischenNoetig } from './standort-teilen.js';
+import { kalenderUi, kalenderStand, kalenderGeht } from './kalender-teilen.js';
+import { leuteBelegung, bekannt, belegtAm } from './zeiten.js';
 import { gastgeberName, standorte, syncStatus } from './gemeinsam.js';
 
 const gastgeber = () => gastgeberName() || 'Der Gastgeber';
@@ -110,4 +115,82 @@ export function woSieSind(st) {
   return `<section class="abschnitt" id="wir-standorte"><h2 class="abschnitt-titel">Wo sie sind</h2>
     <p class="fein">Von dem Moment, als die App dort zuletzt offen war.</p>
     <div class="e-gruppe">${zeilen}</div></section>`;
+}
+
+// --- Google Kalender: der Schalter, die Zeile unter „Wir“ – und beim Gastgeber, wann wer Zeit hat
+
+function kalenderText(t) {
+  const n = gastgeber();
+  if (kalenderUi.laeuft) return 'Weiter zu Google …';
+  if (t.wartet) return `Endet, sobald Netz da ist. Bis dahin sieht ${n} die Zeiten noch.`;
+  if (!t.an) return `${n} sieht dann, wann du Zeit hast.`;
+  if (t.getrennt) return `Google hat die Verbindung beendet. ${n} sieht gerade nichts.`;
+  return t.stand ? `An. Zuletzt bei Google nachgesehen: ${zuletztText(t.stand)}` : 'An. Die Zeiten kommen in ein paar Minuten.';
+}
+
+/** Einstellungen → „Kalender teilen“: der Schalter. Beim Einschalten geht es zu Google. */
+export function kalenderZeilen(g) {
+  const t = kalenderStand(g);
+  return `<button type="button" class="schalter-zeile" role="switch" aria-checked="${t.an}" data-aktion="kalender-schalter"${kalenderUi.laeuft ? ' aria-disabled="true"' : ''}>
+      <span class="schalter-name">Google Kalender mit ${esc(gastgeber())} teilen<span class="fein">${esc(kalenderText(t))}</span></span>
+      <span class="kippschalter" aria-hidden="true"></span></button>
+    ${t.an && t.getrennt ? `<div class="e-zeile"><button type="button" class="knopf" data-aktion="kalender-verbinden"${kalenderUi.laeuft ? ' disabled' : ''}>Neu verbinden</button></div>` : ''}
+    ${kalenderUi.fehler ? `<div class="e-zeile"><p class="standort-fehler" role="alert">${esc(kalenderUi.fehler)}</p></div>` : ''}`;
+}
+
+export const kalenderFussnote = () => `Nur ${esc(gastgeber())} sieht es, und nur, wann du belegt bist – nicht, was du vorhast. Es zählt der Hauptkalender deines Google-Kontos. Beim Einschalten fragt Google dich einmal; danach aktualisiert es sich alle paar Minuten, auch wenn die App zu ist. Ausschalten löscht die Zeiten und die Freigabe bei Google.`;
+
+/** „Wir“, für Eingeladene: teilen – oder dass es an ist, mit „Beenden“. Nicht eingerichtet und nicht an: nichts. */
+export function kalenderZeile(g) {
+  const t = kalenderStand(g);
+  const n = esc(gastgeber());
+  let zeile = `🗓 ${n} sieht auch, wann du laut Google Kalender belegt bist. <button type="button" class="textknopf" data-aktion="kalender-beenden">Beenden</button>`;
+  if (t.wartet) zeile = '🗓 Dein Kalender wird nicht mehr geteilt, sobald Netz da ist.';
+  else if (!t.an && !kalenderGeht()) return '';
+  else if (!t.an) zeile = `<button type="button" class="textknopf" data-aktion="kalender-oeffnen">Google Kalender mit ${n} teilen</button>`;
+  else if (t.getrennt) zeile = `🗓 Google hat die Verbindung zu deinem Kalender beendet. <button type="button" class="textknopf" data-aktion="kalender-oeffnen">Neu verbinden</button>`;
+  return `<div id="wir-kalender-teilen"><p class="fein">${zeile}</p></div>`;
+}
+
+const TAG_ENDE = 24 * 60;
+const MORGENS = 7 * 60;
+
+/** Ein Tag in einem Satz: „frei“, „belegt 09:00–17:00, 19:00–20:30“. Vor 7 Uhr zählt nicht. */
+function tagText(d, p) {
+  const belegt = belegtAm(d, p).filter(([, b]) => b > MORGENS);
+  if (!belegt.length) return 'frei';
+  if (belegt.length === 1 && belegt[0][0] <= MORGENS && belegt[0][1] >= TAG_ENDE) return 'ganzen Tag belegt';
+  return `belegt ${belegt.map(([a, b]) => `${uhrzeit(a)}–${b >= TAG_ENDE ? '24:00' : uhrzeit(b)}`).join(', ')}`;
+}
+
+/** Was gerade gilt: „belegt bis 17:00“, „frei bis 19:00“, „heute frei“. */
+function geradeText(p) {
+  const d = heute();
+  if (p.getrennt) return 'Verbindung zu Google beendet';
+  if (!bekannt(d, p)) return p.stand ? 'seit über einem Tag nichts Neues' : 'noch keine Zeiten';
+  const t = jetztMinuten();
+  const jetzt = belegtAm(d, p).find(([a, b]) => a <= t && b > t);
+  if (jetzt) return jetzt[1] >= TAG_ENDE ? 'heute belegt' : `belegt bis ${uhrzeit(jetzt[1])}`;
+  const danach = belegtAm(d, p).find(([a]) => a > t);
+  return danach ? `frei bis ${uhrzeit(danach[0])}` : 'heute frei';
+}
+
+/** „Wir“, beim Gastgeber: „Wann sie Zeit haben“ – nur, wer teilt. Aufgeklappt die nächsten sieben Tage. */
+export function wannSieZeitHaben(ui = {}) {
+  const sie = leuteBelegung();
+  if (!sie.length) return '';
+  const tage = Array.from({ length: 7 }, (_, i) => plusTage(heute(), i));
+  const zeilen = sie.map((p) => {
+    const kopf = `<span class="person p${p.nr % 4}">${esc(p.name)}</span><span class="fein">${esc(geradeText(p))}</span>`;
+    const da = tage.filter((d) => bekannt(d, p));
+    if (!da.length) return `<div class="person-zeile"><div class="standort-wer">${kopf}</div></div>`;
+    return `<details class="person-zeile" data-offen="kalender:${esc(p.id)}"${ui.offen && ui.offen.has(`kalender:${p.id}`) ? ' open' : ''}>
+      <summary>${kopf}</summary>
+      <ul class="kalender-tage">${da.map((d) => `<li><b>${wochentagKurz(d)} ${tagMonat(d)}</b><span>${esc(tagText(d, p))}</span></li>`).join('')}</ul>
+      <p class="fein">Nachgesehen: ${esc(zuletztText(p.stand))}</p>
+    </details>`;
+  }).join('');
+  return `<section class="abschnitt" id="wir-zeiten"><h2 class="abschnitt-titel">Wann sie Zeit haben</h2>
+    <p class="fein">Aus ihrem Google Kalender. An jedem Termin steht auch, wer da Zeit hat.</p>
+    ${zeilen}</section>`;
 }

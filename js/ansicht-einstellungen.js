@@ -12,6 +12,8 @@
  *                      im Filter.
  *   Standort teilen    nur Eingeladene: dem Gastgeber zeigen, wo man ist
  *                      (standort-teilen.js, ansicht-teilen.js)
+ *   Kalender teilen    nur Eingeladene: dem Gastgeber zeigen, wann man Zeit hat
+ *                      (kalender-teilen.js, ansicht-teilen.js)
  *   Mitteilungen       nur der Gastgeber: Push an oder aus (push.js)
  *   Gemeinsamer Plan   Abgleich, Name, weiteres Gerät, „So geht's“,
  *                      Verlassen bzw. Auflösen – ohne Plan der Weg zu „Wir“
@@ -27,7 +29,10 @@ import { pushAn, pushHindernis } from './push.js';
 import { syncStatus, zugangsLink, rolle } from './gemeinsam.js';
 import { istApple, alsApp } from './teilen.js';
 import { hilfeKarte } from './ansicht-wir.js';
-import { teilenZeilen, teilenFussnote } from './ansicht-teilen.js';
+import {
+  teilenZeilen, teilenFussnote, kalenderZeilen, kalenderFussnote,
+} from './ansicht-teilen.js';
+import { kalenderGeht, kalenderStand } from './kalender-teilen.js';
 import { INHALTS_REITER } from './speicher.js';
 import { bildnachweise } from './bilder.js';
 import { DARSTELLUNGEN, darstellung } from './darstellung.js';
@@ -109,6 +114,14 @@ function standortTeil(st) {
 export function teilenTeil(st) {
   const g = st.gemeinsam;
   return g && !g.raus && rolle() === 'mitglied' ? abschnitt('e-teilen', 'Standort teilen', teilenZeilen(g), teilenFussnote()) : '';
+}
+
+/** Dem Gastgeber zeigen, wann man Zeit hat – nur für Eingeladene, und nur, wenn es eingerichtet ist (oder schon an). */
+export function kalenderTeil(st) {
+  const g = st.gemeinsam;
+  if (!g || g.raus || rolle() !== 'mitglied') return '';
+  const t = kalenderStand(g);
+  return kalenderGeht() || t.an || t.wartet ? abschnitt('e-kalender', 'Kalender teilen', kalenderZeilen(g), kalenderFussnote()) : '';
 }
 
 /**
@@ -228,6 +241,7 @@ export function einstellungenAnsicht(st, ui, {
   ${darstellungTeil()}
   ${standortTeil(st)}
   ${teilenTeil(st)}
+  ${kalenderTeil(st)}
   ${st.gemeinsam && !st.gemeinsam.raus && rolle() === 'gastgeber' ? mitteilungenTeil(ui) : ''}
   ${planTeil(st, ui)}
   ${bildschirmzeitTeil(bildschirmzeit)}

@@ -41,7 +41,7 @@
  * soll sie schreiben können, ohne an diese Datei zu müssen.
  */
 
-const VERSION = 'v57';
+const VERSION = 'v58';
 const CACHE = `freizeit-${VERSION}`;
 // Absichtlich nicht „freizeit-…“: activate räumt alles mit diesem Anfang weg
 const KACHELN = 'kacheln-freizeit-v1';
@@ -51,6 +51,7 @@ const KACHELN_HOECHSTENS = 2500; // rund 50 MB; die ältesten fliegen zuerst rau
 const SHELL = [
   './',
   './index.html',
+  './kalender.html',
   './css/styles.css',
   './js/app.js',
   './js/config.js',
@@ -74,6 +75,8 @@ const SHELL = [
   './js/push.js',
   './js/standort.js',
   './js/standort-teilen.js',
+  './js/kalender-teilen.js',
+  './js/kalender-seite.js',
   './js/blatt.js',
   './js/ansicht-filter.js',
   './js/ansicht-einstellungen.js',

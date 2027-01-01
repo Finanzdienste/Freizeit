@@ -23,7 +23,7 @@
  *
  * Teilt jemand dem Gastgeber seinen Standort, steht beim Gastgeber darüber
  * „Wo sie sind“; wer eingeladen ist, sieht oben, ob er ihn teilt
- * (ansicht-teilen.js).
+ * (ansicht-teilen.js). Ebenso beim Google Kalender: „Wann sie Zeit haben“.
  *
  * Ein Haken trägt einen Schnappschuss seines Eintrags mit sich; fällt der
  * Eintrag aus den Daten (vorbei, neuer Monatslauf), steht er trotzdem
@@ -47,7 +47,10 @@ import {
 import { istApple, alsApp } from './teilen.js';
 import { zeitenWochen, belegung } from './zeiten.js';
 import { planAusSchnappschuss, ideeAusSchnappschuss } from './ideen.js';
-import { teilenZeile, woSieSind } from './ansicht-teilen.js';
+import {
+  teilenZeile, woSieSind, kalenderZeile, wannSieZeitHaben,
+} from './ansicht-teilen.js';
+import { kalenderGeht } from './kalender-teilen.js';
 
 /** Ist ein Termin heute schon zu Ende? Eingeplantes rechnet selbst, Termine wissen es aus den Daten (vorbeiAb). */
 const heuteVorbei = (e) => {
@@ -191,7 +194,7 @@ function einrichten(st, ui) {
     </section>`;
   // Auf dem iPhone kommt man fast immer mit einem Code hierher – der zuerst.
   return `${fehler}${istApple() ? codeKarte + startKarte : startKarte + codeKarte}
-    <p class="fein">Gespeichert werden die Namen und die Haken bei Supabase, im Projekt von Tobi – und der letzte Standort von allen, die ihn teilen. Herein kommt nur, wer den Code hat – und alles sieht nur, wer den Plan gestartet hat.</p>`;
+    <p class="fein">Gespeichert werden die Namen und die Haken bei Supabase, im Projekt von Tobi – und der letzte Standort und die belegten Zeiten von allen, die sie teilen. Herein kommt nur, wer den Code hat – und alles sieht nur, wer den Plan gestartet hat.</p>`;
 }
 
 /** Ein Link „Weiteres Gerät“ wartet darauf, übernommen zu werden. */
@@ -237,6 +240,7 @@ export function hilfeKarte() {
     '<b>Erklärt:</b> Wer den Link öffnet, bekommt erst eine kurze Einladung und nach dem Beitreten diese Erklärung in seiner Fassung.',
     '<b>Hier unter „Wir“</b> siehst du, was wer will: Zusammen, Wollen mit dir, Ohne dich und pro Person – dort auch, wann jemand zuletzt in der App war.',
     '<b>Standort:</b> Wer will, teilt dir seinen – einschalten kann das jeder nur selbst, in seinen Einstellungen. Du siehst ihn dann oben unter „Wir“ und auf der Karte, immer von dem Moment, als die App dort zuletzt offen war.',
+    ...(kalenderGeht() ? ['<b>Kalender:</b> Wer will, teilt dir seinen Google Kalender – nur, wann er belegt ist, nicht womit. An jedem Termin steht dann, wer Zeit hat.'] : []),
     '<b>Wer sieht was:</b> Alle Haken siehst nur du. Die anderen sehen deine und ihre eigenen, voneinander nichts.',
   ] : [
     '<b>Programm:</b> was in Hamburg und Umgebung los ist, gut einen Monat im Voraus – als Tag, Woche oder Monat. <b>Karte:</b> dasselbe nach Ort.',
@@ -245,6 +249,7 @@ export function hilfeKarte() {
     `<b>Wir:</b> Hier siehst du, wo ihr beide Bock habt und worauf ${n} Bock hat.`,
     `<b>Wann hat ${n} Zeit?</b> An jedem Termin steht es dabei, und in den Ansichten Tag und Woche sind belegte Zeiten schraffiert – ohne zu verraten, was ${n} da macht.`,
     `<b>Standort teilen:</b> Wenn du willst, sieht ${n} auf der Karte, wo du bist. Einschalten kannst du das in den Einstellungen, und jederzeit wieder aus.`,
+    ...(kalenderGeht() ? [`<b>Kalender teilen:</b> Wenn du willst, sieht ${n}, wann du laut Google Kalender belegt bist – nicht, was du vorhast. Auch das steht in den Einstellungen.`] : []),
     `<b>Wer sieht was:</b> Deine Haken sieht nur ${n}, und auch, wann du zuletzt in der App warst. Die anderen Eingeladenen sehen nichts von dir – und du nichts von ihnen.`,
     ...(alsApp() ? [] : [istApple()
       ? '<b>Als App aufs iPhone:</b> Teilen → „Zum Home-Bildschirm“. Die App dort kennt diesen Plan nicht – tipp vorher in den Einstellungen (unten rechts) auf „Weiteres Gerät“, kopier den Link und füg ihn in der App unter „Ich habe einen Code“ ein.'
@@ -306,7 +311,7 @@ function kopf(st, ui) {
   return `<header class="wir-kopf">
     <div class="leute">${chips}</div>
     <p class="fein syncstatus">${zeile}${s.fehler ? ` · <span class="warn-text">${esc(s.fehler)}</span>` : ''}</p>
-    ${gastgeber ? '' : `<p class="fein wer-sieht">${esc(gastgeberName() || 'Der Gastgeber')} sieht deine Haken und wann du zuletzt in der App warst.</p>${teilenZeile(g)}`}
+    ${gastgeber ? '' : `<p class="fein wer-sieht">${esc(gastgeberName() || 'Der Gastgeber')} sieht deine Haken und wann du zuletzt in der App warst.</p>${teilenZeile(g)}${kalenderZeile(g)}`}
     ${ui.fehler ? `<div class="fehlerbox" role="alert">${esc(ui.fehler)}</div>` : ''}
     ${gastgeber ? `<div class="aktionen"><button type="button" class="knopf haupt" data-aktion="einladen" aria-expanded="${Boolean(ui.einladen)}">Einladen</button></div>` : ''}
     ${gastgeber && ui.einladen ? `<div class="einladung">
@@ -432,6 +437,7 @@ export function wirAnsicht(p, ideen, st, heute, ui = {}) {
     ${zugang}
     ${hilfe}
     ${woSieSind(st)}
+    ${wannSieZeitHaben(ui)}
     ${zeitenHinweis(heute)}
     ${konzertAbschnitt(konzerte(p, ideen, heute), ui)}
     ${rolle() === 'gastgeber' ? gastgeberUeberblick(alle, st, heute, ui) : mitgliedAnsicht(alle, st, heute)}

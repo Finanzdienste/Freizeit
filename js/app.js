@@ -41,8 +41,13 @@ import {
 import { filmEintraege } from './filme.js';
 import { naturIdeen, naturSchluessel } from './natur.js';
 import { wirAnsicht, vorbei } from './ansicht-wir.js';
-import { einstellungenAnsicht, bildschirmzeitTeil, teilenTeil } from './ansicht-einstellungen.js';
-import { teilenZeile, teilenHinweis } from './ansicht-teilen.js';
+import {
+  einstellungenAnsicht, bildschirmzeitTeil, teilenTeil, kalenderTeil,
+} from './ansicht-einstellungen.js';
+import { teilenZeile, teilenHinweis, kalenderZeile } from './ansicht-teilen.js';
+import {
+  kalenderUi, kalenderStand, googleLink, ANTRAG,
+} from './kalender-teilen.js';
 import { programmBlatt, ideenBlatt } from './ansicht-filter.js';
 import {
   blattOeffnen, blattSchliessen, blattAuffrischen, blattArt,
@@ -64,7 +69,7 @@ import {
 } from './standort-teilen.js';
 import {
   planStarten, beitreten, codeLesen, zugangLesen, zugangUebernehmen, einladungAnsehen, abgleichen, geoeffnet, umbenennen, verlassen,
-  vergessen as planVergessen, wiederBeitreten, entfernen, neuesterAndererHaken, rolle,
+  vergessen as planVergessen, wiederBeitreten, entfernen, neuesterAndererHaken, rolle, kalenderAntrag,
 } from './gemeinsam.js';
 import {
   bildschirmzeitStarten, bildschirmzeitStand, bildschirmzeitTrennen, BZ_EREIGNIS,
@@ -354,6 +359,7 @@ function wechseln(neu) {
   ui.fehlerOrt = '';
   ui.entfernen = '';
   teilenUi.fehler = '';
+  kalenderUi.fehler = '';
   Object.assign(uiIdeen, {
     neu: false, planen: '', planFehler: '', bewerten: '', meldung: null, fehler: '',
   });
@@ -369,7 +375,12 @@ let syncUhr = null;
 const fingerabdruck = () => {
   const st = aktuell();
   // Ohne die geteilten Standorte: Wo sie stehen, ziehen teilenZeigen() und die Karte sie einzeln nach.
-  return JSON.stringify([st.gemeinsam && st.gemeinsam.stand, Object.keys(st.bock).sort(), st.warteschlange.length], (k, v) => (k === 'standort' ? undefined : v));
+  // Von den geteilten Kalendern zählen nur die Zeiten, nicht, dass der Server eben nachgesehen hat.
+  const ohneUhr = (k, v) => {
+    if (k === 'standort') return undefined;
+    return k === 'kalender' && v ? { ...v, stand: Boolean(v.stand) } : v;
+  };
+  return JSON.stringify([st.gemeinsam && st.gemeinsam.stand, Object.keys(st.bock).sort(), st.warteschlange.length], ohneUhr);
 };
 
 /** Steht gerade ein Formular in „Was immer geht“ offen? Dann nicht dazwischen neu zeichnen. */
@@ -466,9 +477,14 @@ function standortHolen(aufgabe, was) {
 /** Was davon auf der Seite steht, nachziehen – nur das. Die Karte frischt der Abgleich auf. */
 function teilenZeigen() {
   const st = aktuell();
-  if (reiter === 'einstellungen') nachziehen('e-teilen', teilenTeil(st));
-  else if (!geladen) return;
-  else if (reiter === 'wir' && $('#wir-teilen')) nachziehen('wir-teilen', teilenZeile(st.gemeinsam));
+  if (reiter === 'einstellungen') {
+    nachziehen('e-teilen', teilenTeil(st));
+    nachziehen('e-kalender', kalenderTeil(st));
+  } else if (!geladen) return;
+  else if (reiter === 'wir' && $('#wir-teilen')) {
+    nachziehen('wir-teilen', teilenZeile(st.gemeinsam));
+    nachziehen('wir-kalender-teilen', kalenderZeile(st.gemeinsam));
+  }
   else if (reiter === 'programm' && !uiFilme.offen && !ideenFormularOffen() && !blattArt()) nachziehen('teilen-hinweis', teilenHinweis(st.gemeinsam));
 }
 
@@ -506,6 +522,35 @@ async function standortNachmessen() {
     speichern();
     await abgleichJetzt();
   }
+  teilenZeigen();
+}
+
+/** Google Kalender teilen (kalender-teilen.js): einschalten heißt zu Google gehen – zurück kommt man über kalender.html. */
+async function kalenderVerbinden() {
+  if (kalenderUi.laeuft) return;
+  Object.assign(kalenderUi, { laeuft: true, fehler: '' });
+  teilenZeigen();
+  try {
+    const antrag = await kalenderAntrag();
+    try { localStorage.setItem(ANTRAG, antrag); } catch { /* dann fragt kalender.html nach */ }
+    location.assign(googleLink(antrag));
+  } catch (e) {
+    kalenderUi.fehler = e && e.status ? e.message : 'Dafür braucht es Netz – Google fragt dich einmal, ob das in Ordnung ist.';
+  }
+  kalenderUi.laeuft = false;
+  if (kalenderUi.fehler) teilenZeigen();
+}
+
+/** Ausschalten: gilt hier sofort, der Server erfährt es beim Abgleich – ohne Netz beim nächsten. */
+async function kalenderBeenden() {
+  const g = aktuell().gemeinsam;
+  if (!g) return;
+  kalenderUi.fehler = '';
+  g.kalenderAus = true;
+  speichern();
+  const abgleich = abgleichJetzt();
+  teilenZeigen();
+  await abgleich;
   teilenZeigen();
 }
 
@@ -683,6 +728,20 @@ function aktion(name, z) {
       // Aus „Wir“: zum Schalter – dort steht auch, wer den Standort sieht.
       wechseln('einstellungen');
       $('#e-teilen')?.scrollIntoView({ block: 'start' });
+      break;
+    case 'kalender-oeffnen':
+      wechseln('einstellungen');
+      $('#e-kalender')?.scrollIntoView({ block: 'start' });
+      break;
+    case 'kalender-schalter':
+      if (kalenderStand(st.gemeinsam).an) kalenderBeenden();
+      else kalenderVerbinden();
+      break;
+    case 'kalender-verbinden':
+      kalenderVerbinden();
+      break;
+    case 'kalender-beenden':
+      kalenderBeenden();
       break;
     case 'teilen-schalter':
       teilen(teilenStand(st.gemeinsam).an ? 'aus' : 'an');
@@ -1530,7 +1589,7 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', (
 // Die Fassung dieses Codes – dieselbe wie VERSION in sw.js und oben in
 // index.html (tests/test-offline.mjs vergleicht alle drei). Daran erkennt der
 // Service Worker, dass Seite und Code zusammengehören.
-const FASSUNG = 'v57';
+const FASSUNG = 'v58';
 
 // Offline-Betrieb, nur über http(s). Nach einer neuen Fassung einmal neu
 // laden – aber nur, wenn vorher schon der eigene Worker die Seite hatte (beim

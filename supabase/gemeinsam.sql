@@ -3,7 +3,8 @@
 -- Funktion für Push-Nachrichten (unten, PUSH), dazu eine sechste, die sich
 -- merkt, wann jemand die App geöffnet hat (unten, ZULETZT GEÖFFNET), und eine
 -- siebte mit eigener Tabelle, über die man dem Gastgeber seinen Standort teilt,
--- wenn man will (unten, STANDORT).
+-- wenn man will (unten, STANDORT), und zwei für den Google Kalender (unten,
+-- KALENDER).
 --
 --   Wo:  Supabase → SQL Editor → einfügen → Run
 --   Wer: der Betreiber. Der Block ist wiederholbar – ein weiterer Lauf legt
@@ -25,12 +26,12 @@
 --
 -- Wer was sieht:
 --
---   der Gastgeber       alle im Raum und alle Häkchen – und den Standort
---                       derer, die ihn teilen
+--   der Gastgeber       alle im Raum und alle Häkchen – und den Standort und
+--                       die belegten Zeiten derer, die sie teilen
 --   jeder andere        den Gastgeber und sich selbst, mit den Häkchen der
---                       beiden (und dem eigenen Standort, wenn man ihn
---                       teilt) – von den übrigen nichts, nicht einmal, dass
---                       es sie gibt
+--                       beiden (und dem eigenen Standort und den eigenen
+--                       belegten Zeiten, wenn man sie teilt) – von den
+--                       übrigen nichts, nicht einmal, dass es sie gibt
 --   wer nicht drin ist  nur den Namen des Gastgebers (für die Einladung)
 --
 -- Gastgeber ist, wer den Raum anlegt und dabei einen Schlüssel mitschickt.
@@ -80,6 +81,11 @@
 --              ist. Immer nur einer je Person, nie ein Verlauf; er
 --              verschwindet, wenn man das Teilen beendet, geht oder
 --              herausgenommen wird
+--   token, zeiten   nur von denen, die ihren Google Kalender teilen: womit
+--              der Server bei Google nachfragt, wann jemand belegt ist (mehr
+--              gibt Google damit nicht heraus, und nur zusammen mit dem
+--              Geheimnis der Edge Function), und die Antwort – Zeiten ohne
+--              Titel. Verschwindet ebenso
 --
 -- Anders als die Sicherung der Workout-App ist hier nichts verschlüsselt:
 -- Namen und Häkchen liegen lesbar in der Datenbank. Sehen kann sie, wer das
@@ -113,7 +119,7 @@
 --
 -- Wie bei der Sicherung der Workout-App: Auf die Tabellen hat der öffentliche
 -- Schlüssel kein Recht, und Row Level Security ist an, ohne eine einzige
--- Regel. Gelesen und geschrieben wird nur über die sieben Funktionen, die mit
+-- Regel. Gelesen und geschrieben wird nur über die neun Funktionen, die mit
 -- den Rechten ihres Besitzers laufen und selbst prüfen, was sie annehmen.
 --
 --   freizeit_lesen(p_code, p_person, p_schluessel)       nur lesen
@@ -131,14 +137,20 @@
 --                                                        dem Gastgeber den Standort
 --                                                        teilen oder damit aufhören
 --                                                        (siehe STANDORT)
+--   freizeit_kalender_antrag(p_code, p_person, p_schluessel)
+--                                                        den Google Kalender
+--                                                        verbinden: der Anfang
+--   freizeit_kalender_aus(p_code, p_person, p_schluessel) und damit aufhören
+--                                                        (siehe KALENDER)
 --
 -- p_schluessel braucht nur der Gastgeber, p_person nicht, wer nur lesen will;
--- was fehlt, ist null. Jede außer freizeit_push gibt zurück, was der Aufrufer
--- sieht:
+-- was fehlt, ist null. Jede außer freizeit_push und freizeit_kalender_antrag
+-- gibt zurück, was der Aufrufer sieht:
 --
 --   {"rolle": "gastgeber" | "mitglied" | "gast",
 --    "personen": [{"id": "…", "name": "Tobi", "zuletzt": "…",
---                  "standort": {"geo": [53.55, 10.0], "genau": 35, "zeit": "…"}}, …],
+--                  "standort": {"geo": [53.55, 10.0], "genau": 35, "zeit": "…"},
+--                  "kalender": {"z": {"2026-11-02": [[1080, 1230], …]}, "stand": "…"}}, …],
 --    "bock": [{"person": "…", "eintrag": "…", "daten": {…},
 --              "geaendert": "2026-10-26T16:32:09.014Z"}, …]}
 --
@@ -153,6 +165,10 @@
 -- nur, wer ihn teilt, und nur der Gastgeber und die Person selbst sehen ihn;
 -- ist der letzte älter als sieben Tage, ist er leer ({}) – geteilt wird dann
 -- weiter, aber wo jemand vor einer Woche war, zeigt der Server nicht mehr.
+-- kalender hat ebenso nur, wer ihn teilt: je Woche (Montag) die belegten
+-- Blöcke in Minuten ab Montag 0:00, Berliner Zeit, und von wann sie sind;
+-- leer ({}), solange noch nichts geholt ist, und {"fehler": "getrennt"}, wenn
+-- Google die Freigabe nicht mehr kennt.
 --
 -- Geht etwas nicht, bricht die Funktion mit einer kurzen Meldung ab (bei
 -- PostgREST im Feld message) und ändert nichts:
@@ -285,6 +301,45 @@ create table if not exists freizeit_standort (
   foreign key (raum, person) references freizeit_person (raum, person) on delete cascade
 );
 
+-- KALENDER: Wer eingeladen ist, kann dem Gastgeber zeigen, wann er laut seinem
+-- Google Kalender belegt ist. Wer teilt, hat hier genau eine Zeile: token ist
+-- Googles Freigabe (refresh token, nur „belegt oder frei“), zeiten die letzte
+-- Antwort als {"<Montag>": [[von, bis], …]}, stand, von wann sie ist, geholt,
+-- wann zuletzt gefragt wurde. fehler = 'getrennt': Google kennt die Freigabe
+-- nicht mehr. Mit der Person geht die Zeile (Fremdschlüssel).
+create table if not exists freizeit_kalender (
+  raum     text not null,
+  person   text not null,
+  token    text not null,
+  zeiten   jsonb,
+  stand    timestamptz,
+  geholt   timestamptz,
+  fehler   text,
+  angelegt timestamptz not null default now(),
+  primary key (raum, person),
+  foreign key (raum, person) references freizeit_person (raum, person) on delete cascade
+);
+
+-- Wer gerade bei Google ist, um zuzustimmen: Der Antrag kommt von dort mit
+-- zurück und sagt, wessen Kalender es ist. Gilt eine Stunde, einmal.
+create table if not exists freizeit_kalender_antrag (
+  antrag   text primary key,
+  raum     text not null,
+  person   text not null,
+  angelegt timestamptz not null default now(),
+  foreign key (raum, person) references freizeit_person (raum, person) on delete cascade
+);
+
+-- Freigaben, die nicht mehr gebraucht werden: Die Edge Function gibt sie bei
+-- Google zurück und löscht sie dann hier. Hinein kommen sie von selbst, wenn
+-- eine Zeile aus freizeit_kalender verschwindet – gleich, warum.
+create table if not exists freizeit_kalender_ende (
+  token    text primary key,
+  raum     text not null,
+  person   text not null,
+  angelegt timestamptz not null default now()
+);
+
 alter table freizeit_person enable row level security;
 alter table freizeit_bock enable row level security;
 alter table freizeit_gastgeber enable row level security;
@@ -293,6 +348,9 @@ alter table freizeit_nachricht enable row level security;
 alter table freizeit_einstellung enable row level security;
 alter table freizeit_highlight enable row level security;
 alter table freizeit_standort enable row level security;
+alter table freizeit_kalender enable row level security;
+alter table freizeit_kalender_antrag enable row level security;
+alter table freizeit_kalender_ende enable row level security;
 
 -- Erst weg, dann neu: Ändert sich eine Signatur oder ein Rückgabetyp,
 -- verweigert "create or replace" den Dienst. Die Funktionen der ersten
@@ -322,9 +380,9 @@ drop function if exists freizeit_push_schluessel_setzen(text, text);
 drop function if exists freizeit_offen(text, text, text);
 drop function if exists freizeit_standort(text, text, jsonb, boolean, text);
 
--- Sieben Helfer für die sieben Funktionen. Von außen lassen sie sich nicht
+-- Sieben Helfer für die neun Funktionen. Von außen lassen sie sich nicht
 -- aufrufen (siehe unten), und sie laufen mit den Rechten dessen, der sie
--- aufruft – aus den sieben Funktionen heraus also mit denen des Besitzers.
+-- aufruft – aus den neun Funktionen heraus also mit denen des Besitzers.
 
 -- Aus dem Code der Raum – oder 'ungültiger Code'.
 create or replace function freizeit_raum(p_code text)
@@ -409,9 +467,16 @@ language sql stable set search_path = public, pg_temp as $$
                 when o.zeit > now() - interval '7 days'
                 then jsonb_build_object('geo', jsonb_build_array(o.breite, o.laenge), 'genau', o.genau,
                        'zeit', to_char(o.zeit at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'))
-                else '{}'::jsonb end as standort
+                else '{}'::jsonb end as standort,
+           -- Die belegten Zeiten ebenso.
+           case when k.person is null or (p_rolle <> 'gastgeber' and p.person is distinct from p_person) then null
+                when k.fehler is not null then jsonb_build_object('fehler', k.fehler)
+                when k.zeiten is not null
+                then jsonb_build_object('z', k.zeiten, 'stand', to_char(k.stand at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'))
+                else '{}'::jsonb end as kalender
       from freizeit_person p cross join gast
       left join freizeit_standort o on o.raum = p.raum and o.person = p.person
+      left join freizeit_kalender k on k.raum = p.raum and k.person = p.person
      where p.raum = p_raum
        and (p_rolle = 'gastgeber' or p.person = gast.id or (p_rolle = 'mitglied' and p.person = p_person)))
   select jsonb_build_object(
@@ -422,6 +487,7 @@ language sql stable set search_path = public, pg_temp as $$
                        then jsonb_build_object('zuletzt', to_char(s.zuletzt_offen at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'))
                        else '{}'::jsonb end
                || case when s.standort is not null then jsonb_build_object('standort', s.standort) else '{}'::jsonb end
+               || case when s.kalender is not null then jsonb_build_object('kalender', s.kalender) else '{}'::jsonb end
              order by s.angelegt, s.kennung)
         from sicht s), '[]'::jsonb),
     'bock', coalesce((
@@ -778,6 +844,172 @@ begin
   return freizeit_stand(v_raum, p_person, v_rolle);
 end $$;
 
+-- KALENDER -----------------------------------------------------------------
+--
+-- Wer eingeladen ist, kann dem Gastgeber zeigen, wann er laut seinem Google
+-- Kalender belegt ist – nur die Zeiten, keine Titel: freiwillig, und bis er
+-- damit aufhört. Der Weg:
+--
+--   1. freizeit_kalender_antrag merkt sich, wer es ist, und gibt einen
+--      zufälligen Antrag heraus. Mit ihm schickt die App zu Google.
+--   2. Google fragt, ob das in Ordnung ist, und schickt zurück auf
+--      kalender.html. Die gibt Antrag und Code der Edge Function
+--      freizeit-kalender (supabase/functions).
+--   3. Die holt dafür bei Google die Freigabe und legt sie hier ab
+--      (freizeit_kalender_neu). Ab dann fragt sie alle fünf Minuten nach
+--      (pg_cron, unten) – auch, wenn die App zu ist.
+--
+-- Einen Gastgeber mit hinterlegtem Schlüssel muss es geben, wie beim Standort.
+create or replace function freizeit_kalender_antrag(p_code text, p_person text, p_schluessel text default null)
+returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_raum   text := freizeit_raum(p_code);
+  v_rolle  text;
+  v_antrag text := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
+begin
+  perform freizeit_kennung(p_person);
+  perform freizeit_hash(p_schluessel);
+  perform pg_advisory_xact_lock(hashtext('freizeit:raum'), hashtext(v_raum));
+  v_rolle := freizeit_rolle(v_raum, p_person, p_schluessel);
+  if v_rolle = 'gast' then
+    raise exception 'unbekannte Person';
+  end if;
+  if v_rolle = 'gastgeber' or not exists (select 1 from freizeit_gastgeber where raum = v_raum) then
+    raise exception 'nur für Eingeladene';
+  end if;
+  -- Je Person gilt nur der letzte Antrag – so bleiben auch keine liegen.
+  delete from freizeit_kalender_antrag
+   where (raum = v_raum and person = p_person) or angelegt < now() - interval '1 hour';
+  insert into freizeit_kalender_antrag (antrag, raum, person) values (v_antrag, v_raum, p_person);
+  return jsonb_build_object('antrag', v_antrag);
+end $$;
+
+-- Aufhören: Zeiten und Freigabe sind hier sofort weg, bei Google gibt sie die
+-- Edge Function zurück. Auch ein offener Antrag gilt dann nicht mehr. Wer
+-- nichts teilt, bekommt keinen Fehler, nur den Stand.
+create or replace function freizeit_kalender_aus(p_code text, p_person text, p_schluessel text default null)
+returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_raum  text := freizeit_raum(p_code);
+  v_rolle text;
+begin
+  perform freizeit_kennung(p_person);
+  perform freizeit_hash(p_schluessel);
+  perform pg_advisory_xact_lock(hashtext('freizeit:raum'), hashtext(v_raum));
+  v_rolle := freizeit_rolle(v_raum, p_person, p_schluessel);
+  if v_rolle = 'gast' then
+    raise exception 'unbekannte Person';
+  end if;
+  delete from freizeit_kalender_antrag where raum = v_raum and person = p_person;
+  delete from freizeit_kalender where raum = v_raum and person = p_person;
+  return freizeit_stand(v_raum, p_person, v_rolle);
+end $$;
+
+-- Verschwindet eine Zeile, kommt ihre Freigabe auf die Liste zum Zurückgeben.
+-- Eine, die Google schon nicht mehr kennt, braucht das nicht.
+create or replace function freizeit_kalender_merken()
+returns trigger
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if old.fehler is null then
+    insert into freizeit_kalender_ende (token, raum, person) values (old.token, old.raum, old.person)
+      on conflict (token) do nothing;
+  end if;
+  return null;
+end $$;
+
+create or replace trigger freizeit_kalender_merken
+  after delete on freizeit_kalender
+  for each row execute function freizeit_kalender_merken();
+
+-- Für die Edge Function (nur service_role): zu wem ein Antrag gehört –
+-- {"name": …, "gastgeber": …} oder null, wenn es ihn nicht (mehr) gibt.
+create or replace function freizeit_kalender_wer(p_antrag text)
+returns jsonb
+language sql stable security definer set search_path = public, pg_temp as $$
+  select jsonb_build_object('name', p.name, 'gastgeber', g.name)
+    from freizeit_kalender_antrag a
+    join freizeit_person p on p.raum = a.raum and p.person = a.person
+    join freizeit_person g on g.raum = a.raum and g.person = freizeit_gastgeber_von(a.raum)
+   where a.antrag = p_antrag and a.angelegt > now() - interval '1 hour';
+$$;
+
+-- Für die Edge Function (nur service_role): die Freigabe zu einem Antrag
+-- ablegen; der ist damit verbraucht. Zurück kommt {"raum", "person"} oder
+-- null. Gab es schon eine Freigabe, ersetzt die neue sie. Zurückgegeben wird
+-- die alte nicht, und was von dieser Person noch darauf wartet, auch nicht
+-- mehr: Google nähme sonst die neue gleich mit zurück.
+create or replace function freizeit_kalender_neu(p_antrag text, p_token text)
+returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_raum   text;
+  v_person text;
+begin
+  if p_token is null or octet_length(p_token) not between 10 and 2000 then
+    raise exception 'ungültige Freigabe';
+  end if;
+  delete from freizeit_kalender_antrag
+   where antrag = p_antrag and angelegt > now() - interval '1 hour'
+   returning raum, person into v_raum, v_person;
+  if v_raum is null then
+    return null;
+  end if;
+  insert into freizeit_kalender (raum, person, token, geholt) values (v_raum, v_person, p_token, now())
+    on conflict (raum, person) do update
+      set token = excluded.token, zeiten = null, stand = null, fehler = null, geholt = now();
+  delete from freizeit_kalender_ende where raum = v_raum and person = v_person;
+  return jsonb_build_object('raum', v_raum, 'person', v_person);
+end $$;
+
+-- Für die Edge Function (nur service_role): wen sie bei Google nachfragen soll
+-- und welche Freigaben zurückgehen. Wer in den letzten zwei Minuten dran war,
+-- ist nicht dabei – so fragt Google auch nicht öfter, wer die Function von
+-- außen anstößt.
+create or replace function freizeit_kalender_liste()
+returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v jsonb;
+begin
+  with dran as (
+    update freizeit_kalender set geholt = now()
+     where fehler is null and (geholt is null or geholt < now() - interval '2 minutes')
+    returning raum, person, token)
+  select jsonb_build_object(
+    'kalender', coalesce((select jsonb_agg(jsonb_build_object('raum', d.raum, 'person', d.person, 'token', d.token)) from dran d), '[]'::jsonb),
+    'ende', coalesce((select jsonb_agg(e.token) from freizeit_kalender_ende e), '[]'::jsonb))
+    into v;
+  return v;
+end $$;
+
+-- Für die Edge Function (nur service_role): was Google geantwortet hat.
+-- p_fehler = 'getrennt': Google kennt die Freigabe nicht mehr. Nur, solange
+-- noch dieselbe Freigabe dasteht – wer inzwischen aufgehört oder neu verbunden
+-- hat, bekommt keine alten Zeiten.
+create or replace function freizeit_kalender_zeiten(p_raum text, p_person text, p_token text, p_zeiten jsonb, p_fehler text default null)
+returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if p_fehler is null and (p_zeiten is null or jsonb_typeof(p_zeiten) <> 'object' or octet_length(p_zeiten::text) > 30000) then
+    raise exception 'ungültige Zeiten';
+  end if;
+  update freizeit_kalender
+     set zeiten = case when p_fehler is null then p_zeiten end,
+         stand = case when p_fehler is null then now() end,
+         fehler = p_fehler
+   where raum = p_raum and person = p_person and token = p_token;
+end $$;
+
+-- Für die Edge Function (nur service_role): bei Google zurückgegeben.
+create or replace function freizeit_kalender_zurueck(p_tokens text[])
+returns void
+language sql security definer set search_path = public, pg_temp as $$
+  delete from freizeit_kalender_ende where token = any (coalesce(p_tokens, '{}'::text[]));
+$$;
+
 -- PUSH ---------------------------------------------------------------------
 --
 -- Der Gastgeber meldet sein Gerät an (p_an = true) oder ab (false). p_abo ist
@@ -988,18 +1220,38 @@ begin
   end if;
 end $$;
 
--- Nur die sieben Funktionen sind erreichbar – die Tabellen und die Helfer nicht;
--- die sechs für die Edge Function nur mit dem Schlüssel des Betreibers.
+-- Alle fünf Minuten die geteilten Kalender auffrischen: pg_cron ruft die Edge
+-- Function freizeit-kalender – nur, wenn jemand teilt oder eine Freigabe
+-- zurückgeht.
+do $$
+begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron')
+     and exists (select 1 from pg_extension where extname = 'pg_net') then
+    perform cron.schedule('freizeit-kalender', '*/5 * * * *', $cron$select net.http_post(
+      url := 'https://vjyohppohmvhhxgwouti.supabase.co/functions/v1/freizeit-kalender',
+      body := '{}'::jsonb,
+      headers := '{"Content-Type": "application/json"}'::jsonb,
+      timeout_milliseconds := 30000)
+      where exists (select 1 from public.freizeit_kalender where fehler is null)
+         or exists (select 1 from public.freizeit_kalender_ende)$cron$);
+  end if;
+end $$;
+
+-- Nur die neun Funktionen sind erreichbar – die Tabellen und die Helfer nicht;
+-- die elf für die Edge Functions nur mit dem Schlüssel des Betreibers.
 -- Supabase gibt neuen Tabellen und Funktionen von sich aus Rechte für anon und
 -- authenticated, Postgres jeder Funktion eins für alle (public). Deshalb erst
 -- alles weg, dann das eine Recht dazu.
 revoke all on table freizeit_person, freizeit_bock, freizeit_gastgeber, freizeit_push, freizeit_nachricht, freizeit_einstellung,
-                    freizeit_highlight, freizeit_standort
+                    freizeit_highlight, freizeit_standort, freizeit_kalender, freizeit_kalender_antrag, freizeit_kalender_ende
   from public, anon, authenticated, service_role;
 revoke all on function freizeit_ich(text, text, text, text), freizeit_lesen(text, text, text),
                        freizeit_bock(text, text, text, boolean, jsonb, text), freizeit_weg(text, text, text, text),
                        freizeit_push(text, text, text, jsonb, boolean), freizeit_offen(text, text, text),
                        freizeit_standort(text, text, jsonb, boolean, text),
+                       freizeit_kalender_antrag(text, text, text), freizeit_kalender_aus(text, text, text), freizeit_kalender_merken(),
+                       freizeit_kalender_wer(text), freizeit_kalender_neu(text, text), freizeit_kalender_liste(),
+                       freizeit_kalender_zeiten(text, text, text, jsonb, text), freizeit_kalender_zurueck(text[]),
                        freizeit_push_offen(), freizeit_push_fertig(bigint[], text[]), freizeit_push_anstossen(),
                        freizeit_push_schluessel(), freizeit_push_schluessel_setzen(text, text),
                        freizeit_highlight_raeume(), freizeit_highlight_melden(text, text[]),
@@ -1009,11 +1261,14 @@ revoke all on function freizeit_ich(text, text, text, text), freizeit_lesen(text
 grant execute on function freizeit_ich(text, text, text, text), freizeit_lesen(text, text, text),
                           freizeit_bock(text, text, text, boolean, jsonb, text), freizeit_weg(text, text, text, text),
                           freizeit_push(text, text, text, jsonb, boolean), freizeit_offen(text, text, text),
-                          freizeit_standort(text, text, jsonb, boolean, text)
+                          freizeit_standort(text, text, jsonb, boolean, text),
+                          freizeit_kalender_antrag(text, text, text), freizeit_kalender_aus(text, text, text)
   to anon;
 grant execute on function freizeit_push_offen(), freizeit_push_fertig(bigint[], text[]),
                           freizeit_push_schluessel(), freizeit_push_schluessel_setzen(text, text),
-                          freizeit_highlight_raeume(), freizeit_highlight_melden(text, text[])
+                          freizeit_highlight_raeume(), freizeit_highlight_melden(text, text[]),
+                          freizeit_kalender_wer(text), freizeit_kalender_neu(text, text), freizeit_kalender_liste(),
+                          freizeit_kalender_zeiten(text, text, text, jsonb, text), freizeit_kalender_zurueck(text[])
   to service_role;
 
 -- PostgREST die neuen Funktionen sofort zeigen, statt auf den nächsten

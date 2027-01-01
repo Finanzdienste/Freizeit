@@ -131,9 +131,11 @@ größeren Änderungen den passenden Abschnitt lesen.
   Schlüssel. Tests nutzen „Kim“ und „Jo“, Gastgeber ist „Tobi“. Der
   service_role-Schlüssel von Supabase gehört nie in die App.
 - Supabase (supabase/, Projekt vjyohppohmvhhxgwouti): SQL und die Edge
-  Function `freizeit-push` spielt Claude selbst über den Supabase-Connector
-  ein, nachdem test-sql und test-push-senden grün sind. Die Function als eine
-  Datei (`node werkzeug/push-buendeln.mjs`, verify_jwt aus), zuerst. Beim SQL
+  Functions `freizeit-push` und `freizeit-kalender` spielt Claude selbst über
+  den Supabase-Connector ein, nachdem test-sql, test-push-senden und
+  test-kalender-holen grün sind. Die Function als eine Datei (`node
+  werkzeug/push-buendeln.mjs [freizeit-kalender]`, verify_jwt aus), zuerst. Das
+  Google-Geheimnis trägt nur Tobi bei Supabase ein. Beim SQL
   nur die geänderten Teile, wörtlich aus gemeinsam.sql, als Migration; danach
   `md5(prosrc)` der freizeit-Funktionen gegen einen PGlite-Lauf der Datei
   vergleichen (was Tobi früher im Dashboard einfügte, steht dort mit CRLF).

@@ -9,9 +9,14 @@
  * der gilt. Für die anderen baut naturIdeen() eine Idee (mit naturziel: true).
  * Sie stehen unter „Was immer geht“ hinter denen aus dem Katalog: in Hamburg
  * bei „Natur & Draußen“, außerhalb bei „Ausflüge“ – was näher liegt, zuerst.
+ *
+ * Wer im Programm nach der Kategorie „Natur“ filtert, sieht sie auch dort
+ * (naturZiele): Termine dieser Art gibt es fast nie.
  */
-import { sichererLink } from './text.js';
-import { ideenBereinigen } from './ideen.js';
+import { sichererLink, REGIONEN } from './text.js';
+import { ideenBereinigen, inSaison } from './ideen.js';
+import { passt } from './filter.js';
+import { entfernung } from './standort.js';
 
 /** Die vier Gruppen: Kennung (Farbe --natur-… in styles.css), Name, kurz für die Legende. */
 export const GRUPPEN = [
@@ -60,6 +65,7 @@ export function naturBereinigen(roh, fehler = []) {
     text: text(g.text),
     dauer: text(g.dauer),
     wo: g.wo === 'ausflug' ? 'ausflug' : 'hamburg',
+    region: Object.hasOwn(REGIONEN, g.region) ? g.region : '',
     kostet: g.kostet === true,
     link: sichererLink(g.link),
     bahn: minuten(g.bahn),
@@ -104,4 +110,28 @@ export function naturIdeen(gebiete, katalog) {
     orte: [{ name: g.name, geo: g.start }],
   }));
   return ideenBereinigen({ version: 1, ideen }).map((x) => ({ ...x, naturziel: true }));
+}
+
+/** Ideen mit Fläche oder Weg kennen ihre Karte (aufKarte) und die Region des Ziels (gegend) – der Katalog nennt außerhalb Hamburgs keine. */
+export function mitFlaeche(ideen, gebiete) {
+  const ziele = new Map(gebiete.map((g) => [naturSchluessel(g), g]));
+  return ideen.map((x) => (ziele.has(x.schluessel) ? { ...x, aufKarte: true, gegend: ziele.get(x.schluessel).region } : x));
+}
+
+/**
+ * Was zum Filter „Natur“ im Programm gehört: alle Naturziele und die Ideen
+ * aus „Natur & Draußen“, die im Monat von `iso` Saison haben – mit denselben
+ * Filtern wie die Termine (Regionen, Umkreis, kostenlos …). Mit Bezugspunkt
+ * das Nächste zuerst; was schon abgehakt war (`vorher`), steht hinten.
+ * Ist eine andere Kategorie gewählt oder keine: nichts.
+ */
+export function naturZiele(ideen, f, iso, vorher = new Set()) {
+  if (f.kategorie !== 'Natur') return [];
+  const weite = (x) => entfernung(f.bezug, x.geo) ?? Infinity;
+  const gemacht = (x) => (vorher.has(x.schluessel) ? 1 : 0);
+  return ideen.filter((x) => (x.kat === 'natur' || x.aufKarte) && inSaison(x, Number(iso.slice(5, 7)))
+    && passt({ ...x, kategorie: 'Natur', region: x.region || x.gegend || '' }, f))
+    .map((x) => ({ x, km: weite(x), hinten: gemacht(x) }))
+    .sort((a, b) => a.hinten - b.hinten || (a.km === b.km ? 0 : a.km - b.km))
+    .map(({ x }) => x);
 }

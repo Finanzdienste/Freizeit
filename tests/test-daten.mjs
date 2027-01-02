@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { programmBereinigen } from '../js/daten.js';
 import { ideenBereinigen, KATEGORIEN, WIRKUNG, WO, DAUER } from '../js/ideen.js';
 import { beginn, plusTage, wochentag } from '../js/zeit.js';
-import { REGIONEN, DRAUSSEN, istOnline, AUSGEBLENDET } from '../js/text.js';
+import { REGIONEN, ORTE, DRAUSSEN, istOnline, AUSGEBLENDET } from '../js/text.js';
 import { filmeBereinigen } from '../js/filme.js';
 import {
   naturBereinigen, naturIdeen, naturSchluessel, GRUPPEN,
@@ -283,6 +283,8 @@ if (existsSync(path.join(ORDNER, 'natur.json'))) {
     alle(ziele, (x) => [x.auto, x.bahn].some((m) => Number.isInteger(m) && m > 0 && m <= 60), 'natur: höchstens eine Stunde – mit dem Auto oder mit Bus & Bahn');
     alle(ziele, (x) => (x.bahn === undefined) === (x.halt === undefined), 'natur: zu bahn gehört halt, die Haltestelle');
     alle(ziele, (x) => jaNein(x.kostet) && (x.link === undefined || LINK.test(x.link)) && (x.wo === undefined || x.wo === 'ausflug'), 'natur: kostet true/false, Link mit http(s), wo nur „ausflug“');
+    const ausflug = new Set(lies('ideen.json').ideen.filter((x) => x.wo === 'ausflug').map((x) => `i:${x.id}`));
+    alle(ziele, (x) => (x.wo === 'ausflug' || ausflug.has(naturSchluessel(x)) ? ORTE.some(([k]) => k === x.region && k !== 'HH') : x.region === undefined), 'natur: außerhalb Hamburgs eine region – danach filtert das Programm');
     const fehler = [];
     const sauber = naturBereinigen(n, fehler);
     check(!fehler.length && sauber && sauber.length === ziele.length && naturIdeen(sauber, katalog).length === ziele.filter((x) => !x.idee).length,

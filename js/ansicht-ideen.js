@@ -36,6 +36,7 @@ import { meinBock, aktuell, istAbgehakt } from './speicher.js';
 import { treffer, rolle, gastgeberName } from './gemeinsam.js';
 import { bezugVon, entfernung, entfernungText } from './standort.js';
 import { filterLeiste, chipsIdeen } from './ansicht-filter.js';
+import { whatsappLink } from './teilen.js';
 
 const MIT_TEXT = { allein: 'allein', 'zu zweit': 'zu zweit', gruppe: 'in der Gruppe' };
 const mitText = (mit) => (mit.length === 3 ? 'allein oder gemeinsam' : mit.map((m) => MIT_TEXT[m]).join(' oder '));
@@ -126,7 +127,7 @@ const HAKEN = '<svg class="haken" viewBox="0 0 24 24" aria-hidden="true" focusab
 /** „Gemacht“ – hier und auf der Karte (ansicht-natur.js); getippt wird in app.js, abhaken. */
 export const gemachtKnopf = (schluessel, bereich) => `<button type="button" class="knopf gemacht" data-aktion="abhaken" data-idee="${esc(schluessel)}" data-bereich="${bereich}" aria-pressed="${istAbgehakt(schluessel)}">${HAKEN}<span>Gemacht</span></button>`;
 
-/** Eine Idee als Karte. `bereich` sagt, in welchem Abschnitt sie steht. */
+/** Eine Idee als Karte. `bereich` sagt, in welchem Abschnitt sie steht; ctx.tag ist der Vorschlag fürs Einplanen. */
 export function ideeKarte(x, ctx, bereich) {
   merkeEintrag(x);
   const { heute, ui, bil } = ctx;
@@ -187,10 +188,11 @@ export function ideeKarte(x, ctx, bereich) {
       <button type="button" class="knopf" data-aktion="planen" data-idee="${esc(x.schluessel)}" data-bereich="${bereich}" aria-expanded="${ui.planen === hier}">Einplanen</button>
       ${gemachtKnopf(x.schluessel, bereich)}
       ${gemacht ? `<button type="button" class="knopf mehr" data-aktion="gemacht" data-idee="${esc(x.schluessel)}" data-bereich="${bereich}" aria-expanded="${ui.bewerten === hier}">Wie war's?</button>` : ''}
+      <a class="knopf mehr" href="${esc(whatsappLink(x))}" target="_blank" rel="noopener">WhatsApp</a>
       ${x.aufKarte ? `<button type="button" class="textknopf mehr" data-aktion="idee-karte" data-idee="${esc(x.schluessel)}">Auf der Karte</button>` : ''}
       ${x.link ? `<a class="quelle mehr" href="${esc(x.link)}" target="_blank" rel="noopener">Info</a>` : ''}
     </div>
-    ${ui.planen === hier ? planenForm(x, bereich, heute) : ''}
+    ${ui.planen === hier ? planenForm(x, bereich, heute, { tag: ctx.tag }) : ''}
     ${ui.bewerten === hier ? bewertenForm(x.schluessel, heute) : ''}
   </div></article>`;
 }

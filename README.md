@@ -137,6 +137,8 @@ Umgebung zuerst); bei mehreren Treffern tippt man den richtigen an. Dann:
 - **Reihenfolge am Tag: Entfernung** (im Filter) stellt das Nächste nach oben
   (Eingeplantes bleibt oben, Online & TV steht hinten), auch unter „Läuft
   heute“. Ohne Standort gibt es nur „Beste zuerst“ und „Uhrzeit“.
+- Der Filter **Natur** (Kategorie) zeigt dazu die Naturziele, das Nächste
+  zuerst (siehe „Natur auf der Karte“).
 - Auf der Karte steht der Bezugspunkt als dunkler Punkt („Du“ bzw. der Name
   der Adresse), mit Umkreis als gestrichelter Kreis.
 
@@ -166,7 +168,8 @@ Kategorie, eine **Wirkung** und einen Rahmen:
 
 Gefiltert wird mit dem eigenen Filter-Knopf von „Was immer geht“ (Wirkung, Wo, Rahmen, „Nur Neues“, „auch
 außerhalb der Saison“); mehrere Wirkungen müssen alle zutreffen. Diese Filter wirken nur
-auf die Ideen, die der Termine nur auf die Termine. Bei
+auf die Ideen, die der Termine nur auf die Termine (und bei „Natur“ auf die
+Naturziele im Programm). Aufgeklappt geht jede Idee per **WhatsApp** weiter. Bei
 Ideen mit Ort stehen die Orte mit Link, Preis und Zeiten dabei, auf der
 Karte als gestrichelte Marker.
 
@@ -254,6 +257,12 @@ ist es dieselbe – mit deren Titel, Text und Haken. Die anderen kommen aus
 aus dem Katalog, die nahen zuerst: in Hamburg bei „Natur & Draußen“, außerhalb
 bei „Ausflüge“. Aufgeklappt führt **Auf der Karte** zur Fläche, im Schild führt
 „bei „Was immer geht““ zurück. Ein geteilter Link öffnet die Idee.
+
+Wer im Programm als Kategorie **Natur** wählt, sieht sie auch dort
+(`naturZiele` in js/natur.js): alle Naturziele und die Ideen aus „Natur &
+Draußen“, mit Standort das Nächste zuerst, die ersten zehn offen, Abgehaktes
+hinten. Regionen, Umkreis, kostenlos, drinnen/draußen und die Saison gelten
+mit.
 
 ### IMDb Top 250
 
@@ -977,6 +986,7 @@ zuerst, damit kleine obenauf liegen:
 | `id` · `name` | Kennung (nie ändern, daran hängen Bock und „Gemacht“) und Name |
 | `art` | `wald`, `heide`, `moor` oder `wasser` |
 | `idee` | `id` der Idee in `daten/ideen.json`, wenn der Katalog das Ziel schon kennt – dann ohne die nächste Zeile |
+| `region` | außerhalb Hamburgs: in welcher Region das Ziel im Filter steht (wie im Programm, etwa `LG`) |
 | `text` · `dauer` · `wo` · `kostet` · `link` | wie bei den Ideen: ein Satz (bis 200 Zeichen), `kurz`, `halbtags` oder `ganztags`, `ausflug` außerhalb Hamburgs, `true` bei Eintritt, Info-Link |
 | `auto` · `bahn` · `halt` | Minuten ab Wandsbek und die Haltestelle; eins von beiden höchstens 60. Ohne `bahn` gibt es keine brauchbare Verbindung |
 | `start` | der Einstieg, zu dem die Route führt: nahe der Haltestelle oder der Parkplatz |

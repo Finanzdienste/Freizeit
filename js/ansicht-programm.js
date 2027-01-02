@@ -29,6 +29,10 @@
  * Termin selbst: an seinen Tag, die Karte aufgeklappt und im Blick
  * (app.js, zuEintrag – wie aus „Wir“).
  *
+ * Mit dem Filter „Natur“ stehen die Naturziele (natur.js) dabei: am Tag unter
+ * den Terminen, in Woche und Monat gleich oben – Termine dieser Art gibt es
+ * fast nie.
+ *
  * Alle drei teilen den Kopf: die Ansicht, blättern (‹ ›, „Heute“, auch
  * Wischen), Filter mit Chips und Zähler. Überall dieselbe Auswahl: Filter und
  * 21:30-Regel (filter.js). Nach dem Programm reichen Konzerte der eigenen
@@ -53,10 +57,11 @@ import { meinBock } from './speicher.js';
 import {
   andere, treffer as istTreffer, rolle, gastgeberName, gastgeberGenitiv,
 } from './gemeinsam.js';
-import { geplante } from './ideen.js';
+import { geplante, bilanz } from './ideen.js';
+import { naturZiele } from './natur.js';
 import { belegtAm, bekannt } from './zeiten.js';
 import { filterLeiste, chipsProgramm } from './ansicht-filter.js';
-import { planenForm, meldungBox } from './ansicht-ideen.js';
+import { planenForm, meldungBox, ideeKarte } from './ansicht-ideen.js';
 
 /** Die drei Ansichten, vom Tag zum Überblick. */
 export const ANSICHTEN = [['tag', 'Tag'], ['woche', 'Woche'], ['monat', 'Monat']];
@@ -278,6 +283,26 @@ function hinweiseKasten(p) {
   return kasten('hinweise', 'Hinweise', inhalt, { vorschau: p.hinweise.map((h) => h.titel).filter(Boolean).join(' · '), id: 'abschnitt-hinweise' });
 }
 
+/** So viele Naturziele stehen offen da, der Rest eingeklappt. */
+const NATUR_OFFEN = 10;
+
+/**
+ * Der Filter „Natur“: Naturziele haben keinen Termin – sie stehen hier mit
+ * denselben Karten wie unter „Was immer geht“, mit Standort das Nächste zuerst.
+ */
+function naturListe(ziele, st, f, heute, ui, tag) {
+  if (!ziele.length) return '';
+  const ctx = { heute, ui: ui.ideenUi, bil: bilanz(st.verlauf), tag };
+  const karten = (liste) => liste.map((x) => ideeKarte(x, ctx, 'prog')).join('');
+  const rest = ziele.slice(NATUR_OFFEN);
+  return `<section class="tag" id="natur-ziele" aria-label="Naturziele">
+    ${teilKopf('Naturziele', ziele.length, 'natur')}
+    <p class="fein">Gehen jeden Tag, ohne Termin. ${f.bezug ? 'Das Nächste zuerst.' : 'Nach Entfernung geht es, wenn dein Standort festgelegt ist. <button type="button" class="textknopf" data-aktion="standort-festlegen">Standort festlegen</button>'}</p>
+    ${karten(ziele.slice(0, NATUR_OFFEN))}
+    ${rest.length ? kasten('natur-weitere', f.bezug ? 'Weiter weg' : 'Weitere', karten(rest), { zahl: rest.length, vorschau: rest.slice(0, 3).map((x) => x.titel).join(' · '), id: 'natur-weitere' }) : ''}
+  </section>`;
+}
+
 /** Ein leerer Tag sagt, woran es liegt. */
 function leerText(p, d, st, f) {
   if (d > p.bis) return 'Für diesen Tag gibt es noch kein Programm – nur Konzerte deiner Künstler und Eingeplantes stehen schon fest.';
@@ -393,7 +418,7 @@ function tagAnsicht(p, st, heute, d, plaene, ctx = {}) {
       return liste.length ? `${teilKopf(titel, liste.length, key)}${liste.map(k).join('')}` : '';
     }).join('');
   }
-  const leer = td.termine.length || (td.geplant.length && d > p.bis) ? '' : `<div class="leer-klein">${leerText(p, d, st, f)}</div>`;
+  const leer = ctx.natur || td.termine.length || (td.geplant.length && d > p.bis) ? '' : `<div class="leer-klein">${leerText(p, d, st, f)}</div>`;
 
   // Die Hülle begrenzt die klebende Tagesleiste: Bei „Was immer geht“ scrollt sie mit weg.
   return `<div class="tag-huelle">
@@ -404,6 +429,7 @@ function tagAnsicht(p, st, heute, d, plaene, ctx = {}) {
       ${zeit}
       ${geplant}${termine}${leer}
     </section>
+    ${ctx.natur || ''}
     ${laufendKasten(laufendZwischen(p, d, d, f), d === heute ? 'Läuft heute' : 'Läuft an dem Tag', { heute, tag: d, ctx })}
   </div>`;
 }
@@ -562,10 +588,22 @@ export function programmZahl(p, st, heute, ui) {
   return tage.filter((d) => d >= heute).reduce((n, d) => n + termineAm(p, d, f).liste.length, 0);
 }
 
+/** Die Naturziele zum Filter „Natur“ (sonst keine) – ui.ideen und ui.ideenUi kommen aus app.js. */
+const zieleZu = (p, st, heute, ui) => (p && ui.ideen
+  ? naturZiele(ui.ideen, filterFuer(st), gewaehlterTag(p, heute, ui), ui.ideenUi.vorher || new Set(Object.keys(st.abgehakt))) : []);
+
+/** „135 Termine“ – beim Filter „Natur“ „93 Naturziele“, mit Terminen davor: oben und am Knopf im Filter-Blatt. */
+export function programmZahlText(p, st, heute, ui) {
+  const termine = programmZahl(p, st, heute, ui);
+  const ziele = zieleZu(p, st, heute, ui).length;
+  return [termine || !ziele ? anzahl(termine, 'Termin', 'Termine') : '', ziele ? anzahl(ziele, 'Naturziel', 'Naturziele') : ''].filter(Boolean).join(' · ');
+}
+
 /**
  * Der Reiter Programm ohne „Was immer geht“.
  * @param {object} ui  { ansicht: 'tag'|'woche'|'monat', datum: der gewählte Tag,
  *                    planen, planFehler, meldung – fürs Einplanen von Laufendem (app.js, uiIdeen),
+ *                    ideen, ideenUi – alle Ideen und der Stand ihrer Formulare (app.js, uiIdeen), für den Filter „Natur“,
  *                    hinweis – eine Zeile unter dem Kopf (ansicht-teilen.js, teilenHinweis) }
  */
 export function programmAnsicht(p, st, heute, ui) {
@@ -580,11 +618,11 @@ export function programmAnsicht(p, st, heute, ui) {
   const nav = blaettern(ansicht, datum, heute, erster, letzter);
 
   // Rechts in der Filterleiste: wie viele Termine – am Tag und in der Woche dazu, was läuft.
-  const zahl = programmZahl(p, st, heute, { ansicht, datum });
+  const zahlText = programmZahlText(p, st, heute, { ...ui, ansicht, datum });
   let laufend = [];
   if (ansicht === 'tag') laufend = laufendZwischen(p, datum, datum, f);
   if (ansicht === 'woche') laufend = laufendZwischen(p, montag(datum) < heute ? heute : montag(datum), plusTage(montag(datum), 6), f);
-  const zaehler = `${anzahl(zahl, 'Termin', 'Termine')}${laufend.length ? ` · <button type="button" class="textknopf" data-aktion="zu-laufend">${laufend.length} laufend</button>` : ''}`;
+  const zaehler = `${zahlText}${laufend.length ? ` · <button type="button" class="textknopf" data-aktion="zu-laufend">${laufend.length} laufend</button>` : ''}`;
 
   // „Heute“ steht fest oben neben Tag/Woche/Monat – immer da, ausgegraut, wenn man schon bei heute ist.
   // Neben ‹ › darf nichts auftauchen: Wer oft auf › tippt, träfe es sonst aus Versehen.
@@ -604,7 +642,8 @@ export function programmAnsicht(p, st, heute, ui) {
 
   // Einplanen von Laufendem: welches Formular offen ist, sein Fehler, die Meldung danach.
   const ctx = { planen: ui.planen || '', planFehler: ui.planFehler || '', meldung: ui.meldung || null };
-  if (ansicht === 'woche') return `${kopf}${wocheAnsicht(p, st, heute, montag(datum), plaene, ctx)}`;
-  if (ansicht === 'monat') return `${kopf}${monatAnsicht(p, st, heute, monatVon(datum), datum, plaene)}`;
-  return `${kopf}${tagAnsicht(p, st, heute, datum, plaene, ctx)}`;
+  const natur = naturListe(zieleZu(p, st, heute, { ...ui, datum }), st, f, heute, ui, datum);
+  if (ansicht === 'woche') return `${kopf}${natur}${wocheAnsicht(p, st, heute, montag(datum), plaene, ctx)}`;
+  if (ansicht === 'monat') return `${kopf}${natur}${monatAnsicht(p, st, heute, monatVon(datum), datum, plaene)}`;
+  return `${kopf}${tagAnsicht(p, st, heute, datum, plaene, { ...ctx, natur })}`;
 }

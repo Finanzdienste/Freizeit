@@ -75,11 +75,12 @@ export function whatsappText(eintrag, { app = '' } = {}) {
   const zeilen = [frageText(eintrag), '', `*${eintrag.titel}*`];
   const wann = wannText(eintrag);
   if (wann) zeilen.push(`${eintrag.datum || eintrag.von ? '📅' : '🕒'} ${wann}`);
-  if (eintrag.ort) zeilen.push(`${istOnline(eintrag) ? '📺' : '📍'} ${eintrag.ort}`);
+  if (eintrag.ort && eintrag.ort !== eintrag.titel) zeilen.push(`${istOnline(eintrag) ? '📺' : '📍'} ${eintrag.ort}`);
   if (eintrag.beschreibung) zeilen.push(eintrag.beschreibung);
   if (eintrag.imdb) zeilen.push(`⭐ IMDb Top 250, Platz ${eintrag.imdb}`);
   if (preisSagtWas(eintrag.preis)) zeilen.push(`💶 ${eintrag.preis}`);
-  if (eintrag.anreise) zeilen.push(`🚆 ${eintrag.anreise}`);
+  // Bei Naturzielen gilt der Weg „ab Wandsbek“ – der andere wohnt woanders.
+  if (eintrag.anreise && !eintrag.naturziel) zeilen.push(`🚆 ${eintrag.anreise}`);
   if (eintrag.unsicher) zeilen.push(`⚠️ Noch nicht sicher: ${eintrag.unsicher}`);
   const link = app || sichererLink(eintrag.link);
   if (link) zeilen.push(`🔗 ${link}`);

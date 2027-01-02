@@ -2,7 +2,7 @@
  * Die Naturziele auf der Karte (js/natur.js, js/ansicht-natur.js): Flächen und
  * Wege in vier Farben, der Knopf „Natur“, das Schild mit Weg, Bock und
  * „Gemacht“, dieselben Ziele unter „Was immer geht“ mit dem Weg hin und
- * zurück – und was nicht passieren soll: ein Ziel doppelt, ein Schild, das beim
+ * zurück, der Filter „Natur“ im Programm – und was nicht passieren soll: ein Ziel doppelt, ein Schild, das beim
  * Haken zugeht, ein Fehler, wenn die Datei fehlt.
  */
 import {
@@ -90,6 +90,8 @@ check(await schild.locator('.pop-ort').innerText() === 'Nordwald' && text.includ
   'das Schild: Name, Gruppe und Dauer, ein Satz, der Weg');
 check(await schild.locator('a', { hasText: 'Route' }).getAttribute('href') === 'https://www.google.com/maps/dir/?api=1&destination=53.64,10.06&travelmode=transit'
   && await schild.locator('a', { hasText: 'Info' }).getAttribute('href') === 'https://example.org/nordwald', 'die Route in Google Maps führt mit Bus & Bahn zum Einstieg, daneben die Quelle');
+const waZiel = decodeURIComponent((await schild.locator('a', { hasText: 'WhatsApp' }).getAttribute('href')).split('text=')[1]);
+check(waZiel.includes('*Nordwald*') && waZiel.endsWith('#eintrag=i:nordwald') && !waZiel.includes('Wandsbek'), 'und WhatsApp: der Link führt zum Ziel in der App, ohne den Weg ab Wandsbek');
 check(await schild.locator('[data-zu-idee="i:nordwald"]').count() === 1, 'daneben der Weg zu „Was immer geht“');
 await page.keyboard.press('Escape');
 await ruhe();
@@ -181,9 +183,58 @@ await schild.waitFor();
 check(await schild.locator('.pop-ort').innerText() === 'Bachweg' && await griff.getAttribute('role') === 'button', 'auch mit der Tastatur: Eingabe öffnet das Schild');
 await A.ende({ schliessen: false });
 
+// --- Der Filter „Natur“ im Programm (Tobi, 2.1.2027: „Natur nach entfernung sortiert und da gibt's null Ergebnisse?“)
+{
+  const P = await oeffne({
+    tag: MO, zeit: '10:00', browser: A.page.context().browser(), stand: { version: 2, standort: { art: 'adresse', name: 'Bach', geo: [53.57, 10.07] } },
+  });
+  const q = P.page;
+  const ziele = () => q.$$eval('#natur-ziele .karte h3', (hs) => hs.map((h) => h.textContent));
+  const fuss = async () => (await q.locator('#blatt .blatt-fuss .knopf.haupt').innerText()).trim();
+  check(await q.locator('#natur-ziele').count() === 0, 'ohne den Filter stehen keine Naturziele im Programm');
+  await q.click('#ansicht [data-aktion="filter-auf"]');
+  await q.locator('#blatt.offen').waitFor();
+  await q.selectOption('#f-kategorie', 'Natur');
+  const unten = await fuss();
+  const alle = await ziele();
+  check(unten === `${alle.length} Naturziele zeigen` && alle.length >= 5, `der Knopf zählt die Naturziele statt „0 Termine“ (${unten})`);
+  await q.selectOption('#f-kategorie', '');
+  check(/Termine? zeigen$/.test(await fuss()) && (await ziele()).length === 0, 'andere Kategorie: wieder nur Termine');
+  await q.selectOption('#f-kategorie', 'Natur');
+  await q.click('#blatt [data-filter="kostenlos"]');
+  check(!(await ziele()).includes('Fernheide') && (await ziele()).includes('Nordwald'), 'die anderen Filter gelten mit: „kostenlos“ nimmt die Heide weg, die etwas kostet');
+  await q.click('#blatt [data-filter="kostenlos"]');
+  await q.click('#blatt [data-aktion="umkreis"][data-km="10"]');
+  check(JSON.stringify((await ziele()).filter((t) => ['Bachweg', 'Kleines Moor', 'Nordwald', 'Fernheide'].includes(t))) === '["Bachweg","Kleines Moor","Nordwald"]', 'der Umkreis auch – und das Nächste steht oben');
+  await q.click('#blatt [data-aktion="umkreis"][data-km="0"]');
+  await q.click('#blatt [data-aktion="region"][data-wert="HH"]');
+  check(!(await ziele()).includes('Fernheide') && (await ziele()).includes('Bachweg'), 'Region Hamburg: ohne die Ausflüge');
+  await q.click('#blatt [data-aktion="region"][data-wert="HH"]');
+  await q.click('#blatt [data-aktion="region"][data-wert="LUE"]');
+  check(JSON.stringify(await ziele()) === '["Timmendorfer Strand"]', 'Region Lübeck: nur die Ostsee – auch bei einem Ziel aus dem Katalog');
+  await q.click('#blatt [data-aktion="region"][data-wert=""]');
+  await q.click('#blatt [data-aktion="blatt-zu"]');
+  await q.locator('#blatt').waitFor({ state: 'detached' });
+  check((await ziele())[0] === 'Bachweg' && (await ziele()).at(-1) === 'Timmendorfer Strand' && (await q.locator('#zaehler').innerText()).startsWith(`${alle.length} Naturziele`)
+    && await q.locator('.leer-klein', { hasText: 'Keine Termine' }).count() === 0, 'am Tag: das Nächste zuerst, die Ostsee zuletzt, kein „Keine Termine“');
+  const bach = q.locator('#natur-ziele .karte', { hasText: 'Bachweg' });
+  await bach.locator('[data-aktion="abhaken"]').click();
+  check((await ziele())[0] === 'Bachweg', 'abgehakt bleibt es erst stehen');
+  await bach.locator('[data-aktion="planen"]').click();
+  check(await q.locator('#natur-ziele .plan-datum').count() === 1 && await q.locator('.plan-datum').inputValue() === MO, 'Einplanen geht dort auf, mit dem Tag, den man ansieht');
+  await q.locator('#natur-ziele [data-aktion="plan-speichern"]').click();
+  check(await q.locator(`#tag-${MO} .meldung`).count() === 1 && await q.locator(`#tag-${MO} .karte`, { hasText: 'Bachweg' }).count() === 1, 'eingeplant: Meldung und Karte oben am Tag');
+  for (const a of ['woche', 'monat']) {
+    await q.click(`[data-kal-ansicht="${a}"]`);
+    check((await ziele()).at(-1) === 'Bachweg' && (await ziele()).length === alle.length, `${a}: dieselben Ziele, Abgehaktes jetzt hinten`);
+  }
+  check(await q.evaluate(() => document.documentElement.scrollWidth) <= 390, 'nichts scrollt quer');
+  await P.ende({ schliessen: false });
+}
+
 // --- Ein geteilter Link zu einem Ziel: seine Idee, von dort auf die Karte
 const browser = A.page.context().browser();
-const L = await oeffne({ tag: MO, hash: 'eintrag=i:nordwald', stand: { karteNatur: false, karteBock: true }, browser });
+const L = await oeffne({ tag: MO, hash: 'eintrag=i:nordwald', stand: { version: 2, karteNatur: false, karteBock: true }, browser });
 const geteilt = L.page.locator('details[data-kat="natur"][open] .karte', { hasText: 'Nordwald' });
 await geteilt.waitFor();
 check(await L.page.locator('[data-reiter="programm"]').getAttribute('aria-current') === 'page', 'ein geteilter Link öffnet die Idee');

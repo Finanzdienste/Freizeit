@@ -189,7 +189,7 @@ export function testNatur(mehr = {}) {
         bahn: 60, halt: 'Nordwald Süd', auto: 25, start: [53.64, 10.06], punkt: [53.655, 10.065], flaeche: [kasten(53.64, 10.04, 0.03, 0.05)],
       },
       {
-        id: 'fernheide', name: 'Fernheide', art: 'heide', text: 'Im August blüht sie lila.', dauer: 'ganztags', wo: 'ausflug', kostet: true,
+        id: 'fernheide', region: 'LG', name: 'Fernheide', art: 'heide', text: 'Im August blüht sie lila.', dauer: 'ganztags', wo: 'ausflug', kostet: true,
         auto: 55, start: [53.45, 9.92], flaeche: [kasten(53.45, 9.9, 0.03, 0.05), kasten(53.49, 9.9, 0.01, 0.02)],
       },
       {
@@ -197,7 +197,7 @@ export function testNatur(mehr = {}) {
         bahn: 30, halt: 'Moorweg', auto: 15, start: [53.52, 10.12], flaeche: [kasten(53.52, 10.12, 0.002, 0.003)],
       },
       {
-        id: 'strand', name: 'Ostseestrand', art: 'wasser', idee: 'timmendorf', dauer: 'ganztags', wo: 'ausflug',
+        id: 'strand', region: 'LUE', name: 'Ostseestrand', art: 'wasser', idee: 'timmendorf', dauer: 'ganztags', wo: 'ausflug',
         bahn: 90, halt: 'Strand', auto: 60, start: [53.995, 10.78], linie: [[[53.99, 10.78], [54.0, 10.8], [54.02, 10.76]]],
       },
       {

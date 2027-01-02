@@ -28,7 +28,7 @@ import { anzahl } from './text.js';
 import {
   SCHALTER, passt, termineAm, filterFuer, istOnline,
 } from './filter.js';
-import { programmAnsicht, programmZahl, ANSICHTEN } from './ansicht-programm.js';
+import { programmAnsicht, programmZahlText, ANSICHTEN } from './ansicht-programm.js';
 import {
   landkarteGeruest, landkarteZeichnen, landkarteAuffrischen, personAufKarte, naturAufKarte, karteKopf, kartenZahl, ZEITRAEUME,
 } from './ansicht-landkarte.js';
@@ -39,7 +39,7 @@ import {
   filmeAnsicht, filmeTuer, filmListeNeu, filmAnker,
 } from './ansicht-filme.js';
 import { filmEintraege } from './filme.js';
-import { naturIdeen, naturSchluessel } from './natur.js';
+import { naturIdeen, mitFlaeche } from './natur.js';
 import { wirAnsicht, vorbei } from './ansicht-wir.js';
 import {
   einstellungenAnsicht, bildschirmzeitTeil, teilenTeil, kalenderTeil,
@@ -258,7 +258,7 @@ function zeichnen({ nachOben = false, behalteScroll = false } = {}) {
   else if (reiter === 'karte') html = landkarteGeruest(st, raum, Boolean(daten.natur));
   else if (reiter === 'wir') html = wirAnsicht(daten.programm, [...ideenListe, ...filmListe], st, h, ui);
   else if (uiFilme.offen) html = filmeAnsicht(filmListe, filmInfo, st, uiFilme);
-  else html = programmAnsicht(daten.programm, st, h, { ...prog, planen: uiIdeen.planen, planFehler: uiIdeen.planFehler, meldung: uiIdeen.meldung, hinweis: teilenHinweis(st.gemeinsam) }) + wasImmerGeht(ideenListe, Boolean(daten.ideen), st, h, uiIdeen, filmeTuer(filmListe));
+  else html = programmAnsicht(daten.programm, st, h, { ...prog, planen: uiIdeen.planen, planFehler: uiIdeen.planFehler, meldung: uiIdeen.meldung, ideen: ideenListe, ideenUi: uiIdeen, hinweis: teilenHinweis(st.gemeinsam) }) + wasImmerGeht(ideenListe, Boolean(daten.ideen), st, h, uiIdeen, filmeTuer(filmListe));
   $('#ansicht').innerHTML = bildschirmzeitHinweisHtml() + html;
   if (geladen && reiter === 'karte') karteZeichnen();
   if (reiter === 'wir' && st.gemeinsam) {
@@ -573,7 +573,7 @@ function blattBauen() {
   if (reiter === 'karte') {
     return programmBlatt(daten.programm, st, { karte: true, zahlText: anzahl(kartenZahl(daten.programm, st, h, raum, ideenListe), 'Eintrag', 'Einträge') });
   }
-  return programmBlatt(daten.programm, st, { zahlText: anzahl(programmZahl(daten.programm, st, h, prog), 'Termin', 'Termine') });
+  return programmBlatt(daten.programm, st, { zahlText: programmZahlText(daten.programm, st, h, { ...prog, ideen: ideenListe, ideenUi: uiIdeen }) });
 }
 
 /** Das Blatt für „Was immer geht“. */
@@ -1079,7 +1079,7 @@ function ideenAktion(name, z) {
       if (!meinBock(plan.schluessel)) bockUmschalten(plan, mitWemIm(z, '.plan-mitwem'));
       uiIdeen.planen = '';
       uiIdeen.planFehler = '';
-      if (laufend) {
+      if (laufend || z.dataset.bereich === 'prog') {
         // Gleich zum Tag: Dort steht es jetzt oben unter „Eingeplant“, darüber die Meldung.
         melden(`Eingeplant: ${x.titel}, ${wochentagKurz(datum)} ${tagMonat(datum)}`, { bock: plan.schluessel }, { ort: 'programm', tag: datum });
         zuTag(datum);
@@ -1132,7 +1132,7 @@ function ideenAktion(name, z) {
         schluessel: z.dataset.idee, titel, datum: datum > h ? h : datum, bewertung, flow, plan,
       });
       uiIdeen.bewerten = '';
-      melden(`Gemacht: ${titel}${bewertung ? ` ${BEWERTUNG[bewertung][0]}` : ''}${flow ? ' ⚡' : ''}`, { verlauf: stelle, haken: abgehakt ? '' : z.dataset.idee });
+      melden(`Gemacht: ${titel}${bewertung ? ` ${BEWERTUNG[bewertung][0]}` : ''}${flow ? ' ⚡' : ''}`, { verlauf: stelle, haken: abgehakt ? '' : z.dataset.idee }, z.closest('#natur-ziele') ? { ort: 'programm', tag: prog.datum || h } : {});
       neuZeichnen();
       break;
     }
@@ -1589,7 +1589,7 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', (
 // Die Fassung dieses Codes – dieselbe wie VERSION in sw.js und oben in
 // index.html (tests/test-offline.mjs vergleicht alle drei). Daran erkennt der
 // Service Worker, dass Seite und Code zusammengehören.
-const FASSUNG = 'v60';
+const FASSUNG = 'v61';
 
 // Offline-Betrieb, nur über http(s). Nach einer neuen Fassung einmal neu
 // laden – aber nur, wenn vorher schon der eigene Worker die Seite hatte (beim
@@ -1629,8 +1629,7 @@ ladeAlles().then((d) => {
   ortsbilderSetzen(d.ortsbilder);
   const katalog = alleIdeen(d.ideen || [], d.programm);
   const natur = d.natur || [];
-  const flaechen = new Set(natur.map(naturSchluessel));
-  ideenListe = [...katalog, ...naturIdeen(natur, katalog)].map((x) => (flaechen.has(x.schluessel) ? { ...x, aufKarte: true } : x));
+  ideenListe = mitFlaeche([...katalog, ...naturIdeen(natur, katalog)], natur);
   filmListe = filmEintraege(d.filme);
   filmInfo = { stand: d.filme ? d.filme.stand : '', quelle: d.filme ? d.filme.quelle : '' };
   geladen = true;

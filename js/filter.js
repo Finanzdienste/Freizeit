@@ -187,9 +187,9 @@ export const laufendZwischen = (p, von, bis, f) => p.laufend
   .filter((e) => e.von <= bis && von <= e.bis && passt(e, f))
   .sort((a, b) => naeher(a, b, f) || a.bis.localeCompare(b.bis) || a.titel.localeCompare(b.titel, 'de'));
 
-/** Alle Kategorien, die vorkommen – für die Auswahl im Filter. */
-export const kategorien = (p) => [...new Set([...p.termine, ...p.laufend]
-  .map((e) => e.kategorie).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de'));
+/** Alle Kategorien, die vorkommen – für die Auswahl im Filter. „Natur“ geht immer: Dahinter stehen die Naturziele (natur.js). */
+export const kategorien = (p) => [...new Set(['Natur', ...[...p.termine, ...p.laufend]
+  .map((e) => e.kategorie).filter(Boolean)])].sort((a, b) => a.localeCompare(b, 'de'));
 
 /** Der letzte Tag mit irgendeinem Termin – Konzerte und Eingeplantes reichen Monate voraus. */
 export const letzterTag = (p, extra = []) => [p.bis, ...p.termine.flatMap((e) => e.daten), ...extra].sort().pop();

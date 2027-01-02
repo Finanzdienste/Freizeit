@@ -75,11 +75,19 @@ const kalKarte = new URL(await karte.locator('a', { hasText: 'Kalender' }).getAt
 check(kalKarte.searchParams.get('dates') === '20261103T190000/20261103T210000', 'Kalender-Knopf der Karte mit geschätztem Ende');
 check(await karte.locator('a', { hasText: 'WhatsApp' }).getAttribute('target') === '_blank', 'Links öffnen außerhalb der App');
 
-// Ideen („Was immer geht“, unten im Programm) haben kein Datum: statt Kalender und WhatsApp gibt es „Einplanen“.
+// Ideen („Was immer geht“, unten im Programm) haben kein Datum: statt Kalender gibt es „Einplanen“, teilen kann man sie trotzdem.
 await page.locator('details[data-kat="natur"] > summary').click();
 const strand = page.locator('details[data-kat="natur"] .karte', { hasText: 'Elbstrand' });
 check(await strand.locator('a', { hasText: 'Kalender' }).count() === 0 && await strand.locator('[data-aktion="planen"]').count() === 1,
   'Idee ohne Datum: kein Kalender-Knopf, dafür „Einplanen“');
+const waKnopf = strand.locator('a', { hasText: 'WhatsApp' });
+check(!(await waKnopf.isVisible()), 'zugeklappt steht an der Idee kein WhatsApp');
+await strand.locator('h3').click();
+const waIdee = decodeURIComponent((await waKnopf.getAttribute('href')).split('text=')[1]);
+check(await waKnopf.isVisible() && waIdee.startsWith('Hey, hättest du Lust, das mit mir zu machen?\n\n*Elbstrand*') && !waIdee.includes('📅') && /🔗 \S+#eintrag=i:[a-z0-9-]+$/.test(waIdee),
+  'aufgeklappt geht auch eine Idee ohne Tag per WhatsApp weiter – mit dem Link zu ihr');
+const ziel = whatsappText({ titel: 'Bachweg', ort: 'Bachweg', beschreibung: 'Am Bach.', anreise: 'Ab Wandsbek: Auto ca. 10 Min.', naturziel: true });
+check(!ziel.includes('📍') && !ziel.includes('Wandsbek') && ziel.includes('Am Bach.'), 'ein Naturziel: nicht der Name doppelt und nicht der Weg ab Wandsbek');
 await strand.locator('[data-aktion="planen"]').click();
 await page.locator('details[data-kat="natur"] .plan-datum').fill(SA);
 await page.locator('details[data-kat="natur"] .plan-zeit').fill('14:00');

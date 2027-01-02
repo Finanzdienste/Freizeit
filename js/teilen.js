@@ -89,6 +89,13 @@ export function whatsappText(eintrag, { app = '' } = {}) {
 /** wa.me mit der fertigen Nachricht – der Link darin führt direkt in die App (ihre eigene Adresse, siehe oben). */
 export const whatsappLink = (eintrag) => `https://wa.me/?text=${encodeURIComponent(whatsappText(eintrag, { app: appLink(eintrag, appAdresse()) }))}`;
 
+/**
+ * Die App weiterempfehlen (Einstellungen → App; Tobi, 2.1.2027: „hey hier können wir schauen was wir so
+ * machen wollen“). `link` ist beim Gastgeber die Einladung in seinen Plan, sonst nur die App.
+ */
+export const empfehlungsText = (link) => `Hey, in der App hier können wir schauen, was wir so machen wollen: Konzerte, Kino, Ausflüge und Ideen für Hamburg und Umgebung 🙂\n\n${link}`;
+export const empfehlungsLink = (link) => `https://wa.me/?text=${encodeURIComponent(empfehlungsText(link))}`;
+
 const kompakt = (iso) => iso.replaceAll('-', '');
 const hhmm = (t) => `${String(Math.floor(t / 60) % 24).padStart(2, '0')}${String(t % 60).padStart(2, '0')}00`;
 

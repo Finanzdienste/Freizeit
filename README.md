@@ -37,6 +37,7 @@ Vier Reiter unten – welche davon dort stehen, wählt man unter Einstellungen �
 | auswählen, welche Reiter unten stehen | Einstellungen → **Reiter unten** |
 | hell oder dunkel – fest statt wie das Gerät | Einstellungen → **Darstellung** |
 | meinen Standort oder eine Adresse festlegen | Einstellungen → **Mein Standort** (im Filter: „Standort festlegen“ springt dorthin) |
+| die App weiterempfehlen | Einstellungen → App → **App weiterempfehlen**: WhatsApp mit fertiger Nachricht. Beim Gastgeber steckt die Einladung in seinen Plan im Link, bei allen anderen nur die App |
 | dem Gastgeber zeigen, wo ich bin – oder damit aufhören | Einstellungen → **Standort teilen** (nur Eingeladene; „Wir“ führt dorthin und hat auch „Beenden“) |
 | dem Gastgeber zeigen, wann ich Zeit habe | Einstellungen → **Kalender teilen** (ebenso; einmal bei Google zustimmen) |
 | sehen, wo meine Leute sind | **Wir** → **Wo sie sind**, ein Tipp zeigt sie auf der **Karte** (Gastgeber; nur, wer teilt) |

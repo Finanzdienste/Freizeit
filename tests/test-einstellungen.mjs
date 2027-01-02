@@ -59,6 +59,12 @@ await page.click('[data-aktion="installieren"]');
 check(await page.evaluate(() => window.__angeboten === true) && await page.locator('[data-aktion="installieren"]').count() === 0,
   'bietet der Browser es an: „Installieren“ – ein Tipp fragt den Browser, danach ist der Knopf weg');
 
+// --- Weiterempfehlen: ohne Plan nur die App
+const empfehlung = async (s) => decodeURIComponent((await s.locator('#e-empfehlen a').getAttribute('href')).replace('https://wa.me/?text=', ''));
+const nurApp = new URL('./', page.url()).href;
+check((await empfehlung(page)) === `Hey, in der App hier können wir schauen, was wir so machen wollen: Konzerte, Kino, Ausflüge und Ideen für Hamburg und Umgebung 🙂\n\n${nurApp}`,
+  '„App weiterempfehlen“: WhatsApp mit fertiger Nachricht und dem Link zur App');
+
 // --- Ohne Plan: der Weg zu „Wir“
 await page.click('#e-plan [data-reiter="wir"]');
 check(await page.locator('.reiterleiste [data-reiter="wir"]').getAttribute('aria-current') === 'page', 'ohne Plan führt „Zu „Wir““ dorthin, wo man einen startet');
@@ -91,6 +97,7 @@ check(await page.locator('#wir-neuname, #geraetlink, #hilfe-karte, .einstellung-
 
 // --- Eingeladen: keine Mitteilungen, „Plan verlassen“
 const code = (await A.gespeichert()).gemeinsam.code;
+check((await empfehlung(page)).endsWith(`\n\n${nurApp}#einladung=${code}`), 'als Gastgeber: Im Link steckt die Einladung in den Plan');
 const B = await oeffne({ tag: MO, server, hash: `einladung=${code}`, browser: A.browser });
 await B.page.fill('#wir-name', 'Kim');
 await B.page.click('[data-aktion="beitreten"]');
@@ -98,6 +105,8 @@ await B.page.waitForFunction(() => document.querySelector('#ansicht').innerText.
 await B.einstellungen();
 check(JSON.stringify(await B.page.$$eval('#ansicht .einstellung-titel', (hs) => hs.map((h) => h.textContent))) === JSON.stringify(['Reiter unten', 'Darstellung', 'Mein Standort', 'Standort teilen', 'Gemeinsamer Plan', 'App'])
   && (await B.page.locator('#e-plan .zeilen-knopf.warn-text').textContent()) === 'Plan verlassen', 'eingeladen: keine Mitteilungen, dafür „Standort teilen“ – und „Plan verlassen“ statt „auflösen“');
+
+check((await empfehlung(B.page)).endsWith(`\n\n${nurApp}`) && !(await empfehlung(B.page)).includes(code), 'eingeladen: nur der Link zur App, nicht der Code von Tobis Plan');
 
 check(B.fehler.length === 0, `Kim: keine Fehler in der Konsole${B.fehler.length ? `: ${B.fehler.slice(0, 2).join(' | ')}` : ''}`);
 await A.ende();

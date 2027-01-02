@@ -19,15 +19,15 @@
  *                      Verlassen bzw. Auflösen – ohne Plan der Weg zu „Wir“
  *   Bildschirmzeit     nur, wenn ein Link aus Tobis Widget-App verbunden hat
  *                      (bildschirmzeit.js): was heute gezählt ist, Trennen
- *   App                Installieren, Stand des Programms und des Katalogs,
+ *   App                Weiterempfehlen, Installieren, Stand des Programms und des Katalogs,
  *                      Hinweise zu den Daten
  */
 import { esc, anzahl } from './text.js';
 import { standText, wochentagKurz, tagMonat } from './zeit.js';
 import { standortUi } from './standort.js';
 import { pushAn, pushHindernis } from './push.js';
-import { syncStatus, zugangsLink, rolle } from './gemeinsam.js';
-import { istApple, alsApp } from './teilen.js';
+import { syncStatus, zugangsLink, einladungsLink, rolle } from './gemeinsam.js';
+import { istApple, alsApp, teilenAdresse, empfehlungsLink } from './teilen.js';
 import { hilfeKarte } from './ansicht-wir.js';
 import {
   teilenZeilen, teilenFussnote, kalenderZeilen, kalenderFussnote,
@@ -187,8 +187,19 @@ function planTeil(st, ui) {
     ${fehlerBox(ui, 'plan')}`);
 }
 
+/**
+ * „App weiterempfehlen“: WhatsApp mit fertiger Nachricht. Beim Gastgeber steckt die Einladung in seinen Plan
+ * im Link; bei allen anderen nur die App – in den Plan holt nur er.
+ */
+function empfehlen(g) {
+  const gastgeber = Boolean(g && !g.raus && rolle() === 'gastgeber');
+  return `<div class="e-zeile" id="e-empfehlen">
+      <span class="fein">${gastgeber ? 'Wer auf den Link tippt, kann gleich in deinen Plan.' : 'Schickt den Link zur App. Deine Haken gehen nicht mit.'}</span>
+      <a class="knopf" href="${esc(empfehlungsLink(gastgeber ? einladungsLink(g.code) : teilenAdresse()))}" target="_blank" rel="noopener">App weiterempfehlen</a></div>`;
+}
+
 /** Installieren (wenn der Browser es anbietet, sonst der Weg dorthin), Stand der Daten, Hinweise. */
-function appTeil(p, ideenStand, datenFehler, installierbar) {
+function appTeil(g, p, ideenStand, datenFehler, installierbar) {
   let installieren;
   if (alsApp()) installieren = '<div class="e-zeile fein">Läuft als App vom Home-Bildschirm.</div>';
   else if (installierbar) {
@@ -204,7 +215,8 @@ function appTeil(p, ideenStand, datenFehler, installierbar) {
     : 'noch nicht geladen';
   const fehler = datenFehler.length
     ? `<details class="e-zeile datenfehler"><summary>Hinweise zu den Daten (${datenFehler.length})</summary><ul>${datenFehler.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></details>` : '';
-  return abschnitt('e-app', 'App', `${installieren}
+  return abschnitt('e-app', 'App', `${empfehlen(g)}
+    ${installieren}
     <div class="e-zeile" id="stand"><span>Programm</span><span class="fein">${programm}</span></div>
     ${ideenStand ? `<div class="e-zeile"><span>Ideen („Was immer geht“)</span><span class="fein">Stand ${esc(standText(ideenStand))}</span></div>` : ''}
     ${bildnachweise()}
@@ -246,5 +258,5 @@ export function einstellungenAnsicht(st, ui, {
   ${st.gemeinsam && !st.gemeinsam.raus && rolle() === 'gastgeber' ? mitteilungenTeil(ui) : ''}
   ${planTeil(st, ui)}
   ${bildschirmzeitTeil(bildschirmzeit)}
-  ${appTeil(p, ideenStand, datenFehler, installierbar)}`;
+  ${appTeil(st.gemeinsam, p, ideenStand, datenFehler, installierbar)}`;
 }

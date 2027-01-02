@@ -66,9 +66,9 @@ export function appLink(eintrag, basis) {
 
 /**
  * Die Frage, mit der die Nachricht anfängt (Tobi, 29.12.2026: „hey, hättest du lust, das mit mir zu
- * machen?“) – eine Übertragung oder einen Film schaut man, alles andere macht man.
+ * machen?“; 2.1.2027: ohne „du“, damit sie auch in eine Gruppe passt) – eine Übertragung oder einen Film schaut man, alles andere macht man.
  */
-export const frageText = (eintrag) => `Hey, hättest du Lust, das mit mir zu ${istOnline(eintrag) || eintrag.imdb ? 'schauen' : 'machen'}?`;
+export const frageText = (eintrag) => `Hey, Lust, das zusammen zu ${istOnline(eintrag) || eintrag.imdb ? 'schauen' : 'machen'}?`;
 
 /** Die Nachricht: erst die Frage, dann der Eintrag; `app` ist der Link in die App (appLink) – ohne ihn der Link zur Quelle. */
 export function whatsappText(eintrag, { app = '' } = {}) {

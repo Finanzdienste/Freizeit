@@ -88,7 +88,7 @@ check((await page.locator(`#tag-${MI2} .tag-info`).innerText()).includes('1 Onli
 
 // --- WhatsApp und Kalender
 const wa = decodeURIComponent((await (await karteAm(DI2, CL)).locator('a', { hasText: 'WhatsApp' }).getAttribute('href')).split('text=')[1]);
-check(wa.startsWith('Hey, hättest du Lust, das mit mir zu schauen?\n\n*') && wa.includes('📺 DAZN') && !wa.includes('📍'), 'WhatsApp: die Frage „… zu schauen?“ und „📺 DAZN“ statt einer Adresse');
+check(wa.startsWith('Hey, Lust, das zusammen zu schauen?\n\n*') && wa.includes('📺 DAZN') && !wa.includes('📍'), 'WhatsApp: die Frage „… zu schauen?“ und „📺 DAZN“ statt einer Adresse');
 const kal = new URL(await (await karteAm(DI2, CL)).locator('a', { hasText: 'Kalender' }).getAttribute('href'));
 check(kal.searchParams.get('location') === 'DAZN' && kal.searchParams.get('dates') === '20261110T210000/20261110T225500', 'Kalender: Ort ist der Sender, 21:00 bis 22:55');
 

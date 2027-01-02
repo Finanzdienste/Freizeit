@@ -59,8 +59,8 @@ geschätzten Ende; beides zählt bei offener App von selbst weiter), darunter da
 Herz **Bock** – wer Bock hat, dem leuchtet der Abriss im Bernstein. Eingeladene
 haben ihre zwei Knöpfe unten an der Karte. Ganztägiges zeigt im Abriss eine Uhr. Ein Tipp auf den Titel klappt den
 Rest auf: Beschreibung, Region, drinnen/draußen, Anreise, dazu **WhatsApp**
-(fertige Nachricht: vorweg die Frage „Hey, hättest du Lust, das mit mir zu
-machen?“ – bei Online & TV und Filmen „… zu schauen?“ –, dann Titel, Datum und
+(fertige Nachricht: vorweg die Frage „Hey, Lust, das zusammen zu
+machen?“ – ohne „du“, sie passt auch in Gruppen – bei Online & TV und Filmen „… zu schauen?“ –, dann Titel, Datum und
 Uhrzeit, Ort, Beschreibung, Preis, Anreise – und der Link in die App, nicht zur
 Quelle; siehe „Geteilte Links“), **Kalender** (auf dem iPhone eine .ics-Datei für den
 Kalender des Geräts, sonst ein ausgefüllter Termin in Google Kalender) und

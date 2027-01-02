@@ -107,11 +107,11 @@ function konzertAbschnitt(liste, ui) {
   return abschnitt('wir-konzerte', titel, text, `${karten(liste.slice(0, KONZERTE_SICHTBAR))}${mehr}`, liste.length);
 }
 
-/** Was mit dem Einladungslink per WhatsApp mitgeht – vom Gastgeber, in der ersten Person. */
+/** Was mit dem Einladungslink per WhatsApp mitgeht – vom Gastgeber, in der ersten Person und ohne „du“: Sie geht auch in Gruppen. */
 export function einladungsText(name, link, code) {
   return `Hey! Ich hab mir eine kleine Freizeit-App gebaut: Da steht drin, was in Hamburg und Umgebung los ist – Konzerte, Theater, Märkte, Ausflüge, gut einen Monat im Voraus – plus Ideen für alles ohne Termin.
 
-Hak einfach an, worauf du Bock hast: „Mit ${name}“ oder „Allein/mit anderen“. Dann seh ich, wo wir zusammen hinwollen, und wir müssen nicht ewig hin und her schreiben. Deine Haken sehe nur ich. Keine Anmeldung, nur dein Name.
+Einfach anhaken, worauf man Bock hat: „Mit ${name}“ oder „Allein/mit anderen“. Dann seh ich, wo wir zusammen hinwollen, und wir müssen nicht ewig hin und her schreiben. Die Haken sehe nur ich. Keine Anmeldung, nur ein Name.
 
 ${link}
 

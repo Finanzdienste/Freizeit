@@ -58,8 +58,9 @@ const code = link.split('#einladung=')[1];
 check(/^[a-z2-9]{4}-[a-z2-9]{4}-[a-z2-9]{4}$/.test(code) && !/[lo01]/.test(code), `der Einladungslink trägt einen Code ohne Verwechsler (${code})`);
 check(server.raeume.has(code), 'derselbe Code wie beim Server');
 const wa = decodeURIComponent((await A.page.locator('.einladung a', { hasText: 'WhatsApp' }).getAttribute('href')).split('text=')[1]);
+check(!/\b(du|dich|dir|deine?)\b/i.test(wa), 'die Einladung spricht niemanden einzeln an – sie passt auch in eine Gruppe');
 check(wa.includes(link) && wa.includes(code) && wa.includes('Zum Home-Bildschirm'), 'die WhatsApp-Nachricht hat Link, Code und den Weg fürs iPhone');
-check(wa.includes('was in Hamburg und Umgebung los ist') && wa.includes('„Mit Tobi“ oder „Allein/mit anderen“') && wa.includes('Deine Haken sehe nur ich'),
+check(wa.includes('was in Hamburg und Umgebung los ist') && wa.includes('„Mit Tobi“ oder „Allein/mit anderen“') && wa.includes('Die Haken sehe nur ich'),
   '… und sagt, worum es geht: was los ist, die zwei Knöpfe, wer die Haken sieht');
 check((await A.page.locator('#einladungstext').inputValue()) === wa, 'der Text steht auch zum Ansehen und Kopieren da');
 check(!link.includes(tobi.schluessel) && !wa.includes(tobi.schluessel), 'der Schlüssel steht weder im Link noch in der Nachricht');
